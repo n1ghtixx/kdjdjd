@@ -440,7 +440,7 @@
 
     .subtitle-main {
       margin: 8px auto 0;
-      max-width: 310px;
+      max-width: 320px;
       font-size: 12px;
       line-height: 1.45;
       color: var(--muted);
@@ -910,9 +910,9 @@
     <div class="top-cluster">
       <div class="hud-bar">
         <div class="currency-group">
-          <span class="pill">● <span class="v" id="g-coins">80</span></span>
-          <span class="pill">🔑 <span class="v" id="g-keys">5</span></span>
-          <span class="pill">◆ <span class="v" id="g-gems">15</span></span>
+          <span class="pill">● <span class="v" id="g-coins">45</span></span>
+          <span class="pill">🔑 <span class="v" id="g-keys">3</span></span>
+          <span class="pill">◆ <span class="v" id="g-gems">8</span></span>
         </div>
         <button class="ghost-btn" onclick="toStart()">Меню</button>
       </div>
@@ -920,7 +920,7 @@
       <div class="ring-status">
         <div class="ring-status-row">
           <span>Кольцо: <strong id="g-level">1</strong></span>
-          <span>HP: <strong id="g-hp">350</strong></span>
+          <span>HP: <strong id="g-hp">850</strong></span>
         </div>
         <div class="meter"><div class="meter-fill" id="g-meter"></div></div>
       </div>
@@ -928,7 +928,7 @@
 
     <div class="bottom-cluster">
       <div class="play-bar">
-        <span>DPS: <strong id="g-dps">14.0</strong></span>
+        <span>DPS: <strong id="g-dps">12.0</strong></span>
         <span id="g-boost-tag">Буст: <strong>1.0x</strong></span>
       </div>
 
@@ -946,9 +946,9 @@
   <section id="start-overlay">
     <div class="hud-bar">
       <div class="currency-group">
-        <span class="pill">● <span class="v" id="s-coins">80</span></span>
-        <span class="pill">🔑 <span class="v" id="s-keys">5</span></span>
-        <span class="pill">◆ <span class="v" id="s-gems">15</span></span>
+        <span class="pill">● <span class="v" id="s-coins">45</span></span>
+        <span class="pill">🔑 <span class="v" id="s-keys">3</span></span>
+        <span class="pill">◆ <span class="v" id="s-gems">8</span></span>
       </div>
       <button class="ghost-btn" onclick="logoutAccount()">Выйти</button>
     </div>
@@ -960,7 +960,7 @@
       <h1 class="title-main">n1ghtixx ball</h1>
       <div class="user-badge" id="s-user-badge">Аккаунт: игрок</div>
       <p class="subtitle-main">
-        Переливающиеся скины, сложная прогрессия, квесты, кейсы и онлайн-таблица лидеров.
+        Жёсткая прогрессия, редкие кейсы и скины, тяжёлые квесты и реальный онлайн-топ.
       </p>
     </div>
 
@@ -1004,9 +1004,9 @@
 <div id="toast-tray"></div>
 
 <script>
-  // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПАРОЛЯ АДМИНКИ ---
+  // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПРОВЕРКИ ЧЕРЕЗ CLOUDFLARE WORKER ---
   const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
-  const ADMIN_PASS = "24102012";
+  const ADMIN_AUTH_URL = "https://divine-sea-7dd4.hitosh67.workers.dev";
 
   const canvas = document.getElementById("arena-canvas");
   const ctx = canvas.getContext("2d");
@@ -1023,31 +1023,31 @@
   const PRESET_COLORS = ["#f6c945", "#4cd98a", "#56b4ff", "#ff8a4c", "#d68aff", "#f26d85"];
 
   const UPGRADES = [
-    { key: "damage", name: "Урон",     base: 35, mult: 1.32 },
-    { key: "income", name: "Доход",    base: 40, mult: 1.35 },
-    { key: "speed",  name: "Скорость", base: 45, mult: 1.34 },
-    { key: "pulse",  name: "Импульс",  base: 55, mult: 1.38 }
+    { key: "damage", name: "Урон",     base: 75,  mult: 1.48 },
+    { key: "income", name: "Доход",    base: 90,  mult: 1.52 },
+    { key: "speed",  name: "Скорость", base: 105, mult: 1.46 },
+    { key: "pulse",  name: "Импульс",  base: 125, mult: 1.54 }
   ];
 
   const SKINS = [
-    { id: "sol",        name: "Sol",        cost: 0,   core: "#ffffff", glow: "#f6c945", iridescent: false },
-    { id: "mint",       name: "Mint",       cost: 25,  core: "#f2fff8", glow: "#4cd98a", iridescent: false },
-    { id: "sky",        name: "Sky",        cost: 45,  core: "#f2f9ff", glow: "#56b4ff", iridescent: false },
-    { id: "ember",      name: "Ember",      cost: 70,  core: "#fff5f0", glow: "#ff8a4c", iridescent: false },
-    { id: "lilac",      name: "Lilac",      cost: 100, core: "#fbf5ff", glow: "#d68aff", iridescent: false },
-    { id: "rose",       name: "Rose",       cost: 135, core: "#fff4f6", glow: "#f26d85", iridescent: false },
-    { id: "rainbow",    name: "Rainbow",    cost: 180, core: "#ffffff", glow: "#ff4fd8", iridescent: true,  hueOffset: 0,   hueSpeed: 130 },
-    { id: "aurora",     name: "Aurora",     cost: 240, core: "#f0fffb", glow: "#2ef2b8", iridescent: true,  hueOffset: 120, hueSpeed: 95 },
-    { id: "neonwave",   name: "NeonWave",   cost: 310, core: "#f5f0ff", glow: "#7b61ff", iridescent: true,  hueOffset: 220, hueSpeed: 165 },
-    { id: "solarshift", name: "SolarShift", cost: 390, core: "#fffbe6", glow: "#ffaa00", iridescent: true,  hueOffset: 45,  hueSpeed: 110 }
+    { id: "sol",        name: "Sol",        cost: 0,    core: "#ffffff", glow: "#f6c945", iridescent: false },
+    { id: "mint",       name: "Mint",       cost: 65,   core: "#f2fff8", glow: "#4cd98a", iridescent: false },
+    { id: "sky",        name: "Sky",        cost: 120,  core: "#f2f9ff", glow: "#56b4ff", iridescent: false },
+    { id: "ember",      name: "Ember",      cost: 190,  core: "#fff5f0", glow: "#ff8a4c", iridescent: false },
+    { id: "lilac",      name: "Lilac",      cost: 270,  core: "#fbf5ff", glow: "#d68aff", iridescent: false },
+    { id: "rose",       name: "Rose",       cost: 360,  core: "#fff4f6", glow: "#f26d85", iridescent: false },
+    { id: "rainbow",    name: "Rainbow",    cost: 480,  core: "#ffffff", glow: "#ff4fd8", iridescent: true,  hueOffset: 0,   hueSpeed: 135 },
+    { id: "aurora",     name: "Aurora",     cost: 620,  core: "#f0fffb", glow: "#2ef2b8", iridescent: true,  hueOffset: 120, hueSpeed: 100 },
+    { id: "neonwave",   name: "NeonWave",   cost: 780,  core: "#f5f0ff", glow: "#7b61ff", iridescent: true,  hueOffset: 220, hueSpeed: 170 },
+    { id: "solarshift", name: "SolarShift", cost: 950,  core: "#fffbe6", glow: "#ffaa00", iridescent: true,  hueOffset: 45,  hueSpeed: 115 }
   ];
 
   const QUESTS = [
-    { id: "q_rings",  title: "Разрушитель колец", desc: "Пройди 5 колец за игру", goal: 5,   rewardCoins: 90,  rewardKeys: 2, rewardGems: 4 },
-    { id: "q_chests", title: "Охотник за кейсами", desc: "Открой 2 любых кейса",    goal: 2,   rewardCoins: 140, rewardKeys: 3, rewardGems: 8 },
-    { id: "q_upg",    title: "Инженер",           desc: "Купи 4 улучшения",        goal: 4,   rewardCoins: 110, rewardKeys: 2, rewardGems: 6 },
-    { id: "q_skins",  title: "Коллекционер",      desc: "Открой 3 разных скина",   goal: 3,   rewardCoins: 180, rewardKeys: 4, rewardGems: 10 },
-    { id: "q_coins",  title: "Капитал",           desc: "Накопи 400 монет",        goal: 400, rewardCoins: 150, rewardKeys: 3, rewardGems: 7 }
+    { id: "q_rings",  title: "Разрушитель колец", desc: "Пройди 18 колец всего",  goal: 18,   rewardCoins: 140, rewardKeys: 3, rewardGems: 6 },
+    { id: "q_chests", title: "Охотник за кейсами", desc: "Открой 5 любых кейсов",     goal: 5,    rewardCoins: 240, rewardKeys: 5, rewardGems: 14 },
+    { id: "q_upg",    title: "Инженер",           desc: "Купи 12 улучшений",         goal: 12,   rewardCoins: 200, rewardKeys: 4, rewardGems: 10 },
+    { id: "q_skins",  title: "Коллекционер",      desc: "Открой 5 разных скинов",    goal: 5,    rewardCoins: 340, rewardKeys: 7, rewardGems: 18 },
+    { id: "q_coins",  title: "Капитал",           desc: "Накопи 1 500 монет",        goal: 1500, rewardCoins: 280, rewardKeys: 6, rewardGems: 15 }
   ];
 
   let authMode = "login";
@@ -1067,9 +1067,9 @@
   let onlinePlayersMap = {};
 
   let state = {
-    coins: 80,
-    keys: 5,
-    gems: 15,
+    coins: 45,
+    keys: 3,
+    gems: 8,
     level: 1,
     cleared: 0,
     chestsOpened: 0,
@@ -1083,11 +1083,39 @@
     soundVolume: 0.65,
     vibrateEnabled: true,
     kickedSelf: false,
+    adminVerified: false,
     lastDailyDate: ""
   };
 
   function safeKey(str) {
     return encodeURIComponent(String(str || "").trim().toLowerCase());
+  }
+
+  function getAdminStorageKey(username = currentUser) {
+    return `n1ghtixx_admin_verified_${String(username || "guest").trim().toLowerCase()}`;
+  }
+
+  function hasAdminAccessForCurrentUser() {
+    if (!currentUser) return false;
+    const fromStorage = localStorage.getItem(getAdminStorageKey(currentUser)) === "1";
+    const fromRemote = Boolean(onlinePlayersMap[currentUser] && onlinePlayersMap[currentUser].adminVerified);
+    return Boolean(state.adminVerified || fromStorage || fromRemote);
+  }
+
+  function setAdminConfirmed(confirmed) {
+    const val = Boolean(confirmed);
+    state.adminVerified = val;
+    adminUnlockedThisSession = val;
+    const key = getAdminStorageKey(currentUser);
+    if (val) {
+      localStorage.setItem(key, "1");
+    } else {
+      localStorage.removeItem(key);
+    }
+    if (currentUser && onlinePlayersMap[currentUser]) {
+      onlinePlayersMap[currentUser].adminVerified = val;
+    }
+    saveState();
   }
 
   function isEditingInsideSheet() {
@@ -1142,6 +1170,7 @@
       level: state.level,
       skin: state.skin || "sol",
       kicked: Boolean(state.kickedSelf),
+      adminVerified: Boolean(state.adminVerified),
       updatedAt: Date.now()
     };
   }
@@ -1166,12 +1195,13 @@
         const st = (accs[login] && accs[login].state) || {};
         onlinePlayersMap[login] = {
           nick: login,
-          coins: st.coins ?? 80,
-          gems: st.gems ?? 15,
-          keys: st.keys ?? 5,
+          coins: st.coins ?? 45,
+          gems: st.gems ?? 8,
+          keys: st.keys ?? 3,
           level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
+          adminVerified: Boolean(st.adminVerified),
           updatedAt: Date.now()
         };
       });
@@ -1187,12 +1217,13 @@
         const st = (accs[login] && accs[login].state) || {};
         nextMap[login] = {
           nick: login,
-          coins: st.coins ?? 80,
-          gems: st.gems ?? 15,
-          keys: st.keys ?? 5,
+          coins: st.coins ?? 45,
+          gems: st.gems ?? 8,
+          keys: st.keys ?? 3,
           level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
+          adminVerified: Boolean(st.adminVerified),
           updatedAt: Date.now()
         };
       });
@@ -1200,7 +1231,7 @@
         nextMap[currentUser] = buildPlayerSnapshot();
       }
       onlinePlayersMap = nextMap;
-      if (!isEditingInsideSheet() && (sheetSection === "leaders" || (sheetSection === "admin" && !adminUnlockedThisSession))) {
+      if (!isEditingInsideSheet()) {
         renderAll();
       }
       return;
@@ -1222,15 +1253,22 @@
               level: p.level ?? 1,
               skin: p.skin || "sol",
               kicked: Boolean(p.kicked),
+              adminVerified: Boolean(p.adminVerified),
               updatedAt: Number(p.updatedAt) || 0
             };
           }
         });
       }
-      if (currentUser && nextMap[currentUser] && nextMap[currentUser].kicked && !state.kickedSelf) {
-        state.kickedSelf = true;
-        playing = false;
-        saveState();
+      if (currentUser && nextMap[currentUser]) {
+        if (nextMap[currentUser].kicked && !state.kickedSelf) {
+          state.kickedSelf = true;
+          playing = false;
+          saveState();
+        }
+        if (nextMap[currentUser].adminVerified && !state.adminVerified) {
+          state.adminVerified = true;
+          localStorage.setItem(getAdminStorageKey(currentUser), "1");
+        }
       }
       onlinePlayersMap = nextMap;
       if (!isEditingInsideSheet()) {
@@ -1252,9 +1290,9 @@
   function loadAccountState(username) {
     const accs = getAccounts();
     const fresh = {
-      coins: 80,
-      keys: 5,
-      gems: 15,
+      coins: 45,
+      keys: 3,
+      gems: 8,
       level: 1,
       cleared: 0,
       chestsOpened: 0,
@@ -1268,6 +1306,7 @@
       soundVolume: 0.65,
       vibrateEnabled: true,
       kickedSelf: false,
+      adminVerified: localStorage.getItem(getAdminStorageKey(username)) === "1",
       lastDailyDate: ""
     };
     if (accs[username] && accs[username].state) {
@@ -1277,11 +1316,13 @@
         ...d,
         claimedQuests: Array.isArray(d.claimedQuests) ? d.claimedQuests : [],
         lvl: { ...fresh.lvl, ...(d.lvl || {}) },
-        unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"]
+        unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"],
+        adminVerified: Boolean(d.adminVerified || localStorage.getItem(getAdminStorageKey(username)) === "1")
       };
     } else {
       state = fresh;
     }
+    adminUnlockedThisSession = Boolean(state.adminVerified);
     applyAccentColor(state.accentColor || "#f6c945", false);
     initRings();
     saveState();
@@ -1504,24 +1545,24 @@
 
   function getLevelMaxHp(lvl) {
     const l = Math.max(1, toNumericStat(lvl, 1, 1));
-    return Math.round(350 * Math.pow(1.24, l - 1));
+    return Math.round(850 * Math.pow(1.34, l - 1));
   }
 
   function getBoostMult() {
-    return boostTimer > 0 ? 2 : 1;
+    return boostTimer > 0 ? 1.75 : 1;
   }
 
   function getDamage() {
     const dmgLvl = toNumericStat(state.lvl.damage, 1, 1);
     const pulseLvl = toNumericStat(state.lvl.pulse, 1, 1);
-    return (14 + (dmgLvl - 1) * 7) * (1 + (pulseLvl - 1) * 0.14) * getBoostMult();
+    return (12 + (dmgLvl - 1) * 5.5) * (1 + (pulseLvl - 1) * 0.11) * getBoostMult();
   }
 
   // --- КОЛЬЦА ---
   let rings = [];
   let sparks = [];
   let trail = [];
-  let ball = { x: 180, y: 240, vx: 3.0, vy: 3.3, r: 9 };
+  let ball = { x: 180, y: 240, vx: 3.6, vy: 3.9, r: 9 };
 
   function resizeArena() {
     const app = document.querySelector(".app");
@@ -1547,12 +1588,14 @@
   function makeRing(radius, idx) {
     const baseLvl = toNumericStat(state.level, 1, 1);
     const hp = getLevelMaxHp(baseLvl + idx);
+    const dir = (idx + baseLvl) % 2 === 0 ? 1 : -1;
+    const speedBoost = 1 + Math.min(1.4, (baseLvl - 1) * 0.045);
     return {
       radius,
       hp,
       angle: Math.random() * Math.PI * 2,
-      rot: (idx % 2 === 0 ? 1 : -1) * (0.012 + Math.random() * 0.008),
-      gap: 0.82,
+      rot: dir * (0.017 + Math.random() * 0.011) * speedBoost,
+      gap: Math.max(0.46, 0.64 - Math.min(0.18, (baseLvl - 1) * 0.008)),
       color: RING_PALETTE[(idx + baseLvl) % RING_PALETTE.length],
       hit: 0
     };
@@ -1589,17 +1632,17 @@
 
     const lvlNum = toNumericStat(state.level, 1, 1);
     const incLvl = toNumericStat(state.lvl.income, 1, 1);
-    const gain = Math.round((10 + lvlNum * 4) * (1 + (incLvl - 1) * 0.18) * getBoostMult());
+    const gain = Math.round((8 + lvlNum * 3) * (1 + (incLvl - 1) * 0.14) * getBoostMult());
     state.coins = toNumericStat(state.coins, 0, 0) + gain;
     state.cleared = (state.cleared || 0) + 1;
 
-    if (Math.random() < 0.14) {
+    if (Math.random() < 0.07) {
       state.keys = toNumericStat(state.keys, 0, 0) + 1;
-      pushToast("+1 ключ за кольцо");
+      pushToast("+1 ключ за прорыв");
     }
-    if (Math.random() < 0.08) {
+    if (Math.random() < 0.04) {
       state.gems = toNumericStat(state.gems, 0, 0) + 1;
-      pushToast("+1 алмаз за кольцо");
+      pushToast("+1 редкий алмаз");
     }
 
     state.level = lvlNum + 1;
@@ -1616,8 +1659,8 @@
 
   function stepRingsGame() {
     const spdLvl = toNumericStat(state.lvl.speed, 1, 1);
-    const speedFactor = 1 + (spdLvl - 1) * 0.09;
-    const speed = 3.5 * speedFactor;
+    const speedFactor = 1 + (spdLvl - 1) * 0.08;
+    const speed = 4.1 * speedFactor;
     const mag = Math.hypot(ball.vx, ball.vy) || 1;
     ball.vx = (ball.vx / mag) * speed;
     ball.vy = (ball.vy / mag) * speed;
@@ -1636,12 +1679,12 @@
 
       if (i === 0) {
         if (r.radius > SAFE_INNER_RADIUS) {
-          r.radius = Math.max(SAFE_INNER_RADIUS, r.radius - 0.06);
+          r.radius = Math.max(SAFE_INNER_RADIUS, r.radius - 0.08);
         }
       } else {
         const minAllowed = rings[i - 1].radius + RING_GAP;
         if (r.radius > minAllowed) {
-          r.radius = Math.max(minAllowed, r.radius - 0.06);
+          r.radius = Math.max(minAllowed, r.radius - 0.08);
         } else {
           r.radius = minAllowed;
         }
@@ -1671,7 +1714,7 @@
           ball.y = CY + ny * (inner.radius - ball.r - 1);
 
           const dot = ball.vx * nx + ball.vy * ny;
-          const jitter = (Math.random() - 0.5) * 0.34;
+          const jitter = (Math.random() - 0.5) * 0.42;
           const rvx = ball.vx - 2 * dot * nx;
           const rvy = ball.vy - 2 * dot * ny;
           ball.vx = rvx * Math.cos(jitter) - rvy * Math.sin(jitter);
@@ -1680,7 +1723,7 @@
           inner.hp -= getDamage();
           inner.hit = 1;
           const incLvl = toNumericStat(state.lvl.income, 1, 1);
-          state.coins = toNumericStat(state.coins, 0, 0) + (0.5 + incLvl * 0.5) * getBoostMult();
+          state.coins = toNumericStat(state.coins, 0, 0) + (0.25 + incLvl * 0.35) * getBoostMult();
           addSparks(ball.x, ball.y, inner.color, 4);
 
           if (inner.hp <= 0) {
@@ -1766,7 +1809,7 @@
     if (boostTimer > 0) {
       boostTimer -= 1;
       const el = document.getElementById("g-boost-tag");
-      if (el) el.innerHTML = boostTimer > 0 ? `Буст: <strong>2.0x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
+      if (el) el.innerHTML = boostTimer > 0 ? `Буст: <strong>1.75x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
     }
   }, 1000);
 
@@ -1817,7 +1860,7 @@
   function openSheet(sec) {
     ensureAudio();
     if (sec === "admin") {
-      adminUnlockedThisSession = false;
+      adminUnlockedThisSession = hasAdminAccessForCurrentUser();
       adminAuthError = "";
     }
     sheetSection = sec;
@@ -1842,7 +1885,6 @@
 
   function closeSheet() {
     sheetSection = null;
-    adminUnlockedThisSession = false;
     adminAuthError = "";
     document.getElementById("section-sheet").classList.remove("open");
   }
@@ -1909,13 +1951,13 @@
     state.keys = toNumericStat(state.keys, 0, 0) + q.rewardKeys;
     state.gems = toNumericStat(state.gems, 0, 0) + q.rewardGems;
     playUpgradeSound(4);
-    pushToast(`Квест выполнен: +${q.rewardCoins} ●, +${q.rewardKeys} 🔑, +${q.rewardGems} ◆`);
+    pushToast(`Квест закрыт: +${q.rewardCoins} ●, +${q.rewardKeys} 🔑, +${q.rewardGems} ◆`);
     saveState();
     renderAll();
   }
 
   function openCaseTier(tier, el) {
-    const reqKeys = tier === "mythic" ? 25 : tier === "royal" ? 12 : 5;
+    const reqKeys = tier === "mythic" ? 55 : tier === "royal" ? 25 : 10;
     const curKeys = toNumericStat(state.keys, 0, 0);
     if (curKeys < reqKeys) {
       pushToast(`Нужно ключей: ${reqKeys}`);
@@ -1929,38 +1971,38 @@
     const lvlNum = toNumericStat(state.level, 1, 1);
 
     if (tier === "mythic") {
-      const c = 260 + lvlNum * 35;
-      const g = 18 + Math.floor(Math.random() * 14);
-      const k = 4 + Math.floor(Math.random() * 6);
+      const c = 210 + lvlNum * 22;
+      const g = 10 + Math.floor(Math.random() * 8);
+      const k = 2 + Math.floor(Math.random() * 4);
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
       state.keys = toNumericStat(state.keys, 0, 0) + k;
-      boostTimer = Math.max(boostTimer, 45);
-      if (lockedSkins.length && Math.random() < 0.55) {
+      boostTimer = Math.max(boostTimer, 30);
+      if (lockedSkins.length && Math.random() < 0.10) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
         state.unlockedSkins.push(won.id);
         state.skin = won.id;
-        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑, скин ${won.name} и 2x буст 45с!`;
+        dropText = `Редкий дроп! +${c} ●, +${g} ◆, +${k} 🔑 и скин ${won.name}!`;
       } else {
-        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и 2x буст 45с!`;
+        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и буст 1.75x 30с`;
       }
     } else if (tier === "royal") {
-      const c = 120 + lvlNum * 18;
-      const g = 9 + Math.floor(Math.random() * 8);
-      const k = 1 + Math.floor(Math.random() * 3);
+      const c = 95 + lvlNum * 12;
+      const g = 5 + Math.floor(Math.random() * 5);
+      const k = Math.random() < 0.5 ? 1 : 2;
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
       state.keys = toNumericStat(state.keys, 0, 0) + k;
-      if (lockedSkins.length && Math.random() < 0.28) {
+      if (lockedSkins.length && Math.random() < 0.04) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
         state.unlockedSkins.push(won.id);
-        dropText = `Королевский кейс: +${c} ●, +${g} ◆, +${k} 🔑 и новый скин ${won.name}!`;
+        dropText = `Удача! +${c} ●, +${g} ◆, +${k} 🔑 и скин ${won.name}!`;
       } else {
         dropText = `Королевский кейс: +${c} ●, +${g} ◆ и +${k} 🔑`;
       }
     } else {
-      const c = 45 + lvlNum * 8;
-      const g = 3 + Math.floor(Math.random() * 4);
+      const c = 35 + lvlNum * 5;
+      const g = 1 + Math.floor(Math.random() * 3);
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
       dropText = `Базовый кейс: +${c} ● и +${g} ◆`;
@@ -2006,55 +2048,77 @@
       return;
     }
     state.lastDailyDate = today;
-    state.coins = toNumericStat(state.coins, 0, 0) + 120;
-    state.keys = toNumericStat(state.keys, 0, 0) + 4;
-    state.gems = toNumericStat(state.gems, 0, 0) + 10;
+    state.coins = toNumericStat(state.coins, 0, 0) + 65;
+    state.keys = toNumericStat(state.keys, 0, 0) + 2;
+    state.gems = toNumericStat(state.gems, 0, 0) + 4;
     playUpgradeSound(3);
-    pushToast("Ежедневка: +120 ●, +4 🔑, +10 ◆");
+    pushToast("Ежедневка: +65 ●, +2 🔑, +4 ◆");
     saveState();
     renderAll();
   }
 
   function activateTempBoost() {
     const curGems = toNumericStat(state.gems, 0, 0);
-    if (curGems < 12) {
-      pushToast("Нужно 12 ◆ для активации буста");
+    if (curGems < 20) {
+      pushToast("Нужно 20 ◆ для активации буста");
       return;
     }
-    state.gems = curGems - 12;
-    boostTimer += 30;
+    state.gems = curGems - 20;
+    boostTimer += 25;
     playUpgradeSound(3);
-    pushToast("Активирован буст 2.0x на 30 сек");
+    pushToast("Активирован буст 1.75x на 25 сек");
     saveState();
     renderAll();
   }
 
-  // --- АДМИН-ПАНЕЛЬ (ДОСТУП ТОЛЬКО ПО ПАРОЛЮ ПРИ КАЖДОМ ВХОДЕ) ---
-  function submitAdminPassword() {
+  // --- АДМИН-ПАНЕЛЬ (ПОДТВЕРЖДЕНИЕ ЧЕРЕЗ CLOUDFLARE WORKER + СОХРАНЕНИЕ ДОСТУПА) ---
+  async function submitAdminPassword() {
     const inp = document.getElementById("admin-pass-input");
     const entered = inp ? inp.value : "";
-    if (entered === ADMIN_PASS) {
-      adminUnlockedThisSession = true;
-      adminAuthError = "";
-      playUpgradeSound(3);
-      pushToast("Вход в админ-панель выполнен");
-      fetchOnlinePlayers();
-      renderAll();
-    } else {
+
+    if (!entered) {
       adminUnlockedThisSession = false;
-      adminAuthError = "Неверный пароль администратора";
+      adminAuthError = "Введите пароль администратора";
+      renderAll();
+      return;
+    }
+
+    try {
+      const res = await fetch(ADMIN_AUTH_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: entered })
+      });
+      const data = await res.json();
+
+      if (res.ok && data && data.ok === true) {
+        adminAuthError = "";
+        setAdminConfirmed(true);
+        playUpgradeSound(3);
+        pushToast("Доступ подтверждён через сайт и сохранён");
+        fetchOnlinePlayers();
+        renderAll();
+      } else {
+        setAdminConfirmed(false);
+        adminAuthError = "Неверный пароль администратора";
+        renderAll();
+      }
+    } catch (e) {
+      adminUnlockedThisSession = false;
+      adminAuthError = "Ошибка проверки через Cloudflare Worker";
       renderAll();
     }
   }
 
   function lockAdminSession() {
-    adminUnlockedThisSession = false;
+    setAdminConfirmed(false);
     adminAuthError = "";
+    pushToast("Подтверждение админки сброшено");
     renderAll();
   }
 
   function applySelfAdmin(cardEl) {
-    if (!adminUnlockedThisSession || !cardEl) return;
+    if (!hasAdminAccessForCurrentUser() || !cardEl) return;
     state.coins = parseFlexibleValue(cardEl.querySelector(".adm-coins").value, state.coins, 0);
     state.keys = parseFlexibleValue(cardEl.querySelector(".adm-keys").value, state.keys, 0);
     state.gems = parseFlexibleValue(cardEl.querySelector(".adm-gems").value, state.gems, 0);
@@ -2073,7 +2137,7 @@
   }
 
   async function updateRemotePlayer(nick) {
-    if (!adminUnlockedThisSession) return;
+    if (!hasAdminAccessForCurrentUser()) return;
     const card = document.querySelector(`[data-player-nick="${CSS.escape(nick)}"]`);
     if (!card) return;
 
@@ -2125,7 +2189,7 @@
   }
 
   async function kickRemotePlayer(nick) {
-    if (!adminUnlockedThisSession) return;
+    if (!hasAdminAccessForCurrentUser()) return;
     const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
 
     if (nick === currentUser) {
@@ -2271,27 +2335,27 @@
         <div class="tile-top">
           <div>
             <div class="tile-name">📦 Базовый кейс</div>
-            <div class="tile-sub">Монеты и алмазы</div>
+            <div class="tile-sub">Небольшой запас монет и алмазов</div>
           </div>
-          <span class="tag-price">5 🔑</span>
+          <span class="tag-price">10 🔑</span>
         </div>
       </div>
       <div class="tile" style="margin-bottom:7px;" onclick="openCaseTier('royal', this)">
         <div class="tile-top">
           <div>
             <div class="tile-name">👑 Королевский кейс</div>
-            <div class="tile-sub">Больше монет, ключи и шанс на скин</div>
+            <div class="tile-sub">Монеты, ключи и редкий шанс на скин (4%)</div>
           </div>
-          <span class="tag-price">12 🔑</span>
+          <span class="tag-price">25 🔑</span>
         </div>
       </div>
       <div class="tile" onclick="openCaseTier('mythic', this)">
         <div class="tile-top">
           <div>
             <div class="tile-name">⚡ Мифический кейс</div>
-            <div class="tile-sub">Крупный дроп, 2x буст и высокий шанс скина</div>
+            <div class="tile-sub">Ценный дроп, буст 1.75x и шанс на скин (10%)</div>
           </div>
-          <span class="tag-price">25 🔑</span>
+          <span class="tag-price">55 🔑</span>
         </div>
       </div>
     `;
@@ -2370,7 +2434,7 @@
         <div class="row-between">
           <div>
             <div class="tile-name">Ежедневная награда</div>
-            <div class="tile-sub">+120 монет, +4 ключа, +10 алмазов</div>
+            <div class="tile-sub">+65 монет, +2 ключа, +4 алмаза</div>
           </div>
           <button class="shop-cta" onclick="claimDailyReward()">${claimed ? "Получено" : "Забрать"}</button>
         </div>
@@ -2378,10 +2442,10 @@
       <div class="box-card">
         <div class="row-between">
           <div>
-            <div class="tile-name">Буст дохода и урона (2.0x)</div>
-            <div class="tile-sub">Добавляет +30 сек ускорения • Сейчас: ${boostTimer} сек</div>
+            <div class="tile-name">Буст дохода и урона (1.75x)</div>
+            <div class="tile-sub">Добавляет +25 сек ускорения • Сейчас: ${boostTimer} сек</div>
           </div>
-          <button class="shop-cta" onclick="activateTempBoost()">12 ◆</button>
+          <button class="shop-cta" onclick="activateTempBoost()">20 ◆</button>
         </div>
       </div>
     `;
@@ -2403,7 +2467,7 @@
             <span class="acc-pass">Пароль: ${escapeAttr(rec.password || "—")}</span>
           </div>
           <div class="tile-sub">
-            Монеты: ${escapeAttr(st.coins ?? 80)} ● • Ключи: ${escapeAttr(st.keys ?? 5)} 🔑 • Алмазы: ${escapeAttr(st.gems ?? 15)} ◆ • Кольцо: ${escapeAttr(st.level ?? 1)}
+            Монеты: ${escapeAttr(st.coins ?? 45)} ● • Ключи: ${escapeAttr(st.keys ?? 3)} 🔑 • Алмазы: ${escapeAttr(st.gems ?? 8)} ◆ • Кольцо: ${escapeAttr(st.level ?? 1)}
           </div>
         </div>
       `;
@@ -2411,19 +2475,20 @@
   }
 
   function htmlAdmin() {
-    if (!adminUnlockedThisSession) {
+    const unlocked = hasAdminAccessForCurrentUser();
+    if (!unlocked) {
       return `
         <div class="box-card">
-          <div class="tile-name" style="color:var(--accent);font-size:13px;">Авторизация в админ-панель</div>
+          <div class="tile-name" style="color:var(--accent);font-size:13px;">Подтверждение доступа через сайт</div>
           <div class="tile-sub" style="margin-top:4px;line-height:1.45;">
-            Ввод пароля требуется при каждом входе в админку.
+            Введи пароль для проверки через Cloudflare Worker — после подтверждения доступ сохранится для твоего аккаунта.
           </div>
           <div class="field-group" style="margin-top:10px;">
             <label class="field-label" for="admin-pass-input">Пароль администратора</label>
             <input type="text" id="admin-pass-input" name="admin_access_code_x" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc;" class="input-box" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitAdminPassword()" />
           </div>
           <div class="auth-err">${adminAuthError}</div>
-          <button class="play-action" style="margin-bottom:0;" onclick="submitAdminPassword()">Войти в админку</button>
+          <button class="play-action" style="margin-bottom:0;" onclick="submitAdminPassword()">Подтвердить доступ</button>
         </div>
       `;
     }
@@ -2437,7 +2502,7 @@
         <div class="row-between">
           <div>
             <div class="tile-name">Параметры текущего аккаунта (${escapeAttr(currentUser || "Игрок")})</div>
-            <div class="tile-sub">В поля можно вводить и цифры, и буквы/текст</div>
+            <div class="tile-sub">Подтверждено • В поля можно вводить и цифры, и буквы/текст</div>
           </div>
           <div style="display:flex;gap:5px;">
             <button class="ghost-btn" onclick="lockAdminSession()">Выйти</button>
@@ -2608,11 +2673,11 @@
     document.getElementById("g-level").textContent = formatStatDisplay(state.level);
     document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : getLevelMaxHp(lvlNum);
     document.getElementById("g-meter").style.width = ((((state.cleared || 0) % 10) / 10) * 100) + "%";
-    document.getElementById("g-dps").textContent = (getDamage() * (1 + (spdLvl - 1) * 0.18)).toFixed(1);
+    document.getElementById("g-dps").textContent = (getDamage() * (1 + (spdLvl - 1) * 0.16)).toFixed(1);
 
     const bTag = document.getElementById("g-boost-tag");
     if (bTag) {
-      bTag.innerHTML = boostTimer > 0 ? `Буст: <strong>2.0x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
+      bTag.innerHTML = boostTimer > 0 ? `Буст: <strong>1.75x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
     }
 
     document.getElementById("dock-upgrades").innerHTML = htmlUpgrades();
