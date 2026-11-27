@@ -910,9 +910,9 @@
     <div class="top-cluster">
       <div class="hud-bar">
         <div class="currency-group">
-          <span class="pill">● <span class="v" id="g-coins">45</span></span>
-          <span class="pill">🔑 <span class="v" id="g-keys">3</span></span>
-          <span class="pill">◆ <span class="v" id="g-gems">8</span></span>
+          <span class="pill">● <span class="v" id="g-coins">35</span></span>
+          <span class="pill">🔑 <span class="v" id="g-keys">2</span></span>
+          <span class="pill">◆ <span class="v" id="g-gems">5</span></span>
         </div>
         <button class="ghost-btn" onclick="toStart()">Меню</button>
       </div>
@@ -920,7 +920,7 @@
       <div class="ring-status">
         <div class="ring-status-row">
           <span>Кольцо: <strong id="g-level">1</strong></span>
-          <span>HP: <strong id="g-hp">850</strong></span>
+          <span>HP: <strong id="g-hp">420</strong></span>
         </div>
         <div class="meter"><div class="meter-fill" id="g-meter"></div></div>
       </div>
@@ -928,7 +928,7 @@
 
     <div class="bottom-cluster">
       <div class="play-bar">
-        <span>DPS: <strong id="g-dps">12.0</strong></span>
+        <span>DPS: <strong id="g-dps">10.5</strong></span>
         <span id="g-boost-tag">Буст: <strong>1.0x</strong></span>
       </div>
 
@@ -946,9 +946,9 @@
   <section id="start-overlay">
     <div class="hud-bar">
       <div class="currency-group">
-        <span class="pill">● <span class="v" id="s-coins">45</span></span>
-        <span class="pill">🔑 <span class="v" id="s-keys">3</span></span>
-        <span class="pill">◆ <span class="v" id="s-gems">8</span></span>
+        <span class="pill">● <span class="v" id="s-coins">35</span></span>
+        <span class="pill">🔑 <span class="v" id="s-keys">2</span></span>
+        <span class="pill">◆ <span class="v" id="s-gems">5</span></span>
       </div>
       <button class="ghost-btn" onclick="logoutAccount()">Выйти</button>
     </div>
@@ -960,7 +960,7 @@
       <h1 class="title-main">n1ghtixx ball</h1>
       <div class="user-badge" id="s-user-badge">Аккаунт: игрок</div>
       <p class="subtitle-main">
-        Жёсткая прогрессия, редкие кейсы и скины, тяжёлые квесты и реальный онлайн-топ.
+        Лёгкий старт на первых кольцах, жёсткая эскалация дальше, редкие кейсы и скины, квесты и онлайн-топ.
       </p>
     </div>
 
@@ -1023,31 +1023,31 @@
   const PRESET_COLORS = ["#f6c945", "#4cd98a", "#56b4ff", "#ff8a4c", "#d68aff", "#f26d85"];
 
   const UPGRADES = [
-    { key: "damage", name: "Урон",     base: 75,  mult: 1.48 },
-    { key: "income", name: "Доход",    base: 90,  mult: 1.52 },
-    { key: "speed",  name: "Скорость", base: 105, mult: 1.46 },
-    { key: "pulse",  name: "Импульс",  base: 125, mult: 1.54 }
+    { key: "damage", name: "Урон",     base: 140, mult: 1.62 },
+    { key: "income", name: "Доход",    base: 170, mult: 1.68 },
+    { key: "speed",  name: "Скорость", base: 195, mult: 1.58 },
+    { key: "pulse",  name: "Импульс",  base: 230, mult: 1.70 }
   ];
 
   const SKINS = [
-    { id: "sol",        name: "Sol",        cost: 0,    core: "#ffffff", glow: "#f6c945", iridescent: false },
-    { id: "mint",       name: "Mint",       cost: 65,   core: "#f2fff8", glow: "#4cd98a", iridescent: false },
-    { id: "sky",        name: "Sky",        cost: 120,  core: "#f2f9ff", glow: "#56b4ff", iridescent: false },
-    { id: "ember",      name: "Ember",      cost: 190,  core: "#fff5f0", glow: "#ff8a4c", iridescent: false },
-    { id: "lilac",      name: "Lilac",      cost: 270,  core: "#fbf5ff", glow: "#d68aff", iridescent: false },
-    { id: "rose",       name: "Rose",       cost: 360,  core: "#fff4f6", glow: "#f26d85", iridescent: false },
-    { id: "rainbow",    name: "Rainbow",    cost: 480,  core: "#ffffff", glow: "#ff4fd8", iridescent: true,  hueOffset: 0,   hueSpeed: 135 },
-    { id: "aurora",     name: "Aurora",     cost: 620,  core: "#f0fffb", glow: "#2ef2b8", iridescent: true,  hueOffset: 120, hueSpeed: 100 },
-    { id: "neonwave",   name: "NeonWave",   cost: 780,  core: "#f5f0ff", glow: "#7b61ff", iridescent: true,  hueOffset: 220, hueSpeed: 170 },
-    { id: "solarshift", name: "SolarShift", cost: 950,  core: "#fffbe6", glow: "#ffaa00", iridescent: true,  hueOffset: 45,  hueSpeed: 115 }
+    { id: "sol",        name: "Sol",        cost: 0,     core: "#ffffff", glow: "#f6c945", iridescent: false },
+    { id: "mint",       name: "Mint",       cost: 160,   core: "#f2fff8", glow: "#4cd98a", iridescent: false },
+    { id: "sky",        name: "Sky",        cost: 290,   core: "#f2f9ff", glow: "#56b4ff", iridescent: false },
+    { id: "ember",      name: "Ember",      cost: 460,   core: "#fff5f0", glow: "#ff8a4c", iridescent: false },
+    { id: "lilac",      name: "Lilac",      cost: 680,   core: "#fbf5ff", glow: "#d68aff", iridescent: false },
+    { id: "rose",       name: "Rose",       cost: 920,   core: "#fff4f6", glow: "#f26d85", iridescent: false },
+    { id: "rainbow",    name: "Rainbow",    cost: 1250,  core: "#ffffff", glow: "#ff4fd8", iridescent: true,  hueOffset: 0,   hueSpeed: 135 },
+    { id: "aurora",     name: "Aurora",     cost: 1650,  core: "#f0fffb", glow: "#2ef2b8", iridescent: true,  hueOffset: 120, hueSpeed: 100 },
+    { id: "neonwave",   name: "NeonWave",   cost: 2150,  core: "#f5f0ff", glow: "#7b61ff", iridescent: true,  hueOffset: 220, hueSpeed: 170 },
+    { id: "solarshift", name: "SolarShift", cost: 2800,  core: "#fffbe6", glow: "#ffaa00", iridescent: true,  hueOffset: 45,  hueSpeed: 115 }
   ];
 
   const QUESTS = [
-    { id: "q_rings",  title: "Разрушитель колец", desc: "Пройди 18 колец всего",  goal: 18,   rewardCoins: 140, rewardKeys: 3, rewardGems: 6 },
-    { id: "q_chests", title: "Охотник за кейсами", desc: "Открой 5 любых кейсов",     goal: 5,    rewardCoins: 240, rewardKeys: 5, rewardGems: 14 },
-    { id: "q_upg",    title: "Инженер",           desc: "Купи 12 улучшений",         goal: 12,   rewardCoins: 200, rewardKeys: 4, rewardGems: 10 },
-    { id: "q_skins",  title: "Коллекционер",      desc: "Открой 5 разных скинов",    goal: 5,    rewardCoins: 340, rewardKeys: 7, rewardGems: 18 },
-    { id: "q_coins",  title: "Капитал",           desc: "Накопи 1 500 монет",        goal: 1500, rewardCoins: 280, rewardKeys: 6, rewardGems: 15 }
+    { id: "q_rings",  title: "Разрушитель колец", desc: "Пройди 45 колец всего",   goal: 45,    rewardCoins: 190, rewardKeys: 3, rewardGems: 5 },
+    { id: "q_chests", title: "Охотник за кейсами", desc: "Открой 12 любых кейсов",    goal: 12,    rewardCoins: 320, rewardKeys: 5, rewardGems: 11 },
+    { id: "q_upg",    title: "Инженер",           desc: "Купи 25 улучшений",         goal: 25,    rewardCoins: 280, rewardKeys: 4, rewardGems: 8 },
+    { id: "q_skins",  title: "Коллекционер",      desc: "Открой 6 разных скинов",    goal: 6,     rewardCoins: 480, rewardKeys: 7, rewardGems: 15 },
+    { id: "q_coins",  title: "Капитал",           desc: "Накопи 4 500 монет",        goal: 4500,  rewardCoins: 420, rewardKeys: 6, rewardGems: 12 }
   ];
 
   let authMode = "login";
@@ -1065,19 +1065,27 @@
   let adminAuthError = "";
 
   let onlinePlayersMap = {};
+  let remoteAccountsMap = {};
+
+  function createDefaultProgress() {
+    return {
+      coins: 35,
+      keys: 2,
+      gems: 5,
+      level: 1,
+      cleared: 0,
+      chestsOpened: 0,
+      upgradesBought: 0,
+      claimedQuests: [],
+      lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
+      skin: "sol",
+      unlockedSkins: ["sol"],
+      resetAt: 0
+    };
+  }
 
   let state = {
-    coins: 45,
-    keys: 3,
-    gems: 8,
-    level: 1,
-    cleared: 0,
-    chestsOpened: 0,
-    upgradesBought: 0,
-    claimedQuests: [],
-    lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
-    skin: "sol",
-    unlockedSkins: ["sol"],
+    ...createDefaultProgress(),
     accentColor: "#f6c945",
     soundEnabled: true,
     soundVolume: 0.65,
@@ -1097,9 +1105,13 @@
 
   function hasAdminAccessForCurrentUser() {
     if (!currentUser) return false;
+    if (onlinePlayersMap[currentUser] && onlinePlayersMap[currentUser].adminVerified === false && !adminUnlockedThisSession) {
+      return false;
+    }
+    if (state.adminVerified === true) return true;
     const fromStorage = localStorage.getItem(getAdminStorageKey(currentUser)) === "1";
     const fromRemote = Boolean(onlinePlayersMap[currentUser] && onlinePlayersMap[currentUser].adminVerified);
-    return Boolean(state.adminVerified || fromStorage || fromRemote);
+    return Boolean(fromStorage || fromRemote);
   }
 
   function setAdminConfirmed(confirmed) {
@@ -1171,8 +1183,21 @@
       skin: state.skin || "sol",
       kicked: Boolean(state.kickedSelf),
       adminVerified: Boolean(state.adminVerified),
+      resetAt: Number(state.resetAt) || 0,
       updatedAt: Date.now()
     };
+  }
+
+  function applyProgressResetLocal(resetTs = Date.now()) {
+    const base = createDefaultProgress();
+    state = {
+      ...state,
+      ...base,
+      resetAt: resetTs
+    };
+    boostTimer = 0;
+    initRings();
+    saveState();
   }
 
   async function syncPlayerOnline() {
@@ -1195,17 +1220,41 @@
         const st = (accs[login] && accs[login].state) || {};
         onlinePlayersMap[login] = {
           nick: login,
-          coins: st.coins ?? 45,
-          gems: st.gems ?? 8,
-          keys: st.keys ?? 3,
+          coins: st.coins ?? 35,
+          gems: st.gems ?? 5,
+          keys: st.keys ?? 2,
           level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
           adminVerified: Boolean(st.adminVerified),
+          resetAt: Number(st.resetAt) || 0,
           updatedAt: Date.now()
         };
       });
     }
+  }
+
+  async function fetchRemoteAccounts() {
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    if (!baseUrl) return;
+    try {
+      const res = await fetch(`${baseUrl}/accounts.json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const map = {};
+      if (data && typeof data === "object") {
+        Object.entries(data).forEach(([k, val]) => {
+          if (val && typeof val === "object") {
+            const login = String(val.login || decodeURIComponent(k));
+            map[login] = {
+              login,
+              password: String(val.password ?? "")
+            };
+          }
+        });
+      }
+      remoteAccountsMap = map;
+    } catch (e) {}
   }
 
   async function fetchOnlinePlayers() {
@@ -1217,13 +1266,14 @@
         const st = (accs[login] && accs[login].state) || {};
         nextMap[login] = {
           nick: login,
-          coins: st.coins ?? 45,
-          gems: st.gems ?? 8,
-          keys: st.keys ?? 3,
+          coins: st.coins ?? 35,
+          gems: st.gems ?? 5,
+          keys: st.keys ?? 2,
           level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
           adminVerified: Boolean(st.adminVerified),
+          resetAt: Number(st.resetAt) || 0,
           updatedAt: Date.now()
         };
       });
@@ -1238,6 +1288,7 @@
     }
 
     try {
+      await fetchRemoteAccounts();
       const res = await fetch(`${baseUrl}/players.json`);
       if (!res.ok) return;
       const data = await res.json();
@@ -1254,18 +1305,32 @@
               skin: p.skin || "sol",
               kicked: Boolean(p.kicked),
               adminVerified: Boolean(p.adminVerified),
+              resetAt: Number(p.resetAt) || 0,
               updatedAt: Number(p.updatedAt) || 0
             };
           }
         });
       }
       if (currentUser && nextMap[currentUser]) {
-        if (nextMap[currentUser].kicked && !state.kickedSelf) {
+        const remoteP = nextMap[currentUser];
+        if (remoteP.kicked && !state.kickedSelf) {
           state.kickedSelf = true;
           playing = false;
           saveState();
         }
-        if (nextMap[currentUser].adminVerified && !state.adminVerified) {
+        const remoteResetAt = Number(remoteP.resetAt) || 0;
+        if (remoteResetAt > (Number(state.resetAt) || 0)) {
+          applyProgressResetLocal(remoteResetAt);
+          pushToast("Ваш прогресс был сброшен");
+        }
+        const remoteAdmin = Boolean(remoteP.adminVerified);
+        if (!remoteAdmin && state.adminVerified) {
+          state.adminVerified = false;
+          adminUnlockedThisSession = false;
+          localStorage.removeItem(getAdminStorageKey(currentUser));
+          saveState();
+          pushToast("Доступ к админ-панели был снят");
+        } else if (remoteAdmin && !state.adminVerified) {
           state.adminVerified = true;
           localStorage.setItem(getAdminStorageKey(currentUser), "1");
         }
@@ -1290,17 +1355,7 @@
   function loadAccountState(username) {
     const accs = getAccounts();
     const fresh = {
-      coins: 45,
-      keys: 3,
-      gems: 8,
-      level: 1,
-      cleared: 0,
-      chestsOpened: 0,
-      upgradesBought: 0,
-      claimedQuests: [],
-      lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
-      skin: "sol",
-      unlockedSkins: ["sol"],
+      ...createDefaultProgress(),
       accentColor: "#f6c945",
       soundEnabled: true,
       soundVolume: 0.65,
@@ -1317,7 +1372,7 @@
         claimedQuests: Array.isArray(d.claimedQuests) ? d.claimedQuests : [],
         lvl: { ...fresh.lvl, ...(d.lvl || {}) },
         unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"],
-        adminVerified: Boolean(d.adminVerified || localStorage.getItem(getAdminStorageKey(username)) === "1")
+        adminVerified: Boolean(d.adminVerified && localStorage.getItem(getAdminStorageKey(username)) === "1")
       };
     } else {
       state = fresh;
@@ -1386,6 +1441,7 @@
       }
       accs[login] = { password: pass, state: null };
       saveAccounts(accs);
+      remoteAccountsMap[login] = { login, password: pass };
       currentUser = login;
       localStorage.setItem("n1ghtixx_active_user", login);
       document.getElementById("auth-gate").classList.add("hidden");
@@ -1400,8 +1456,12 @@
             const remoteAcc = await r.json();
             if (remoteAcc && remoteAcc.password === pass) {
               valid = true;
+              remoteAccountsMap[login] = { login, password: pass };
               if (!accs[login]) {
                 accs[login] = { password: pass, state: null };
+                saveAccounts(accs);
+              } else {
+                accs[login].password = pass;
                 saveAccounts(accs);
               }
             }
@@ -1430,6 +1490,49 @@
     currentUser = null;
     localStorage.removeItem("n1ghtixx_active_user");
     document.getElementById("auth-gate").classList.remove("hidden");
+  }
+
+  async function changeAccountPassword() {
+    if (!currentUser) return;
+    const inp = document.getElementById("settings-new-pass");
+    const newPass = inp ? inp.value.trim() : "";
+    if (newPass.length < 4) {
+      pushToast("Новый пароль должен быть минимум 4 символа");
+      return;
+    }
+
+    const accs = getAccounts();
+    if (!accs[currentUser]) {
+      accs[currentUser] = { password: newPass, state: JSON.parse(JSON.stringify(state)) };
+    } else {
+      accs[currentUser].password = newPass;
+    }
+    saveAccounts(accs);
+    remoteAccountsMap[currentUser] = { login: currentUser, password: newPass };
+
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/accounts/${safeKey(currentUser)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ login: currentUser, password: newPass, updatedAt: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    if (inp) inp.value = "";
+    playUpgradeSound(2);
+    pushToast("Пароль аккаунта изменён");
+    renderAll();
+  }
+
+  function resetOwnProgress() {
+    if (!currentUser) return;
+    applyProgressResetLocal(Date.now());
+    playUpgradeSound(1);
+    pushToast("Ваш прогресс сброшен до начала");
+    renderAll();
   }
 
   function hexToRgba(hex, alpha) {
@@ -1543,9 +1646,20 @@
     setTimeout(() => el.classList.remove("glow"), 440);
   }
 
+  // Мало HP на ранней стадии, сильный разгон после 10 кольца
   function getLevelMaxHp(lvl) {
     const l = Math.max(1, toNumericStat(lvl, 1, 1));
-    return Math.round(850 * Math.pow(1.34, l - 1));
+    if (l <= 5) {
+      return Math.round(420 + (l - 1) * 145);
+    }
+    if (l <= 10) {
+      const hp5 = 420 + 4 * 145;
+      return Math.round(hp5 * Math.pow(1.28, l - 5));
+    }
+    const hp5 = 420 + 4 * 145;
+    const hp10 = hp5 * Math.pow(1.28, 5);
+    const lateExtra = Math.pow(1.045, Math.min(40, l - 10));
+    return Math.round(hp10 * Math.pow(1.44, l - 10) * lateExtra);
   }
 
   function getBoostMult() {
@@ -1555,7 +1669,7 @@
   function getDamage() {
     const dmgLvl = toNumericStat(state.lvl.damage, 1, 1);
     const pulseLvl = toNumericStat(state.lvl.pulse, 1, 1);
-    return (12 + (dmgLvl - 1) * 5.5) * (1 + (pulseLvl - 1) * 0.11) * getBoostMult();
+    return (14 + (dmgLvl - 1) * 6.5) * (1 + (pulseLvl - 1) * 0.12) * getBoostMult();
   }
 
   // --- КОЛЬЦА ---
@@ -1589,13 +1703,13 @@
     const baseLvl = toNumericStat(state.level, 1, 1);
     const hp = getLevelMaxHp(baseLvl + idx);
     const dir = (idx + baseLvl) % 2 === 0 ? 1 : -1;
-    const speedBoost = 1 + Math.min(1.4, (baseLvl - 1) * 0.045);
+    const speedBoost = 1 + Math.min(1.5, (baseLvl - 1) * 0.045);
     return {
       radius,
       hp,
       angle: Math.random() * Math.PI * 2,
       rot: dir * (0.017 + Math.random() * 0.011) * speedBoost,
-      gap: Math.max(0.46, 0.64 - Math.min(0.18, (baseLvl - 1) * 0.008)),
+      gap: Math.max(0.46, 0.65 - Math.min(0.19, (baseLvl - 1) * 0.008)),
       color: RING_PALETTE[(idx + baseLvl) % RING_PALETTE.length],
       hit: 0
     };
@@ -1632,15 +1746,15 @@
 
     const lvlNum = toNumericStat(state.level, 1, 1);
     const incLvl = toNumericStat(state.lvl.income, 1, 1);
-    const gain = Math.round((8 + lvlNum * 3) * (1 + (incLvl - 1) * 0.14) * getBoostMult());
+    const gain = Math.round((7 + lvlNum * 2.5) * (1 + (incLvl - 1) * 0.13) * getBoostMult());
     state.coins = toNumericStat(state.coins, 0, 0) + gain;
     state.cleared = (state.cleared || 0) + 1;
 
-    if (Math.random() < 0.07) {
+    if (Math.random() < 0.05) {
       state.keys = toNumericStat(state.keys, 0, 0) + 1;
       pushToast("+1 ключ за прорыв");
     }
-    if (Math.random() < 0.04) {
+    if (Math.random() < 0.025) {
       state.gems = toNumericStat(state.gems, 0, 0) + 1;
       pushToast("+1 редкий алмаз");
     }
@@ -1723,7 +1837,7 @@
           inner.hp -= getDamage();
           inner.hit = 1;
           const incLvl = toNumericStat(state.lvl.income, 1, 1);
-          state.coins = toNumericStat(state.coins, 0, 0) + (0.25 + incLvl * 0.35) * getBoostMult();
+          state.coins = toNumericStat(state.coins, 0, 0) + (0.2 + incLvl * 0.25) * getBoostMult();
           addSparks(ball.x, ball.y, inner.color, 4);
 
           if (inner.hp <= 0) {
@@ -1821,6 +1935,7 @@
 
   // --- НАВИГАЦИЯ ---
   function launchPlay() {
+    if (state.kickedSelf) return;
     ensureAudio();
     playing = true;
     closeSheet();
@@ -1957,7 +2072,7 @@
   }
 
   function openCaseTier(tier, el) {
-    const reqKeys = tier === "mythic" ? 55 : tier === "royal" ? 25 : 10;
+    const reqKeys = tier === "mythic" ? 60 : tier === "royal" ? 28 : 12;
     const curKeys = toNumericStat(state.keys, 0, 0);
     if (curKeys < reqKeys) {
       pushToast(`Нужно ключей: ${reqKeys}`);
@@ -1971,41 +2086,41 @@
     const lvlNum = toNumericStat(state.level, 1, 1);
 
     if (tier === "mythic") {
-      const c = 210 + lvlNum * 22;
-      const g = 10 + Math.floor(Math.random() * 8);
-      const k = 2 + Math.floor(Math.random() * 4);
+      const c = 160 + lvlNum * 14;
+      const g = 7 + Math.floor(Math.random() * 5);
+      const k = 1 + Math.floor(Math.random() * 2);
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
       state.keys = toNumericStat(state.keys, 0, 0) + k;
-      boostTimer = Math.max(boostTimer, 30);
-      if (lockedSkins.length && Math.random() < 0.10) {
+      boostTimer = Math.max(boostTimer, 20);
+      if (lockedSkins.length && Math.random() < 0.015) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
         state.unlockedSkins.push(won.id);
         state.skin = won.id;
-        dropText = `Редкий дроп! +${c} ●, +${g} ◆, +${k} 🔑 и скин ${won.name}!`;
+        dropText = `Сверхредкий дроп! +${c} ●, +${g} ◆, +${k} 🔑 и скин ${won.name}!`;
       } else {
-        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и буст 1.75x 30с`;
+        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и буст 1.75x 20с`;
       }
     } else if (tier === "royal") {
-      const c = 95 + lvlNum * 12;
-      const g = 5 + Math.floor(Math.random() * 5);
-      const k = Math.random() < 0.5 ? 1 : 2;
+      const c = 70 + lvlNum * 7;
+      const g = 3 + Math.floor(Math.random() * 3);
+      const k = Math.random() < 0.25 ? 1 : 0;
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
       state.keys = toNumericStat(state.keys, 0, 0) + k;
-      if (lockedSkins.length && Math.random() < 0.04) {
+      if (lockedSkins.length && Math.random() < 0.005) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
         state.unlockedSkins.push(won.id);
-        dropText = `Удача! +${c} ●, +${g} ◆, +${k} 🔑 и скин ${won.name}!`;
+        dropText = `Невероятно! +${c} ●, +${g} ◆ и скин ${won.name}!`;
       } else {
-        dropText = `Королевский кейс: +${c} ●, +${g} ◆ и +${k} 🔑`;
+        dropText = `Королевский кейс: +${c} ●, +${g} ◆${k ? ` и +${k} 🔑` : ""}`;
       }
     } else {
-      const c = 35 + lvlNum * 5;
-      const g = 1 + Math.floor(Math.random() * 3);
+      const c = 25 + lvlNum * 3;
+      const g = Math.random() < 0.5 ? 1 : 0;
       state.coins = toNumericStat(state.coins, 0, 0) + c;
       state.gems = toNumericStat(state.gems, 0, 0) + g;
-      dropText = `Базовый кейс: +${c} ● и +${g} ◆`;
+      dropText = `Базовый кейс: +${c} ●${g ? ` и +${g} ◆` : ""}`;
     }
 
     playUpgradeSound(4);
@@ -2048,30 +2163,30 @@
       return;
     }
     state.lastDailyDate = today;
-    state.coins = toNumericStat(state.coins, 0, 0) + 65;
-    state.keys = toNumericStat(state.keys, 0, 0) + 2;
-    state.gems = toNumericStat(state.gems, 0, 0) + 4;
+    state.coins = toNumericStat(state.coins, 0, 0) + 45;
+    state.keys = toNumericStat(state.keys, 0, 0) + 1;
+    state.gems = toNumericStat(state.gems, 0, 0) + 2;
     playUpgradeSound(3);
-    pushToast("Ежедневка: +65 ●, +2 🔑, +4 ◆");
+    pushToast("Ежедневка: +45 ●, +1 🔑, +2 ◆");
     saveState();
     renderAll();
   }
 
   function activateTempBoost() {
     const curGems = toNumericStat(state.gems, 0, 0);
-    if (curGems < 20) {
-      pushToast("Нужно 20 ◆ для активации буста");
+    if (curGems < 30) {
+      pushToast("Нужно 30 ◆ для активации буста");
       return;
     }
-    state.gems = curGems - 20;
-    boostTimer += 25;
+    state.gems = curGems - 30;
+    boostTimer += 20;
     playUpgradeSound(3);
-    pushToast("Активирован буст 1.75x на 25 сек");
+    pushToast("Активирован буст 1.75x на 20 сек");
     saveState();
     renderAll();
   }
 
-  // --- АДМИН-ПАНЕЛЬ (ПОДТВЕРЖДЕНИЕ ЧЕРЕЗ CLOUDFLARE WORKER + СОХРАНЕНИЕ ДОСТУПА) ---
+  // --- АДМИН-ПАНЕЛЬ (ПОДТВЕРЖДЕНИЕ ЧЕРЕЗ CLOUDFLARE WORKER + СОХРАНЕНИЕ + СНЯТИЕ АДМИНКИ + СБРОС ПРОГРЕССА + ПАРОЛИ) ---
   async function submitAdminPassword() {
     const inp = document.getElementById("admin-pass-input");
     const entered = inp ? inp.value : "";
@@ -2114,6 +2229,93 @@
     setAdminConfirmed(false);
     adminAuthError = "";
     pushToast("Подтверждение админки сброшено");
+    renderAll();
+  }
+
+  async function revokePlayerAdmin(nick) {
+    if (!hasAdminAccessForCurrentUser()) return;
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+
+    if (onlinePlayersMap[nick]) {
+      onlinePlayersMap[nick].adminVerified = false;
+    }
+
+    if (nick === currentUser) {
+      setAdminConfirmed(false);
+    }
+
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/players/${safeKey(nick)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminVerified: false, updatedAt: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    playUpgradeSound(2);
+    pushToast(`Админка снята с аккаунта ${nick}`);
+    renderAll();
+  }
+
+  async function resetRemotePlayerProgress(nick) {
+    if (!hasAdminAccessForCurrentUser()) return;
+    const resetTs = Date.now();
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    const fresh = createDefaultProgress();
+
+    if (nick === currentUser) {
+      applyProgressResetLocal(resetTs);
+      playUpgradeSound(2);
+      pushToast(`Прогресс аккаунта ${nick} сброшен`);
+      renderAll();
+      return;
+    }
+
+    const updatedSnap = {
+      ...(onlinePlayersMap[nick] || { nick }),
+      nick,
+      coins: fresh.coins,
+      gems: fresh.gems,
+      keys: fresh.keys,
+      level: fresh.level,
+      skin: fresh.skin,
+      resetAt: resetTs,
+      updatedAt: resetTs
+    };
+    onlinePlayersMap[nick] = updatedSnap;
+
+    const accs = getAccounts();
+    if (accs[nick]) {
+      accs[nick].state = {
+        ...(accs[nick].state || {}),
+        ...fresh,
+        resetAt: resetTs
+      };
+      saveAccounts(accs);
+    }
+
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/players/${safeKey(nick)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            coins: fresh.coins,
+            gems: fresh.gems,
+            keys: fresh.keys,
+            level: fresh.level,
+            skin: fresh.skin,
+            resetAt: resetTs,
+            updatedAt: resetTs
+          })
+        });
+      } catch (e) {}
+    }
+
+    playUpgradeSound(2);
+    pushToast(`Прогресс игрока ${nick} сброшен`);
     renderAll();
   }
 
@@ -2335,27 +2537,27 @@
         <div class="tile-top">
           <div>
             <div class="tile-name">📦 Базовый кейс</div>
-            <div class="tile-sub">Небольшой запас монет и алмазов</div>
+            <div class="tile-sub">Небольшой запас монет и шанс на алмаз</div>
           </div>
-          <span class="tag-price">10 🔑</span>
+          <span class="tag-price">12 🔑</span>
         </div>
       </div>
       <div class="tile" style="margin-bottom:7px;" onclick="openCaseTier('royal', this)">
         <div class="tile-top">
           <div>
             <div class="tile-name">👑 Королевский кейс</div>
-            <div class="tile-sub">Монеты, ключи и редкий шанс на скин (4%)</div>
+            <div class="tile-sub">Монеты, алмазы и редкий скин (0.5%)</div>
           </div>
-          <span class="tag-price">25 🔑</span>
+          <span class="tag-price">28 🔑</span>
         </div>
       </div>
       <div class="tile" onclick="openCaseTier('mythic', this)">
         <div class="tile-top">
           <div>
             <div class="tile-name">⚡ Мифический кейс</div>
-            <div class="tile-sub">Ценный дроп, буст 1.75x и шанс на скин (10%)</div>
+            <div class="tile-sub">Награды, буст 1.75x и редкий скин (1.5%)</div>
           </div>
-          <span class="tag-price">55 🔑</span>
+          <span class="tag-price">60 🔑</span>
         </div>
       </div>
     `;
@@ -2434,7 +2636,7 @@
         <div class="row-between">
           <div>
             <div class="tile-name">Ежедневная награда</div>
-            <div class="tile-sub">+65 монет, +2 ключа, +4 алмаза</div>
+            <div class="tile-sub">+45 монет, +1 ключ, +2 алмаза</div>
           </div>
           <button class="shop-cta" onclick="claimDailyReward()">${claimed ? "Получено" : "Забрать"}</button>
         </div>
@@ -2443,9 +2645,9 @@
         <div class="row-between">
           <div>
             <div class="tile-name">Буст дохода и урона (1.75x)</div>
-            <div class="tile-sub">Добавляет +25 сек ускорения • Сейчас: ${boostTimer} сек</div>
+            <div class="tile-sub">Добавляет +20 сек ускорения • Сейчас: ${boostTimer} сек</div>
           </div>
-          <button class="shop-cta" onclick="activateTempBoost()">20 ◆</button>
+          <button class="shop-cta" onclick="activateTempBoost()">30 ◆</button>
         </div>
       </div>
     `;
@@ -2453,13 +2655,36 @@
 
   function htmlAccountsVault() {
     const accs = getAccounts();
-    const keys = Object.keys(accs);
+    const combined = {};
+
+    Object.entries(remoteAccountsMap || {}).forEach(([login, rec]) => {
+      combined[login] = {
+        login,
+        password: rec.password || "—",
+        state: (accs[login] && accs[login].state) || null
+      };
+    });
+
+    Object.entries(accs).forEach(([login, rec]) => {
+      combined[login] = {
+        login,
+        password: (rec && rec.password) || (combined[login] && combined[login].password) || "—",
+        state: (rec && rec.state) || (combined[login] && combined[login].state) || null
+      };
+    });
+
+    const keys = Object.keys(combined);
     if (!keys.length) {
-      return `<div class="tile-sub" style="margin-top:6px;">Локальных аккаунтов в этом браузере пока нет.</div>`;
+      return `<div class="tile-sub" style="margin-top:6px;">Аккаунтов в базе и браузере пока нет.</div>`;
     }
     return keys.map(login => {
-      const rec = accs[login] || {};
+      const rec = combined[login] || {};
+      const liveP = onlinePlayersMap[login];
       const st = rec.state || {};
+      const coinsVal = liveP ? liveP.coins : (st.coins ?? 35);
+      const keysVal = liveP ? liveP.keys : (st.keys ?? 2);
+      const gemsVal = liveP ? liveP.gems : (st.gems ?? 5);
+      const lvlVal = liveP ? liveP.level : (st.level ?? 1);
       return `
         <div class="acc-item">
           <div class="row-between">
@@ -2467,7 +2692,7 @@
             <span class="acc-pass">Пароль: ${escapeAttr(rec.password || "—")}</span>
           </div>
           <div class="tile-sub">
-            Монеты: ${escapeAttr(st.coins ?? 45)} ● • Ключи: ${escapeAttr(st.keys ?? 3)} 🔑 • Алмазы: ${escapeAttr(st.gems ?? 8)} ◆ • Кольцо: ${escapeAttr(st.level ?? 1)}
+            Монеты: ${escapeAttr(coinsVal)} ● • Ключи: ${escapeAttr(keysVal)} 🔑 • Алмазы: ${escapeAttr(gemsVal)} ◆ • Кольцо: ${escapeAttr(lvlVal)}
           </div>
         </div>
       `;
@@ -2552,13 +2777,13 @@
 
       <div class="box-card">
         <div class="tile-name">Реальные игроки в сети (${realPlayers.length})</div>
-        <div class="tile-sub">Только настоящие аккаунты из базы</div>
+        <div class="tile-sub">Управление прогрессом, правами и доступом любого игрока</div>
         ${realPlayers.length ? realPlayers.map(p => `
           <div class="box-card" style="margin-top:8px;" data-player-nick="${escapeAttr(p.nick)}">
             <div class="row-between">
               <div>
                 <div class="tile-name">${escapeAttr(p.nick)} ${p.nick === currentUser ? "(вы)" : ""}</div>
-                <div class="tile-sub">Кольцо ${escapeAttr(p.level ?? 1)}${p.kicked ? " • Кикнут" : ""}</div>
+                <div class="tile-sub">Кольцо ${escapeAttr(p.level ?? 1)}${p.adminVerified ? " • Админ" : ""}${p.kicked ? " • Кикнут" : ""}</div>
               </div>
               <span class="tag-price">${escapeAttr(p.coins ?? 0)} ●</span>
             </div>
@@ -2590,6 +2815,8 @@
 
             <div class="admin-actions">
               <button class="shop-cta" onclick="updateRemotePlayer('${p.nick.replace(/'/g, "\\'")}')">Применить</button>
+              <button class="ghost-btn" onclick="resetRemotePlayerProgress('${p.nick.replace(/'/g, "\\'")}')">Сбросить прогресс</button>
+              <button class="ghost-btn" onclick="revokePlayerAdmin('${p.nick.replace(/'/g, "\\'")}')">Снять админку</button>
               <button class="ghost-btn danger" onclick="kickRemotePlayer('${p.nick.replace(/'/g, "\\'")}')">Кикнуть</button>
             </div>
           </div>
@@ -2597,8 +2824,8 @@
       </div>
 
       <div class="box-card">
-        <div class="tile-name">Локальные аккаунты и пароли</div>
-        <div class="tile-sub">Учётные записи, созданные в этом браузере</div>
+        <div class="tile-name">Все аккаунты и пароли игроков</div>
+        <div class="tile-sub">Учётные записи из Firebase и локального хранилища</div>
         ${htmlAccountsVault()}
       </div>
     `;
@@ -2648,6 +2875,25 @@
             <button class="color-btn ${state.accentColor.toLowerCase() === c.toLowerCase() ? "selected" : ""}" style="background:${c};" onclick="applyAccentColor('${c}')"></button>
           `).join("")}
           <input type="color" class="color-wheel" value="${state.accentColor}" oninput="applyAccentColor(this.value)" />
+        </div>
+      </div>
+
+      <div class="box-card">
+        <div class="tile-name">Сменить пароль аккаунта</div>
+        <div class="tile-sub">Обновит пароль для входа в аккаунт ${escapeAttr(currentUser || "игрок")}</div>
+        <div class="field-group" style="margin-top:8px;margin-bottom:8px;">
+          <input type="password" id="settings-new-pass" class="input-box" maxlength="32" placeholder="Новый пароль (минимум 4 символа)" onkeydown="if(event.key==='Enter')changeAccountPassword()" />
+        </div>
+        <button class="shop-cta" onclick="changeAccountPassword()">Сохранить новый пароль</button>
+      </div>
+
+      <div class="box-card">
+        <div class="row-between">
+          <div>
+            <div class="tile-name" style="color:var(--danger);">Сбросить прогресс</div>
+            <div class="tile-sub">Обнулит валюту, кольца, кейсы, квесты и скины</div>
+          </div>
+          <button class="ghost-btn danger" onclick="resetOwnProgress()">Сбросить прогресс</button>
         </div>
       </div>
     `;
