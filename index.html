@@ -59,6 +59,15 @@
       z-index: 1;
     }
 
+    @keyframes hueCycle {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .iridescent-preview {
+      animation: hueCycle 3.2s linear infinite;
+    }
+
     /* --- АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ --- */
     #auth-gate {
       position: absolute;
@@ -168,7 +177,7 @@
       margin-bottom: 8px;
     }
 
-    /* --- ИГРОВОЙ ИНТЕРФЕЙС --- */
+    /* --- МИНИМАЛИСТИЧНЫЙ ИГРОВОЙ ИНТЕРФЕЙС --- */
     #game-layer {
       position: relative;
       z-index: 10;
@@ -184,7 +193,7 @@
     .top-cluster {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       pointer-events: auto;
     }
 
@@ -224,7 +233,7 @@
       color: var(--accent);
     }
 
-    .ghost-btn {
+    .ghost-btn, .shop-cta {
       background: var(--card);
       border: 1px solid var(--line);
       color: var(--text);
@@ -236,12 +245,24 @@
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
+    .shop-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #12100a;
+      font-weight: 800;
+    }
+
+    .shop-cta:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
     .ghost-btn:hover {
       border-color: var(--line-accent);
       background: var(--card-hover);
     }
 
-    .ghost-btn:active {
+    .ghost-btn:active, .shop-cta:active {
       transform: scale(0.97);
     }
 
@@ -255,7 +276,7 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 7px 11px;
+      padding: 6px 11px;
     }
 
     .ring-status-row {
@@ -264,7 +285,7 @@
       align-items: center;
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -291,74 +312,56 @@
     .bottom-cluster {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       pointer-events: auto;
     }
 
-    .status-line {
+    .play-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-    }
-
-    .dps-chip {
+      gap: 8px;
       background: var(--panel);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 5px 10px;
+      border-radius: 14px;
+      padding: 6px 10px;
       font-size: 11px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .dps-chip strong {
+    .play-bar strong {
       color: var(--accent);
     }
 
-    .dock {
+    .quick-dock {
       background: var(--panel);
       backdrop-filter: blur(16px);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 8px;
     }
 
-    .nav-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .nav-item {
-      background: var(--card);
-      border: 1px solid transparent;
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 3px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .nav-item.active {
-      background: var(--accent);
-      color: #12100a;
-      font-weight: 800;
-    }
-
-    .dock-body {
+    .quick-dock.collapsed .quick-grid {
       display: none;
-      max-height: 204px;
-      overflow-y: auto;
-      scrollbar-width: thin;
     }
 
-    .dock-body.active {
-      display: block;
+    .quick-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .quick-dock.collapsed .quick-head {
+      margin-bottom: 0;
+    }
+
+    .quick-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
     }
 
     /* --- СТАРТОВЫЙ ЭКРАН --- */
@@ -434,7 +437,7 @@
 
     .subtitle-main {
       margin: 8px auto 0;
-      max-width: 300px;
+      max-width: 310px;
       font-size: 12px;
       line-height: 1.45;
       color: var(--muted);
@@ -548,14 +551,14 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 6px;
     }
 
     .tile, .box-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 10px;
+      border-radius: 13px;
+      padding: 8px 9px;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.25s ease;
     }
@@ -621,7 +624,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .skins-4 {
+    .skins-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
@@ -641,8 +644,8 @@
     }
 
     .skin-disc {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       margin: 0 auto 4px;
     }
@@ -745,6 +748,24 @@
       gap: 6px;
       flex-wrap: wrap;
       margin-top: 8px;
+    }
+
+    .acc-item {
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .acc-pass {
+      font-family: monospace;
+      color: var(--accent);
+      background: var(--card);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
     }
 
     .switch-chip {
@@ -855,7 +876,7 @@
           <div class="crest-ball" style="width:20px;height:20px;"></div>
         </div>
         <h1>n1ghtixx ball</h1>
-        <p>Войди или зарегистрируй аккаунт по логину и паролю</p>
+        <p>Войди или зарегистрируй аккаунт для участия в онлайн-топе</p>
       </div>
 
       <div class="auth-tabs">
@@ -878,7 +899,7 @@
     </div>
   </div>
 
-  <!-- ИГРОВОЙ СЛОЙ -->
+  <!-- ОСНОВНОЙ ИГРОВОЙ ЭКРАН -->
   <main id="game-layer">
     <div class="top-cluster">
       <div class="hud-bar">
@@ -892,7 +913,7 @@
 
       <div class="ring-status">
         <div class="ring-status-row">
-          <span>Уровень колец: <strong id="g-level">1</strong></span>
+          <span>Кольцо: <strong id="g-level">1</strong></span>
           <span>HP: <strong id="g-hp">350</strong></span>
         </div>
         <div class="meter"><div class="meter-fill" id="g-meter"></div></div>
@@ -900,31 +921,17 @@
     </div>
 
     <div class="bottom-cluster">
-      <div class="status-line">
-        <div class="dps-chip">DPS: <strong id="g-dps">14.0</strong></div>
-        <div class="dps-chip" id="g-boost-tag">Буст: <strong>1.0x</strong></div>
+      <div class="play-bar">
+        <span>DPS: <strong id="g-dps">14.0</strong></span>
+        <span id="g-boost-tag">Буст: <strong>1.0x</strong></span>
       </div>
 
-      <div class="dock">
-        <div class="nav-strip">
-          <button class="nav-item active" data-t="upgrades" onclick="switchDock('upgrades')">Прокачка</button>
-          <button class="nav-item" data-t="chests" onclick="switchDock('chests')">Кейсы</button>
-          <button class="nav-item" data-t="skins" onclick="switchDock('skins')">Скины</button>
-          <button class="nav-item" data-t="leaders" onclick="switchDock('leaders')">Топ</button>
-          <button class="nav-item" data-t="buy" onclick="switchDock('buy')">Купить</button>
-          <button class="nav-item" data-t="events" onclick="switchDock('events')">Бонусы</button>
-          <button class="nav-item" data-t="admin" onclick="switchDock('admin')">Админка</button>
-          <button class="nav-item" data-t="settings" onclick="switchDock('settings')">Настройки</button>
+      <div class="quick-dock" id="quick-dock">
+        <div class="quick-head">
+          <span class="quick-title">Прокачка</span>
+          <button class="ghost-btn" style="padding:4px 8px;font-size:10px;" id="toggle-dock-btn" onclick="toggleQuickDock()">Скрыть</button>
         </div>
-
-        <div class="dock-body active" id="dock-upgrades"></div>
-        <div class="dock-body" id="dock-chests"></div>
-        <div class="dock-body" id="dock-skins"></div>
-        <div class="dock-body" id="dock-leaders"></div>
-        <div class="dock-body" id="dock-buy"></div>
-        <div class="dock-body" id="dock-events"></div>
-        <div class="dock-body" id="dock-admin"></div>
-        <div class="dock-body" id="dock-settings"></div>
+        <div class="quick-grid" id="dock-upgrades"></div>
       </div>
     </div>
   </main>
@@ -947,7 +954,7 @@
       <h1 class="title-main">n1ghtixx ball</h1>
       <div class="user-badge" id="s-user-badge">Аккаунт: игрок</div>
       <p class="subtitle-main">
-        Сложная прогрессия, 12 скинов, кейсы с редким дропом, таблица лидеров и управление.
+        Онлайн-таблица лидеров, переливающиеся скины, сложная прогрессия, квесты и кейсы.
       </p>
     </div>
 
@@ -955,6 +962,7 @@
       <button class="play-action" onclick="launchPlay()">Play</button>
       <div class="menu-matrix">
         <button class="menu-card" onclick="openSheet('upgrades')">Прокачка</button>
+        <button class="menu-card" onclick="openSheet('quests')">Квесты</button>
         <button class="menu-card" onclick="openSheet('chests')">Кейсы</button>
         <button class="menu-card" onclick="openSheet('skins')">Скины</button>
         <button class="menu-card" onclick="openSheet('leaders')">Лидеры</button>
@@ -962,7 +970,6 @@
         <button class="menu-card" onclick="openSheet('events')">Бонусы</button>
         <button class="menu-card" onclick="openSheet('admin')">Админка</button>
         <button class="menu-card" onclick="openSheet('settings')">Настройки</button>
-        <button class="menu-card" onclick="claimDailyReward()">Ежедневка</button>
       </div>
     </div>
   </section>
@@ -982,7 +989,7 @@
   <div class="kicked-box">
     <h2 style="margin:0;color:var(--danger);font-size:20px;">Вы кикнуты с сайта</h2>
     <p style="margin:8px 0 16px;font-size:12px;color:var(--muted);line-height:1.5;">
-      Сессия была отключена через панель управления. Нажми кнопку, чтобы восстановить доступ.
+      Сессия была отключена через панель управления.
     </p>
     <button class="play-action" style="margin-bottom:0;" onclick="unkickSelf()">Восстановить доступ</button>
   </div>
@@ -991,6 +998,9 @@
 <div id="toast-tray"></div>
 
 <script>
+ // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПАРОЛЯ АДМИНКИ ---
+const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
+const ADMIN_PASS = "24102012";
   const canvas = document.getElementById("arena-canvas");
   const ctx = canvas.getContext("2d");
 
@@ -1005,7 +1015,6 @@
   const RING_PALETTE = ["#f6c945", "#ff9f43", "#4cd98a", "#56b4ff", "#d68aff", "#f26d85"];
   const PRESET_COLORS = ["#f6c945", "#4cd98a", "#56b4ff", "#ff8a4c", "#d68aff", "#f26d85"];
 
-  // Более сложная и дорогая прокачка
   const UPGRADES = [
     { key: "damage", name: "Урон",     base: 35, mult: 1.32 },
     { key: "income", name: "Доход",    base: 40, mult: 1.35 },
@@ -1013,35 +1022,41 @@
     { key: "pulse",  name: "Импульс",  base: 55, mult: 1.38 }
   ];
 
-  // 12 скинов с разными цветами и свечением
   const SKINS = [
-    { id: "sol",      name: "Sol",      cost: 0,   core: "#ffffff", glow: "#f6c945" },
-    { id: "mint",     name: "Mint",     cost: 25,  core: "#f2fff8", glow: "#4cd98a" },
-    { id: "sky",      name: "Sky",      cost: 45,  core: "#f2f9ff", glow: "#56b4ff" },
-    { id: "ember",    name: "Ember",    cost: 70,  core: "#fff5f0", glow: "#ff8a4c" },
-    { id: "lilac",    name: "Lilac",    cost: 100, core: "#fbf5ff", glow: "#d68aff" },
-    { id: "rose",     name: "Rose",     cost: 135, core: "#fff4f6", glow: "#f26d85" },
-    { id: "crimson",  name: "Crimson",  cost: 175, core: "#ffe6ea", glow: "#ff3b5c" },
-    { id: "cyan",     name: "Cyanic",   cost: 220, core: "#e6ffff", glow: "#18e0d0" },
-    { id: "goldking", name: "GoldKing", cost: 280, core: "#fff9d6", glow: "#ffd000" },
-    { id: "violet",   name: "Ultra",    cost: 350, core: "#f4e8ff", glow: "#9b5cff" },
-    { id: "lime",     name: "Acid",     cost: 430, core: "#f6ffe0", glow: "#a8f028" },
-    { id: "abyss",    name: "Abyss",    cost: 520, core: "#e8f0ff", glow: "#4c7dff" }
+    { id: "sol",        name: "Sol",        cost: 0,   core: "#ffffff", glow: "#f6c945", iridescent: false },
+    { id: "mint",       name: "Mint",       cost: 25,  core: "#f2fff8", glow: "#4cd98a", iridescent: false },
+    { id: "sky",        name: "Sky",        cost: 45,  core: "#f2f9ff", glow: "#56b4ff", iridescent: false },
+    { id: "ember",      name: "Ember",      cost: 70,  core: "#fff5f0", glow: "#ff8a4c", iridescent: false },
+    { id: "lilac",      name: "Lilac",      cost: 100, core: "#fbf5ff", glow: "#d68aff", iridescent: false },
+    { id: "rose",       name: "Rose",       cost: 135, core: "#fff4f6", glow: "#f26d85", iridescent: false },
+    { id: "rainbow",    name: "Rainbow",    cost: 180, core: "#ffffff", glow: "#ff4fd8", iridescent: true,  hueOffset: 0,   hueSpeed: 130 },
+    { id: "aurora",     name: "Aurora",     cost: 240, core: "#f0fffb", glow: "#2ef2b8", iridescent: true,  hueOffset: 120, hueSpeed: 95 },
+    { id: "neonwave",   name: "NeonWave",   cost: 310, core: "#f5f0ff", glow: "#7b61ff", iridescent: true,  hueOffset: 220, hueSpeed: 165 },
+    { id: "solarshift", name: "SolarShift", cost: 390, core: "#fffbe6", glow: "#ffaa00", iridescent: true,  hueOffset: 45,  hueSpeed: 110 }
   ];
 
-  const RIVAL_PLAYERS = [
-    { id: "r1", nick: "vortex_99",   coins: 4820, gems: 190, keys: 42, level: 24, skin: "crimson", status: "Онлайн" },
-    { id: "r2", nick: "kuro_drift",  coins: 3150, gems: 265, keys: 29, level: 19, skin: "cyan",    status: "Онлайн" },
-    { id: "r3", nick: "mira_glow",   coins: 1940, gems: 120, keys: 64, level: 15, skin: "lilac",   status: "В игре" },
-    { id: "r4", nick: "zxc_pulse",   coins: 890,  gems: 75,  keys: 18, level: 11, skin: "ember",   status: "АФК" }
+  const QUESTS = [
+    { id: "q_rings",  title: "Разрушитель колец", desc: "Пройди 5 колец за игру", goal: 5,   rewardCoins: 90,  rewardKeys: 2, rewardGems: 4 },
+    { id: "q_chests", title: "Охотник за кейсами", desc: "Открой 2 любых кейса",    goal: 2,   rewardCoins: 140, rewardKeys: 3, rewardGems: 8 },
+    { id: "q_upg",    title: "Инженер",           desc: "Купи 4 улучшения",        goal: 4,   rewardCoins: 110, rewardKeys: 2, rewardGems: 6 },
+    { id: "q_skins",  title: "Коллекционер",      desc: "Открой 3 разных скина",   goal: 3,   rewardCoins: 180, rewardKeys: 4, rewardGems: 10 },
+    { id: "q_coins",  title: "Капитал",           desc: "Накопи 400 монет",        goal: 400, rewardCoins: 150, rewardKeys: 3, rewardGems: 7 }
   ];
 
   let authMode = "login";
   let currentUser = null;
   let playing = false;
+  let dockCollapsed = false;
   let sheetSection = null;
   let leaderTab = "coins";
   let boostTimer = 0;
+
+  // Авторизация в админку действует строго для текущего открытия вкладки/раздела и сбрасывается при закрытии
+  let adminUnlockedThisSession = false;
+  let adminAuthError = "";
+
+  // Реальные игроки из онлайн-базы (или локальных аккаунтов, если FIREBASE_DB_URL не задан)
+  let onlinePlayersMap = {};
 
   let state = {
     coins: 80,
@@ -1049,6 +1064,9 @@
     gems: 15,
     level: 1,
     cleared: 0,
+    chestsOpened: 0,
+    upgradesBought: 0,
+    claimedQuests: [],
     lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
     skin: "sol",
     unlockedSkins: ["sol"],
@@ -1057,9 +1075,12 @@
     soundVolume: 0.65,
     vibrateEnabled: true,
     kickedSelf: false,
-    lastDailyDate: "",
-    rivals: JSON.parse(JSON.stringify(RIVAL_PLAYERS))
+    lastDailyDate: ""
   };
+
+  function safeKey(str) {
+    return encodeURIComponent(String(str || "").trim().toLowerCase());
+  }
 
   function getAccounts() {
     try {
@@ -1073,13 +1094,119 @@
     localStorage.setItem("n1ghtixx_accounts_v1", JSON.stringify(accs));
   }
 
+  function buildPlayerSnapshot() {
+    return {
+      nick: currentUser || "Игрок",
+      coins: Math.floor(state.coins),
+      gems: Math.floor(state.gems),
+      keys: Math.floor(state.keys),
+      level: Math.max(1, Math.floor(state.level)),
+      skin: state.skin || "sol",
+      kicked: Boolean(state.kickedSelf),
+      updatedAt: Date.now()
+    };
+  }
+
+  async function syncPlayerOnline() {
+    if (!currentUser) return;
+    const snap = buildPlayerSnapshot();
+    onlinePlayersMap[currentUser] = snap;
+
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/players/${safeKey(currentUser)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(snap)
+        });
+      } catch (e) {}
+    } else {
+      // Фолбэк для теста в одном браузере, пока не подключён FIREBASE_DB_URL
+      const accs = getAccounts();
+      Object.keys(accs).forEach(login => {
+        const st = (accs[login] && accs[login].state) || {};
+        onlinePlayersMap[login] = {
+          nick: login,
+          coins: Math.floor(st.coins ?? 80),
+          gems: Math.floor(st.gems ?? 15),
+          keys: Math.floor(st.keys ?? 5),
+          level: Math.max(1, Math.floor(st.level ?? 1)),
+          skin: st.skin || "sol",
+          kicked: Boolean(st.kickedSelf),
+          updatedAt: Date.now()
+        };
+      });
+    }
+  }
+
+  async function fetchOnlinePlayers() {
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    if (!baseUrl) {
+      const accs = getAccounts();
+      const nextMap = {};
+      Object.keys(accs).forEach(login => {
+        const st = (accs[login] && accs[login].state) || {};
+        nextMap[login] = {
+          nick: login,
+          coins: Math.floor(st.coins ?? 80),
+          gems: Math.floor(st.gems ?? 15),
+          keys: Math.floor(st.keys ?? 5),
+          level: Math.max(1, Math.floor(st.level ?? 1)),
+          skin: st.skin || "sol",
+          kicked: Boolean(st.kickedSelf),
+          updatedAt: Date.now()
+        };
+      });
+      if (currentUser) {
+        nextMap[currentUser] = buildPlayerSnapshot();
+      }
+      onlinePlayersMap = nextMap;
+      if (sheetSection === "leaders" || sheetSection === "admin") {
+        renderAll();
+      }
+      return;
+    }
+
+    try {
+      const res = await fetch(`${baseUrl}/players.json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const nextMap = {};
+      if (data && typeof data === "object") {
+        Object.values(data).forEach(p => {
+          if (p && p.nick) {
+            nextMap[p.nick] = {
+              nick: String(p.nick),
+              coins: Number(p.coins) || 0,
+              gems: Number(p.gems) || 0,
+              keys: Number(p.keys) || 0,
+              level: Number(p.level) || 1,
+              skin: p.skin || "sol",
+              kicked: Boolean(p.kicked),
+              updatedAt: Number(p.updatedAt) || 0
+            };
+          }
+        });
+      }
+      if (currentUser && nextMap[currentUser] && nextMap[currentUser].kicked && !state.kickedSelf) {
+        state.kickedSelf = true;
+        playing = false;
+        saveState();
+      }
+      onlinePlayersMap = nextMap;
+      renderAll();
+    } catch (e) {}
+  }
+
   function saveState() {
     if (!currentUser) return;
     const accs = getAccounts();
     if (accs[currentUser]) {
-      accs[currentUser].state = state;
+      accs[currentUser].state = JSON.parse(JSON.stringify(state));
       saveAccounts(accs);
     }
+    syncPlayerOnline();
   }
 
   function loadAccountState(username) {
@@ -1090,6 +1217,9 @@
       gems: 15,
       level: 1,
       cleared: 0,
+      chestsOpened: 0,
+      upgradesBought: 0,
+      claimedQuests: [],
       lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
       skin: "sol",
       unlockedSkins: ["sol"],
@@ -1098,23 +1228,24 @@
       soundVolume: 0.65,
       vibrateEnabled: true,
       kickedSelf: false,
-      lastDailyDate: "",
-      rivals: JSON.parse(JSON.stringify(RIVAL_PLAYERS))
+      lastDailyDate: ""
     };
     if (accs[username] && accs[username].state) {
       const d = accs[username].state;
       state = {
         ...fresh,
         ...d,
+        claimedQuests: Array.isArray(d.claimedQuests) ? d.claimedQuests : [],
         lvl: { ...fresh.lvl, ...(d.lvl || {}) },
-        unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"],
-        rivals: Array.isArray(d.rivals) && d.rivals.length ? d.rivals : JSON.parse(JSON.stringify(RIVAL_PLAYERS))
+        unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"]
       };
     } else {
       state = fresh;
     }
     applyAccentColor(state.accentColor || "#f6c945", false);
     initRings();
+    saveState();
+    fetchOnlinePlayers();
     renderAll();
   }
 
@@ -1126,7 +1257,7 @@
     document.getElementById("auth-err").textContent = "";
   }
 
-  function submitAuth() {
+  async function submitAuth() {
     const login = document.getElementById("auth-login").value.trim();
     const pass = document.getElementById("auth-pass").value;
     const errEl = document.getElementById("auth-err");
@@ -1140,11 +1271,28 @@
       return;
     }
 
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
     const accs = getAccounts();
+
     if (authMode === "reg") {
       if (accs[login]) {
         errEl.textContent = "Такой логин уже занят — выбери Вход";
         return;
+      }
+      if (baseUrl) {
+        try {
+          const checkRes = await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`);
+          const existing = await checkRes.json();
+          if (existing) {
+            errEl.textContent = "Такой логин уже зарегистрирован в сети";
+            return;
+          }
+          await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ login, password: pass, createdAt: Date.now() })
+          });
+        } catch (e) {}
       }
       accs[login] = { password: pass, state: null };
       saveAccounts(accs);
@@ -1154,7 +1302,24 @@
       loadAccountState(login);
       pushToast(`Аккаунт ${login} зарегистрирован`);
     } else {
-      if (!accs[login] || accs[login].password !== pass) {
+      let valid = false;
+      if (baseUrl) {
+        try {
+          const r = await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`);
+          const remoteAcc = await r.json();
+          if (remoteAcc && remoteAcc.password === pass) {
+            valid = true;
+            if (!accs[login]) {
+              accs[login] = { password: pass, state: null };
+              saveAccounts(accs);
+            }
+          }
+        } catch (e) {}
+      }
+      if (!valid && accs[login] && accs[login].password === pass) {
+        valid = true;
+      }
+      if (!valid) {
         errEl.textContent = "Неверный логин или пароль";
         return;
       }
@@ -1169,6 +1334,7 @@
   function logoutAccount() {
     saveState();
     playing = false;
+    adminUnlockedThisSession = false;
     currentUser = null;
     localStorage.removeItem("n1ghtixx_active_user");
     document.getElementById("auth-gate").classList.remove("hidden");
@@ -1181,6 +1347,23 @@
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function getSkinColors(skin, nowMs, phaseShift = 0) {
+    if (!skin || !skin.iridescent) {
+      return {
+        core: (skin && skin.core) || "#ffffff",
+        glow: (skin && skin.glow) || "#f6c945",
+        trail: hexToRgba((skin && skin.glow) || "#f6c945", 0.34)
+      };
+    }
+    const baseHue = ((nowMs / 1000) * (skin.hueSpeed || 120) + (skin.hueOffset || 0) + phaseShift) % 360;
+    const secondHue = (baseHue + 60) % 360;
+    return {
+      core: `hsl(${baseHue.toFixed(0)}, 100%, 82%)`,
+      glow: `hsl(${secondHue.toFixed(0)}, 100%, 60%)`,
+      trail: `hsla(${baseHue.toFixed(0)}, 100%, 62%, 0.42)`
+    };
   }
 
   // --- ЗВУК И ВИБРАЦИЯ ---
@@ -1269,7 +1452,6 @@
     setTimeout(() => el.classList.remove("glow"), 440);
   }
 
-  // Более сложный рост HP колец
   function getLevelMaxHp(lvl) {
     const l = Math.max(1, lvl);
     return Math.round(350 * Math.pow(1.24, l - 1));
@@ -1283,7 +1465,7 @@
     return (14 + (state.lvl.damage - 1) * 7) * (1 + (state.lvl.pulse - 1) * 0.14) * getBoostMult();
   }
 
-  // --- КОЛЬЦА НА ВЕСЬ ЭКРАН С РАССТОЯНИЕМ ---
+  // --- КОЛЬЦА ---
   let rings = [];
   let sparks = [];
   let trail = [];
@@ -1352,7 +1534,6 @@
     playBreakSound(state.level);
     triggerBreakVibration();
 
-    // Более сдержанный доход для сложного развития
     const gain = Math.round((10 + state.level * 4) * (1 + (state.lvl.income - 1) * 0.18) * getBoostMult());
     state.coins += gain;
     state.cleared += 1;
@@ -1462,7 +1643,7 @@
     }
   }
 
-  function drawFullRings() {
+  function drawFullRings(nowMs = 0) {
     ctx.clearRect(0, 0, viewW, viewH);
 
     for (let i = rings.length - 1; i >= 0; i--) {
@@ -1486,16 +1667,18 @@
     const skin = SKINS.find(s => s.id === state.skin) || SKINS[0];
     trail.forEach((pt, idx) => {
       const rad = ball.r * ((idx + 1) / trail.length) * 0.82;
+      const sc = getSkinColors(skin, nowMs, (trail.length - idx) * 14);
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = hexToRgba(skin.glow, 0.32);
+      ctx.fillStyle = sc.trail;
       ctx.fill();
     });
 
+    const ballColors = getSkinColors(skin, nowMs, 0);
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-    ctx.fillStyle = skin.core;
-    ctx.shadowColor = skin.glow;
+    ctx.fillStyle = ballColors.core;
+    ctx.shadowColor = ballColors.glow;
     ctx.shadowBlur = 16;
     ctx.fill();
     ctx.shadowBlur = 0;
@@ -1510,12 +1693,14 @@
     ctx.globalAlpha = 1;
   }
 
-  function renderLoop() {
-    if (playing && currentUser && !state.kickedSelf) {
-      stepRingsGame();
-      drawFullRings();
-      document.getElementById("g-coins").textContent = Math.floor(state.coins);
-      document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : 0;
+  function renderLoop(nowMs = 0) {
+    if (currentUser && !state.kickedSelf) {
+      if (playing) {
+        stepRingsGame();
+        document.getElementById("g-coins").textContent = Math.floor(state.coins);
+        document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : 0;
+      }
+      drawFullRings(nowMs);
     }
     requestAnimationFrame(renderLoop);
   }
@@ -1527,6 +1712,12 @@
       if (el) el.innerHTML = boostTimer > 0 ? `Буст: <strong>2.0x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
     }
   }, 1000);
+
+  setInterval(() => {
+    if (currentUser) {
+      fetchOnlinePlayers();
+    }
+  }, 4000);
 
   // --- НАВИГАЦИЯ ---
   function launchPlay() {
@@ -1542,14 +1733,28 @@
     document.getElementById("start-overlay").classList.remove("hidden");
   }
 
+  function toggleQuickDock() {
+    dockCollapsed = !dockCollapsed;
+    const dock = document.getElementById("quick-dock");
+    const btn = document.getElementById("toggle-dock-btn");
+    dock.classList.toggle("collapsed", dockCollapsed);
+    btn.textContent = dockCollapsed ? "Прокачка" : "Скрыть";
+  }
+
   function openSheet(sec) {
     ensureAudio();
+    // При каждом входе в админку требуем пароль заново
+    if (sec === "admin") {
+      adminUnlockedThisSession = false;
+      adminAuthError = "";
+    }
     sheetSection = sec;
     const titles = {
       upgrades: "Прокачка",
+      quests: "Квесты",
       chests: "Кейсы",
       skins: "Скины",
-      leaders: "Таблица лидеров",
+      leaders: "Онлайн-таблица лидеров",
       buy: "Где купить",
       events: "Бонусы и бусты",
       admin: "Админ-панель",
@@ -1557,23 +1762,20 @@
     };
     document.getElementById("sheet-title").textContent = titles[sec] || "Раздел";
     document.getElementById("section-sheet").classList.add("open");
+    if (sec === "leaders" || sec === "admin") {
+      fetchOnlinePlayers();
+    }
     renderAll();
   }
 
   function closeSheet() {
     sheetSection = null;
+    adminUnlockedThisSession = false;
+    adminAuthError = "";
     document.getElementById("section-sheet").classList.remove("open");
   }
 
-  function switchDock(tab) {
-    ensureAudio();
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.t === tab));
-    document.querySelectorAll(".dock-body").forEach(p => p.classList.remove("active"));
-    document.getElementById("dock-" + tab).classList.add("active");
-    renderAll();
-  }
-
-  // --- ЭКОНОМИКА, КЕЙСЫ И СКИНЫ ---
+  // --- ЭКОНОМИКА, КВЕСТЫ, КЕЙСЫ И СКИНЫ ---
   function applyAccentColor(hex, shouldSave = true) {
     state.accentColor = hex;
     document.documentElement.style.setProperty("--accent", hex);
@@ -1597,12 +1799,44 @@
     }
     state.coins -= cost;
     state.lvl[key] = (state.lvl[key] || 1) + 1;
+    state.upgradesBought = (state.upgradesBought || 0) + 1;
     const u = UPGRADES.find(x => x.key === key);
     playUpgradeSound(state.lvl[key]);
     pushToast(`${u.name} → Ур. ${state.lvl[key]}`);
     saveState();
     renderAll();
     glowEl(document.querySelector(`[data-up-key="${key}"]`));
+  }
+
+  function getQuestProgress(q) {
+    if (q.id === "q_rings") return state.cleared || 0;
+    if (q.id === "q_chests") return state.chestsOpened || 0;
+    if (q.id === "q_upg") return state.upgradesBought || 0;
+    if (q.id === "q_skins") return (state.unlockedSkins || []).length;
+    if (q.id === "q_coins") return Math.floor(state.coins);
+    return 0;
+  }
+
+  function claimQuest(id) {
+    const q = QUESTS.find(x => x.id === id);
+    if (!q) return;
+    if (state.claimedQuests.includes(id)) {
+      pushToast("Награда за этот квест уже получена");
+      return;
+    }
+    const cur = getQuestProgress(q);
+    if (cur < q.goal) {
+      pushToast(`Выполнено ${cur} из ${q.goal}`);
+      return;
+    }
+    state.claimedQuests.push(id);
+    state.coins += q.rewardCoins;
+    state.keys += q.rewardKeys;
+    state.gems += q.rewardGems;
+    playUpgradeSound(4);
+    pushToast(`Квест выполнен: +${q.rewardCoins} ●, +${q.rewardKeys} 🔑, +${q.rewardGems} ◆`);
+    saveState();
+    renderAll();
   }
 
   function openCaseTier(tier, el) {
@@ -1612,6 +1846,7 @@
       return;
     }
     state.keys -= reqKeys;
+    state.chestsOpened = (state.chestsOpened || 0) + 1;
 
     const lockedSkins = SKINS.filter(s => !state.unlockedSkins.includes(s.id));
     let dropText = "";
@@ -1715,9 +1950,32 @@
     renderAll();
   }
 
-  // --- АДМИН-ПАНЕЛЬ С ПОДПИСЯМИ У КАЖДОГО ПОЛЯ ---
+  // --- АДМИН-ПАНЕЛЬ (ДОСТУП ТОЛЬКО ПО ПАРОЛЮ ПРИ КАЖДОМ ВХОДЕ) ---
+  function submitAdminPassword() {
+    const inp = document.getElementById("admin-pass-input");
+    const entered = inp ? inp.value : "";
+    if (entered === ADMIN_PASS) {
+      adminUnlockedThisSession = true;
+      adminAuthError = "";
+      playUpgradeSound(3);
+      pushToast("Вход в админ-панель выполнен");
+      fetchOnlinePlayers();
+      renderAll();
+    } else {
+      adminUnlockedThisSession = false;
+      adminAuthError = "Неверный пароль администратора";
+      renderAll();
+    }
+  }
+
+  function lockAdminSession() {
+    adminUnlockedThisSession = false;
+    adminAuthError = "";
+    renderAll();
+  }
+
   function applySelfAdmin(cardEl) {
-    if (!cardEl) return;
+    if (!adminUnlockedThisSession || !cardEl) return;
     const coins = Number(cardEl.querySelector(".adm-coins").value);
     const keys = Number(cardEl.querySelector(".adm-keys").value);
     const gems = Number(cardEl.querySelector(".adm-gems").value);
@@ -1746,60 +2004,82 @@
     glowEl(cardEl);
   }
 
-  function addRivalDevice() {
-    const idx = state.rivals.length + 1;
-    state.rivals.push({
-      id: "r-" + Date.now() + "-" + idx,
-      nick: "player_" + idx,
-      coins: 500 * idx,
-      gems: 50 * idx,
-      keys: 10 * idx,
-      level: Math.max(1, state.level),
-      skin: "sol",
-      status: "Онлайн"
-    });
+  async function updateRemotePlayer(nick) {
+    if (!adminUnlockedThisSession) return;
+    const card = document.querySelector(`[data-player-nick="${CSS.escape(nick)}"]`);
+    if (!card) return;
+
+    const coins = Math.max(0, Math.floor(Number(card.querySelector(".pl-coins").value) || 0));
+    const gems = Math.max(0, Math.floor(Number(card.querySelector(".pl-gems").value) || 0));
+    const keys = Math.max(0, Math.floor(Number(card.querySelector(".pl-keys").value) || 0));
+    const level = Math.max(1, Math.floor(Number(card.querySelector(".pl-lvl").value) || 1));
+    const skin = card.querySelector(".pl-skin").value;
+
+    const updated = {
+      ...(onlinePlayersMap[nick] || { nick }),
+      nick,
+      coins,
+      gems,
+      keys,
+      level,
+      skin,
+      updatedAt: Date.now()
+    };
+    onlinePlayersMap[nick] = updated;
+
+    if (nick === currentUser) {
+      state.coins = coins;
+      state.gems = gems;
+      state.keys = keys;
+      state.level = level;
+      state.skin = skin;
+      if (!state.unlockedSkins.includes(skin)) state.unlockedSkins.push(skin);
+      initRings();
+      saveState();
+    }
+
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/players/${safeKey(nick)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updated)
+        });
+      } catch (e) {}
+    }
+
     playUpgradeSound(2);
-    pushToast("Добавлено устройство в список");
-    saveState();
+    pushToast(`Сохранено для игрока ${nick}`);
     renderAll();
+    glowEl(card);
   }
 
-  function updateRival(id) {
-    const card = document.querySelector(`[data-rival-id="${id}"]`);
-    const item = state.rivals.find(r => r.id === id);
-    if (!card || !item) return;
+  async function kickRemotePlayer(nick) {
+    if (!adminUnlockedThisSession) return;
+    const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
 
-    const nick = card.querySelector(".rv-nick").value.trim();
-    const coins = Number(card.querySelector(".rv-coins").value);
-    const gems = Number(card.querySelector(".rv-gems").value);
-    const keys = Number(card.querySelector(".rv-keys").value);
-    const level = Number(card.querySelector(".rv-lvl").value);
-    const skin = card.querySelector(".rv-skin").value;
-    const status = card.querySelector(".rv-status").value;
+    if (nick === currentUser) {
+      kickSelfDevice();
+      return;
+    }
 
-    if (nick) item.nick = nick;
-    if (Number.isFinite(coins) && coins >= 0) item.coins = Math.floor(coins);
-    if (Number.isFinite(gems) && gems >= 0) item.gems = Math.floor(gems);
-    if (Number.isFinite(keys) && keys >= 0) item.keys = Math.floor(keys);
-    if (Number.isFinite(level) && level >= 1) item.level = Math.floor(level);
-    item.skin = skin;
-    item.status = status;
+    if (onlinePlayersMap[nick]) {
+      onlinePlayersMap[nick].kicked = true;
+    }
+    if (baseUrl) {
+      try {
+        await fetch(`${baseUrl}/players/${safeKey(nick)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kicked: true, updatedAt: Date.now() })
+        });
+      } catch (e) {}
+    }
 
-    playUpgradeSound(2);
-    pushToast(`Сохранено для ${item.nick}`);
-    saveState();
-    renderAll();
-    glowEl(document.querySelector(`[data-rival-id="${id}"]`));
-  }
-
-  function kickRival(id) {
-    const item = state.rivals.find(r => r.id === id);
-    const name = item ? item.nick : "Игрок";
-    state.rivals = state.rivals.filter(r => r.id !== id);
     playBreakSound(3);
     triggerBreakVibration();
-    pushToast(`Кикнут: ${name}`);
-    saveState();
+    pushToast(`Отправлен кик игроку ${nick}`);
     renderAll();
   }
 
@@ -1862,7 +2142,7 @@
   }
 
   function htmlUpgrades() {
-    return `${balanceHeader()}<div class="grid-2">${UPGRADES.map(u => `
+    return `<div class="grid-2">${UPGRADES.map(u => `
       <div class="tile" data-up-key="${u.key}" onclick="buyUpgrade('${u.key}')">
         <div class="tile-top">
           <div>
@@ -1873,6 +2153,31 @@
         </div>
       </div>
     `).join("")}</div>`;
+  }
+
+  function htmlQuests() {
+    return `${balanceHeader()}${QUESTS.map(q => {
+      const cur = Math.min(q.goal, getQuestProgress(q));
+      const pct = Math.min(100, Math.round((cur / q.goal) * 100));
+      const claimed = state.claimedQuests.includes(q.id);
+      const ready = cur >= q.goal && !claimed;
+      return `
+        <div class="box-card">
+          <div class="row-between">
+            <div>
+              <div class="tile-name">${q.title}</div>
+              <div class="tile-sub">${q.desc} • ${cur}/${q.goal}</div>
+            </div>
+            <button class="shop-cta" ${ready ? "" : "disabled"} onclick="claimQuest('${q.id}')">
+              ${claimed ? "Получено" : (ready ? "Забрать" : `${q.rewardCoins}● +${q.rewardGems}◆`)}
+            </button>
+          </div>
+          <div class="meter" style="margin-top:6px;">
+            <div class="meter-fill" style="width:${pct}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join("")}`;
   }
 
   function htmlChests() {
@@ -1908,13 +2213,16 @@
   }
 
   function htmlSkins() {
-    return `${balanceHeader()}<div class="skins-4">${SKINS.map(s => {
+    return `${balanceHeader()}<div class="skins-grid">${SKINS.map(s => {
       const has = state.unlockedSkins.includes(s.id);
       const eq = state.skin === s.id;
+      const previewStyle = s.iridescent
+        ? `background:conic-gradient(from 0deg, #ff4fd8, #f6c945, #2ef2b8, #56b4ff, #9b5cff, #ff4fd8);box-shadow:0 0 12px ${s.glow};`
+        : `background:${s.core};box-shadow:0 0 10px ${s.glow};`;
       return `
         <div class="skin-box ${eq ? "equipped" : ""}" data-skin-id="${s.id}" onclick="selectSkin('${s.id}')">
-          <div class="skin-disc" style="background:${s.core};box-shadow:0 0 10px ${s.glow};"></div>
-          <div class="tile-name">${s.name}</div>
+          <div class="skin-disc ${s.iridescent ? "iridescent-preview" : ""}" style="${previewStyle}"></div>
+          <div class="tile-name">${s.name}${s.iridescent ? " ✨" : ""}</div>
           <div class="tile-sub" style="color:${eq ? "var(--ok)" : (has ? "var(--accent)" : "var(--muted)")};">
             ${eq ? "Надет" : (has ? "Выбрать" : s.cost + " ◆")}
           </div>
@@ -1924,35 +2232,34 @@
   }
 
   function htmlLeaders() {
-    const meNick = currentUser || "Игрок";
-    const entries = [
-      { nick: meNick, coins: Math.floor(state.coins), gems: state.gems, keys: state.keys, isMe: true },
-      ...state.rivals.map(r => ({
-        nick: r.nick,
-        coins: r.coins,
-        gems: r.gems,
-        keys: r.keys,
-        isMe: false
-      }))
-    ];
+    const entries = Object.values(onlinePlayersMap || {});
+    if (currentUser && !entries.some(e => e.nick === currentUser)) {
+      entries.push(buildPlayerSnapshot());
+    }
 
     const sorted = entries.sort((a, b) => (b[leaderTab] || 0) - (a[leaderTab] || 0));
     const unit = leaderTab === "coins" ? "●" : leaderTab === "gems" ? "◆" : "🔑";
 
     return `
       ${balanceHeader()}
+      <div class="tile-sub" style="margin-bottom:8px;">
+        Режим: ${FIREBASE_DB_URL.trim() ? "Онлайн-база подключена" : "Локальный тест (впиши FIREBASE_DB_URL для сети)"} • Игроков: ${sorted.length}
+      </div>
       <div style="display:flex;gap:6px;margin-bottom:8px;">
         <button class="ghost-btn" style="${leaderTab === "coins" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='coins';renderAll();">По монетам</button>
         <button class="ghost-btn" style="${leaderTab === "gems" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='gems';renderAll();">По алмазам</button>
         <button class="ghost-btn" style="${leaderTab === "keys" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='keys';renderAll();">По ключам</button>
       </div>
-      ${sorted.map((row, idx) => `
-        <div class="lb-row ${row.isMe ? "me" : ""}">
-          <span class="lb-rank">#${idx + 1}</span>
-          <span class="lb-nick">${row.nick}${row.isMe ? " (вы)" : ""}</span>
-          <span class="lb-val">${row[leaderTab]} ${unit}</span>
-        </div>
-      `).join("")}
+      ${sorted.length ? sorted.map((row, idx) => {
+        const isMe = row.nick === currentUser;
+        return `
+          <div class="lb-row ${isMe ? "me" : ""}">
+            <span class="lb-rank">#${idx + 1}</span>
+            <span class="lb-nick">${row.nick}${isMe ? " (вы)" : ""}</span>
+            <span class="lb-val">${Number(row[leaderTab] || 0)} ${unit}</span>
+          </div>
+        `;
+      }).join("") : `<div class="tile-sub">Пока нет игроков в таблице.</div>`}
     `;
   }
 
@@ -1995,7 +2302,49 @@
     `;
   }
 
+  function htmlAccountsVault() {
+    const accs = getAccounts();
+    const keys = Object.keys(accs);
+    if (!keys.length) {
+      return `<div class="tile-sub" style="margin-top:6px;">Локальных аккаунтов в этом браузере пока нет.</div>`;
+    }
+    return keys.map(login => {
+      const rec = accs[login] || {};
+      const st = rec.state || {};
+      return `
+        <div class="acc-item">
+          <div class="row-between">
+            <strong>Логин: ${login}</strong>
+            <span class="acc-pass">Пароль: ${rec.password || "—"}</span>
+          </div>
+          <div class="tile-sub">
+            Монеты: ${Math.floor(st.coins ?? 80)} ● • Ключи: ${st.keys ?? 5} 🔑 • Алмазы: ${st.gems ?? 15} ◆ • Кольцо: ${st.level ?? 1}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   function htmlAdmin() {
+    if (!adminUnlockedThisSession) {
+      return `
+        <div class="box-card">
+          <div class="tile-name" style="color:var(--accent);font-size:13px;">Авторизация в админ-панель</div>
+          <div class="tile-sub" style="margin-top:4px;line-height:1.45;">
+            Ввод пароля требуется при каждом входе в админку.
+          </div>
+          <div class="field-group" style="margin-top:10px;">
+            <label class="field-label" for="admin-pass-input">Пароль администратора</label>
+            <input type="password" id="admin-pass-input" class="input-box" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitAdminPassword()" />
+          </div>
+          <div class="auth-err">${adminAuthError}</div>
+          <button class="play-action" style="margin-bottom:0;" onclick="submitAdminPassword()">Войти в админку</button>
+        </div>
+      `;
+    }
+
+    const realPlayers = Object.values(onlinePlayersMap || {});
+
     return `
       ${balanceHeader()}
 
@@ -2005,7 +2354,10 @@
             <div class="tile-name">Параметры текущего аккаунта (${currentUser || "Игрок"})</div>
             <div class="tile-sub">У каждого поля подписано, что именно меняется</div>
           </div>
-          <button class="ghost-btn danger" onclick="kickSelfDevice()">Кикнуть себя</button>
+          <div style="display:flex;gap:5px;">
+            <button class="ghost-btn" onclick="lockAdminSession()">Выйти</button>
+            <button class="ghost-btn danger" onclick="kickSelfDevice()">Кикнуть себя</button>
+          </div>
         </div>
 
         <div class="admin-grid">
@@ -2045,60 +2397,60 @@
 
         <div class="admin-actions">
           <button class="shop-cta" onclick="applySelfAdmin(document.getElementById('self-admin-card'))">Сохранить значения</button>
-          <button class="ghost-btn" onclick="addRivalDevice()">+ Добавить устройство</button>
         </div>
       </div>
 
-      ${state.rivals.map(r => `
-        <div class="box-card" data-rival-id="${r.id}">
-          <div class="row-between">
-            <div>
-              <div class="tile-name">${r.nick}</div>
-              <div class="tile-sub">Статус: ${r.status} • Кольцо ${r.level}</div>
+      <div class="box-card">
+        <div class="tile-name">Реальные игроки в сети (${realPlayers.length})</div>
+        <div class="tile-sub">Только настоящие аккаунты из базы/системы</div>
+        ${realPlayers.length ? realPlayers.map(p => `
+          <div class="box-card" style="margin-top:8px;" data-player-nick="${p.nick}">
+            <div class="row-between">
+              <div>
+                <div class="tile-name">${p.nick} ${p.nick === currentUser ? "(вы)" : ""}</div>
+                <div class="tile-sub">Кольцо ${p.level || 1}${p.kicked ? " • Кикнут" : ""}</div>
+              </div>
+              <span class="tag-price">${p.coins || 0} ●</span>
             </div>
-            <span class="tag-price">${r.coins} ●</span>
-          </div>
 
-          <div class="admin-grid">
-            <div class="admin-field">
-              <label>Никнейм игрока</label>
-              <input type="text" class="rv-nick" value="${r.nick}" />
+            <div class="admin-grid">
+              <div class="admin-field">
+                <label>Монеты (●)</label>
+                <input type="number" min="0" class="pl-coins" value="${p.coins || 0}" />
+              </div>
+              <div class="admin-field">
+                <label>Алмазы (◆)</label>
+                <input type="number" min="0" class="pl-gems" value="${p.gems || 0}" />
+              </div>
+              <div class="admin-field">
+                <label>Ключи (🔑)</label>
+                <input type="number" min="0" class="pl-keys" value="${p.keys || 0}" />
+              </div>
+              <div class="admin-field">
+                <label>Уровень колец</label>
+                <input type="number" min="1" class="pl-lvl" value="${p.level || 1}" />
+              </div>
+              <div class="admin-field" style="grid-column: span 2;">
+                <label>Скин игрока</label>
+                <select class="pl-skin">
+                  ${SKINS.map(s => `<option value="${s.id}" ${p.skin === s.id ? "selected" : ""}>${s.name}</option>`).join("")}
+                </select>
+              </div>
             </div>
-            <div class="admin-field">
-              <label>Монеты (●)</label>
-              <input type="number" min="0" class="rv-coins" value="${r.coins}" />
-            </div>
-            <div class="admin-field">
-              <label>Алмазы (◆)</label>
-              <input type="number" min="0" class="rv-gems" value="${r.gems}" />
-            </div>
-            <div class="admin-field">
-              <label>Ключи (🔑)</label>
-              <input type="number" min="0" class="rv-keys" value="${r.keys}" />
-            </div>
-            <div class="admin-field">
-              <label>Уровень колец</label>
-              <input type="number" min="1" class="rv-lvl" value="${r.level}" />
-            </div>
-            <div class="admin-field">
-              <label>Скин игрока</label>
-              <select class="rv-skin">
-                ${SKINS.map(s => `<option value="${s.id}" ${r.skin === s.id ? "selected" : ""}>${s.name}</option>`).join("")}
-              </select>
-            </div>
-          </div>
 
-          <div class="admin-actions">
-            <select class="input-box rv-status" style="width:auto;padding:6px 8px;font-size:11px;">
-              <option value="Онлайн" ${r.status === "Онлайн" ? "selected" : ""}>Статус: Онлайн</option>
-              <option value="В игре" ${r.status === "В игре" ? "selected" : ""}>Статус: В игре</option>
-              <option value="Ограничен" ${r.status === "Ограничен" ? "selected" : ""}>Статус: Ограничен</option>
-            </select>
-            <button class="shop-cta" onclick="updateRival('${r.id}')">Применить</button>
-            <button class="ghost-btn danger" onclick="kickRival('${r.id}')">Кикнуть</button>
+            <div class="admin-actions">
+              <button class="shop-cta" onclick="updateRemotePlayer('${p.nick.replace(/'/g, "\\'")}')">Применить</button>
+              <button class="ghost-btn danger" onclick="kickRemotePlayer('${p.nick.replace(/'/g, "\\'")}')">Кикнуть</button>
+            </div>
           </div>
-        </div>
-      `).join("")}
+        `).join("") : `<div class="tile-sub" style="margin-top:6px;">Пока нет активных игроков.</div>`}
+      </div>
+
+      <div class="box-card">
+        <div class="tile-name">Локальные аккаунты и пароли</div>
+        <div class="tile-sub">Учётные записи, созданные в этом браузере</div>
+        ${htmlAccountsVault()}
+      </div>
     `;
   }
 
@@ -2173,17 +2525,11 @@
     }
 
     document.getElementById("dock-upgrades").innerHTML = htmlUpgrades();
-    document.getElementById("dock-chests").innerHTML = htmlChests();
-    document.getElementById("dock-skins").innerHTML = htmlSkins();
-    document.getElementById("dock-leaders").innerHTML = htmlLeaders();
-    document.getElementById("dock-buy").innerHTML = htmlBuy();
-    document.getElementById("dock-events").innerHTML = htmlEvents();
-    document.getElementById("dock-admin").innerHTML = htmlAdmin();
-    document.getElementById("dock-settings").innerHTML = htmlSettings();
 
     if (sheetSection) {
       const builders = {
-        upgrades: htmlUpgrades,
+        upgrades: () => balanceHeader() + htmlUpgrades(),
+        quests: htmlQuests,
         chests: htmlChests,
         skins: htmlSkins,
         leaders: htmlLeaders,
@@ -2217,8 +2563,8 @@
     renderAll();
   }
 
-  drawFullRings();
-  renderLoop();
+  drawFullRings(0);
+  renderLoop(0);
 </script>
 </body>
 </html>
