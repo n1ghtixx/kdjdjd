@@ -746,6 +746,10 @@
       outline: none;
     }
 
+    .admin-field input:focus, .admin-field select:focus {
+      border-color: var(--line-accent);
+    }
+
     .admin-actions {
       display: flex;
       gap: 6px;
@@ -826,7 +830,6 @@
       cursor: pointer;
     }
 
-    /* Уведомления: новые сверху, старые уходят вниз */
     #toast-tray {
       position: fixed;
       top: 66px;
@@ -1003,7 +1006,7 @@
 <script>
   // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПАРОЛЯ АДМИНКИ ---
   const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
-  const ADMIN_PASS = "n1ghtixx-admin-2026";
+  const ADMIN_PASS = "24102012";
 
   const canvas = document.getElementById("arena-canvas");
   const ctx = canvas.getContext("2d");
@@ -1087,6 +1090,37 @@
     return encodeURIComponent(String(str || "").trim().toLowerCase());
   }
 
+  function isEditingInsideSheet() {
+    const active = document.activeElement;
+    if (!active || !sheetSection) return false;
+    const sheet = document.getElementById("section-sheet");
+    if (!sheet || !sheet.contains(active)) return false;
+    const tag = (active.tagName || "").toLowerCase();
+    return tag === "input" || tag === "textarea" || tag === "select";
+  }
+
+  function parseFlexibleValue(rawVal, fallbackNum, minVal = 0) {
+    const txt = String(rawVal ?? "").trim();
+    if (!txt) return fallbackNum;
+    const cleaned = txt.replace(",", ".");
+    const num = Number(cleaned);
+    if (Number.isFinite(num)) {
+      return Math.max(minVal, num);
+    }
+    return txt;
+  }
+
+  function toNumericStat(val, fallbackNum, minVal = 0) {
+    if (typeof val === "number" && Number.isFinite(val)) {
+      return Math.max(minVal, val);
+    }
+    const num = Number(String(val ?? "").trim().replace(",", "."));
+    if (Number.isFinite(num)) {
+      return Math.max(minVal, num);
+    }
+    return fallbackNum;
+  }
+
   function getAccounts() {
     try {
       return JSON.parse(localStorage.getItem("n1ghtixx_accounts_v1") || "{}");
@@ -1102,10 +1136,10 @@
   function buildPlayerSnapshot() {
     return {
       nick: currentUser || "Игрок",
-      coins: Math.floor(state.coins),
-      gems: Math.floor(state.gems),
-      keys: Math.floor(state.keys),
-      level: Math.max(1, Math.floor(state.level)),
+      coins: state.coins,
+      gems: state.gems,
+      keys: state.keys,
+      level: state.level,
       skin: state.skin || "sol",
       kicked: Boolean(state.kickedSelf),
       updatedAt: Date.now()
@@ -1132,10 +1166,10 @@
         const st = (accs[login] && accs[login].state) || {};
         onlinePlayersMap[login] = {
           nick: login,
-          coins: Math.floor(st.coins ?? 80),
-          gems: Math.floor(st.gems ?? 15),
-          keys: Math.floor(st.keys ?? 5),
-          level: Math.max(1, Math.floor(st.level ?? 1)),
+          coins: st.coins ?? 80,
+          gems: st.gems ?? 15,
+          keys: st.keys ?? 5,
+          level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
           updatedAt: Date.now()
@@ -1153,10 +1187,10 @@
         const st = (accs[login] && accs[login].state) || {};
         nextMap[login] = {
           nick: login,
-          coins: Math.floor(st.coins ?? 80),
-          gems: Math.floor(st.gems ?? 15),
-          keys: Math.floor(st.keys ?? 5),
-          level: Math.max(1, Math.floor(st.level ?? 1)),
+          coins: st.coins ?? 80,
+          gems: st.gems ?? 15,
+          keys: st.keys ?? 5,
+          level: st.level ?? 1,
           skin: st.skin || "sol",
           kicked: Boolean(st.kickedSelf),
           updatedAt: Date.now()
@@ -1166,7 +1200,7 @@
         nextMap[currentUser] = buildPlayerSnapshot();
       }
       onlinePlayersMap = nextMap;
-      if (sheetSection === "leaders" || sheetSection === "admin") {
+      if (!isEditingInsideSheet() && (sheetSection === "leaders" || (sheetSection === "admin" && !adminUnlockedThisSession))) {
         renderAll();
       }
       return;
@@ -1182,10 +1216,10 @@
           if (p && p.nick) {
             nextMap[p.nick] = {
               nick: String(p.nick),
-              coins: Number(p.coins) || 0,
-              gems: Number(p.gems) || 0,
-              keys: Number(p.keys) || 0,
-              level: Number(p.level) || 1,
+              coins: p.coins ?? 0,
+              gems: p.gems ?? 0,
+              keys: p.keys ?? 0,
+              level: p.level ?? 1,
               skin: p.skin || "sol",
               kicked: Boolean(p.kicked),
               updatedAt: Number(p.updatedAt) || 0
@@ -1199,7 +1233,9 @@
         saveState();
       }
       onlinePlayersMap = nextMap;
-      renderAll();
+      if (!isEditingInsideSheet()) {
+        renderAll();
+      }
     } catch (e) {}
   }
 
@@ -1432,7 +1468,6 @@
     }
   }
 
-  // --- УВЕДОМЛЕНИЯ (НОВЫЕ СВЕРХУ, СТАРЫЕ УХОДЯТ ВНИЗ) ---
   function pushToast(text) {
     const tray = document.getElementById("toast-tray");
     const el = document.createElement("div");
@@ -1468,7 +1503,7 @@
   }
 
   function getLevelMaxHp(lvl) {
-    const l = Math.max(1, lvl);
+    const l = Math.max(1, toNumericStat(lvl, 1, 1));
     return Math.round(350 * Math.pow(1.24, l - 1));
   }
 
@@ -1477,7 +1512,9 @@
   }
 
   function getDamage() {
-    return (14 + (state.lvl.damage - 1) * 7) * (1 + (state.lvl.pulse - 1) * 0.14) * getBoostMult();
+    const dmgLvl = toNumericStat(state.lvl.damage, 1, 1);
+    const pulseLvl = toNumericStat(state.lvl.pulse, 1, 1);
+    return (14 + (dmgLvl - 1) * 7) * (1 + (pulseLvl - 1) * 0.14) * getBoostMult();
   }
 
   // --- КОЛЬЦА ---
@@ -1508,14 +1545,15 @@
   }
 
   function makeRing(radius, idx) {
-    const hp = getLevelMaxHp(state.level + idx);
+    const baseLvl = toNumericStat(state.level, 1, 1);
+    const hp = getLevelMaxHp(baseLvl + idx);
     return {
       radius,
       hp,
       angle: Math.random() * Math.PI * 2,
       rot: (idx % 2 === 0 ? 1 : -1) * (0.012 + Math.random() * 0.008),
       gap: 0.82,
-      color: RING_PALETTE[(idx + state.level) % RING_PALETTE.length],
+      color: RING_PALETTE[(idx + baseLvl) % RING_PALETTE.length],
       hit: 0
     };
   }
@@ -1546,23 +1584,25 @@
 
   function onRingBroken(ring) {
     addSparks(ball.x, ball.y, ring.color, 14);
-    playBreakSound(state.level);
+    playBreakSound(toNumericStat(state.level, 1, 1));
     triggerBreakVibration();
 
-    const gain = Math.round((10 + state.level * 4) * (1 + (state.lvl.income - 1) * 0.18) * getBoostMult());
-    state.coins += gain;
-    state.cleared += 1;
+    const lvlNum = toNumericStat(state.level, 1, 1);
+    const incLvl = toNumericStat(state.lvl.income, 1, 1);
+    const gain = Math.round((10 + lvlNum * 4) * (1 + (incLvl - 1) * 0.18) * getBoostMult());
+    state.coins = toNumericStat(state.coins, 0, 0) + gain;
+    state.cleared = (state.cleared || 0) + 1;
 
     if (Math.random() < 0.14) {
-      state.keys += 1;
+      state.keys = toNumericStat(state.keys, 0, 0) + 1;
       pushToast("+1 ключ за кольцо");
     }
     if (Math.random() < 0.08) {
-      state.gems += 1;
+      state.gems = toNumericStat(state.gems, 0, 0) + 1;
       pushToast("+1 алмаз за кольцо");
     }
 
-    state.level += 1;
+    state.level = lvlNum + 1;
     pushToast(`Кольцо ${state.level} • HP: ${getLevelMaxHp(state.level)}`);
 
     const outer = maxOuterRadius();
@@ -1575,7 +1615,8 @@
   }
 
   function stepRingsGame() {
-    const speedFactor = 1 + (state.lvl.speed - 1) * 0.09;
+    const spdLvl = toNumericStat(state.lvl.speed, 1, 1);
+    const speedFactor = 1 + (spdLvl - 1) * 0.09;
     const speed = 3.5 * speedFactor;
     const mag = Math.hypot(ball.vx, ball.vy) || 1;
     ball.vx = (ball.vx / mag) * speed;
@@ -1638,7 +1679,8 @@
 
           inner.hp -= getDamage();
           inner.hit = 1;
-          state.coins += (0.5 + state.lvl.income * 0.5) * getBoostMult();
+          const incLvl = toNumericStat(state.lvl.income, 1, 1);
+          state.coins = toNumericStat(state.coins, 0, 0) + (0.5 + incLvl * 0.5) * getBoostMult();
           addSparks(ball.x, ball.y, inner.color, 4);
 
           if (inner.hp <= 0) {
@@ -1712,7 +1754,7 @@
     if (currentUser && !state.kickedSelf) {
       if (playing) {
         stepRingsGame();
-        document.getElementById("g-coins").textContent = Math.floor(state.coins);
+        document.getElementById("g-coins").textContent = formatStatDisplay(state.coins);
         document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : 0;
       }
       drawFullRings(nowMs);
@@ -1729,10 +1771,10 @@
   }, 1000);
 
   setInterval(() => {
-    if (currentUser) {
+    if (currentUser && !isEditingInsideSheet()) {
       fetchOnlinePlayers();
     }
-  }, 4000);
+  }, 5000);
 
   // --- НАВИГАЦИЯ ---
   function launchPlay() {
@@ -1818,21 +1860,24 @@
 
   function getUpCost(key) {
     const u = UPGRADES.find(x => x.key === key) || UPGRADES[0];
-    return Math.round(u.base * Math.pow(u.mult, (state.lvl[key] || 1) - 1));
+    const curLvl = toNumericStat(state.lvl[key], 1, 1);
+    return Math.round(u.base * Math.pow(u.mult, curLvl - 1));
   }
 
   function buyUpgrade(key) {
     const cost = getUpCost(key);
-    if (state.coins < cost) {
+    const coinsNum = toNumericStat(state.coins, 0, 0);
+    if (coinsNum < cost) {
       pushToast(`Нужно монет: ${cost}`);
       return;
     }
-    state.coins -= cost;
-    state.lvl[key] = (state.lvl[key] || 1) + 1;
+    state.coins = coinsNum - cost;
+    const nextLvl = toNumericStat(state.lvl[key], 1, 1) + 1;
+    state.lvl[key] = nextLvl;
     state.upgradesBought = (state.upgradesBought || 0) + 1;
     const u = UPGRADES.find(x => x.key === key);
-    playUpgradeSound(state.lvl[key]);
-    pushToast(`${u.name} → Ур. ${state.lvl[key]}`);
+    playUpgradeSound(nextLvl);
+    pushToast(`${u.name} → Ур. ${nextLvl}`);
     saveState();
     renderAll();
     glowEl(document.querySelector(`[data-up-key="${key}"]`));
@@ -1843,7 +1888,7 @@
     if (q.id === "q_chests") return state.chestsOpened || 0;
     if (q.id === "q_upg") return state.upgradesBought || 0;
     if (q.id === "q_skins") return (state.unlockedSkins || []).length;
-    if (q.id === "q_coins") return Math.floor(state.coins);
+    if (q.id === "q_coins") return toNumericStat(state.coins, 0, 0);
     return 0;
   }
 
@@ -1860,9 +1905,9 @@
       return;
     }
     state.claimedQuests.push(id);
-    state.coins += q.rewardCoins;
-    state.keys += q.rewardKeys;
-    state.gems += q.rewardGems;
+    state.coins = toNumericStat(state.coins, 0, 0) + q.rewardCoins;
+    state.keys = toNumericStat(state.keys, 0, 0) + q.rewardKeys;
+    state.gems = toNumericStat(state.gems, 0, 0) + q.rewardGems;
     playUpgradeSound(4);
     pushToast(`Квест выполнен: +${q.rewardCoins} ●, +${q.rewardKeys} 🔑, +${q.rewardGems} ◆`);
     saveState();
@@ -1871,23 +1916,25 @@
 
   function openCaseTier(tier, el) {
     const reqKeys = tier === "mythic" ? 25 : tier === "royal" ? 12 : 5;
-    if (state.keys < reqKeys) {
+    const curKeys = toNumericStat(state.keys, 0, 0);
+    if (curKeys < reqKeys) {
       pushToast(`Нужно ключей: ${reqKeys}`);
       return;
     }
-    state.keys -= reqKeys;
+    state.keys = curKeys - reqKeys;
     state.chestsOpened = (state.chestsOpened || 0) + 1;
 
     const lockedSkins = SKINS.filter(s => !state.unlockedSkins.includes(s.id));
     let dropText = "";
+    const lvlNum = toNumericStat(state.level, 1, 1);
 
     if (tier === "mythic") {
-      const c = 260 + state.level * 35;
+      const c = 260 + lvlNum * 35;
       const g = 18 + Math.floor(Math.random() * 14);
       const k = 4 + Math.floor(Math.random() * 6);
-      state.coins += c;
-      state.gems += g;
-      state.keys += k;
+      state.coins = toNumericStat(state.coins, 0, 0) + c;
+      state.gems = toNumericStat(state.gems, 0, 0) + g;
+      state.keys = toNumericStat(state.keys, 0, 0) + k;
       boostTimer = Math.max(boostTimer, 45);
       if (lockedSkins.length && Math.random() < 0.55) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
@@ -1898,12 +1945,12 @@
         dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и 2x буст 45с!`;
       }
     } else if (tier === "royal") {
-      const c = 120 + state.level * 18;
+      const c = 120 + lvlNum * 18;
       const g = 9 + Math.floor(Math.random() * 8);
       const k = 1 + Math.floor(Math.random() * 3);
-      state.coins += c;
-      state.gems += g;
-      state.keys += k;
+      state.coins = toNumericStat(state.coins, 0, 0) + c;
+      state.gems = toNumericStat(state.gems, 0, 0) + g;
+      state.keys = toNumericStat(state.keys, 0, 0) + k;
       if (lockedSkins.length && Math.random() < 0.28) {
         const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
         state.unlockedSkins.push(won.id);
@@ -1912,10 +1959,10 @@
         dropText = `Королевский кейс: +${c} ●, +${g} ◆ и +${k} 🔑`;
       }
     } else {
-      const c = 45 + state.level * 8;
+      const c = 45 + lvlNum * 8;
       const g = 3 + Math.floor(Math.random() * 4);
-      state.coins += c;
-      state.gems += g;
+      state.coins = toNumericStat(state.coins, 0, 0) + c;
+      state.gems = toNumericStat(state.gems, 0, 0) + g;
       dropText = `Базовый кейс: +${c} ● и +${g} ◆`;
     }
 
@@ -1937,11 +1984,12 @@
       renderAll();
       return;
     }
-    if (state.gems < s.cost) {
+    const curGems = toNumericStat(state.gems, 0, 0);
+    if (curGems < s.cost) {
       pushToast(`Нужно алмазов: ${s.cost}`);
       return;
     }
-    state.gems -= s.cost;
+    state.gems = curGems - s.cost;
     state.unlockedSkins.push(s.id);
     state.skin = s.id;
     playUpgradeSound(3);
@@ -1958,9 +2006,9 @@
       return;
     }
     state.lastDailyDate = today;
-    state.coins += 120;
-    state.keys += 4;
-    state.gems += 10;
+    state.coins = toNumericStat(state.coins, 0, 0) + 120;
+    state.keys = toNumericStat(state.keys, 0, 0) + 4;
+    state.gems = toNumericStat(state.gems, 0, 0) + 10;
     playUpgradeSound(3);
     pushToast("Ежедневка: +120 ●, +4 🔑, +10 ◆");
     saveState();
@@ -1968,11 +2016,12 @@
   }
 
   function activateTempBoost() {
-    if (state.gems < 12) {
+    const curGems = toNumericStat(state.gems, 0, 0);
+    if (curGems < 12) {
       pushToast("Нужно 12 ◆ для активации буста");
       return;
     }
-    state.gems -= 12;
+    state.gems = curGems - 12;
     boostTimer += 30;
     playUpgradeSound(3);
     pushToast("Активирован буст 2.0x на 30 сек");
@@ -2006,27 +2055,16 @@
 
   function applySelfAdmin(cardEl) {
     if (!adminUnlockedThisSession || !cardEl) return;
-    const coins = Number(cardEl.querySelector(".adm-coins").value);
-    const keys = Number(cardEl.querySelector(".adm-keys").value);
-    const gems = Number(cardEl.querySelector(".adm-gems").value);
-    const lvl = Number(cardEl.querySelector(".adm-lvl").value);
-    const dmg = Number(cardEl.querySelector(".adm-dmg").value);
-    const inc = Number(cardEl.querySelector(".adm-inc").value);
-    const spd = Number(cardEl.querySelector(".adm-spd").value);
-    const pls = Number(cardEl.querySelector(".adm-pls").value);
+    state.coins = parseFlexibleValue(cardEl.querySelector(".adm-coins").value, state.coins, 0);
+    state.keys = parseFlexibleValue(cardEl.querySelector(".adm-keys").value, state.keys, 0);
+    state.gems = parseFlexibleValue(cardEl.querySelector(".adm-gems").value, state.gems, 0);
+    state.level = parseFlexibleValue(cardEl.querySelector(".adm-lvl").value, state.level, 1);
+    state.lvl.damage = parseFlexibleValue(cardEl.querySelector(".adm-dmg").value, state.lvl.damage, 1);
+    state.lvl.income = parseFlexibleValue(cardEl.querySelector(".adm-inc").value, state.lvl.income, 1);
+    state.lvl.speed = parseFlexibleValue(cardEl.querySelector(".adm-spd").value, state.lvl.speed, 1);
+    state.lvl.pulse = parseFlexibleValue(cardEl.querySelector(".adm-pls").value, state.lvl.pulse, 1);
 
-    if (Number.isFinite(coins) && coins >= 0) state.coins = Math.floor(coins);
-    if (Number.isFinite(keys) && keys >= 0) state.keys = Math.floor(keys);
-    if (Number.isFinite(gems) && gems >= 0) state.gems = Math.floor(gems);
-    if (Number.isFinite(lvl) && lvl >= 1) {
-      state.level = Math.floor(lvl);
-      initRings();
-    }
-    if (Number.isFinite(dmg) && dmg >= 1) state.lvl.damage = Math.floor(dmg);
-    if (Number.isFinite(inc) && inc >= 1) state.lvl.income = Math.floor(inc);
-    if (Number.isFinite(spd) && spd >= 1) state.lvl.speed = Math.floor(spd);
-    if (Number.isFinite(pls) && pls >= 1) state.lvl.pulse = Math.floor(pls);
-
+    initRings();
     playUpgradeSound(3);
     pushToast("Параметры игрока обновлены");
     saveState();
@@ -2039,14 +2077,15 @@
     const card = document.querySelector(`[data-player-nick="${CSS.escape(nick)}"]`);
     if (!card) return;
 
-    const coins = Math.max(0, Math.floor(Number(card.querySelector(".pl-coins").value) || 0));
-    const gems = Math.max(0, Math.floor(Number(card.querySelector(".pl-gems").value) || 0));
-    const keys = Math.max(0, Math.floor(Number(card.querySelector(".pl-keys").value) || 0));
-    const level = Math.max(1, Math.floor(Number(card.querySelector(".pl-lvl").value) || 1));
+    const prev = onlinePlayersMap[nick] || { nick };
+    const coins = parseFlexibleValue(card.querySelector(".pl-coins").value, prev.coins ?? 0, 0);
+    const gems = parseFlexibleValue(card.querySelector(".pl-gems").value, prev.gems ?? 0, 0);
+    const keys = parseFlexibleValue(card.querySelector(".pl-keys").value, prev.keys ?? 0, 0);
+    const level = parseFlexibleValue(card.querySelector(".pl-lvl").value, prev.level ?? 1, 1);
     const skin = card.querySelector(".pl-skin").value;
 
     const updated = {
-      ...(onlinePlayersMap[nick] || { nick }),
+      ...prev,
       nick,
       coins,
       gems,
@@ -2160,13 +2199,29 @@
   }
 
   // --- РЕНДЕР РАЗДЕЛОВ ---
+  function formatStatDisplay(val) {
+    if (typeof val === "number" && Number.isFinite(val)) {
+      return String(Math.floor(val));
+    }
+    const str = String(val ?? "0").trim();
+    const num = Number(str.replace(",", "."));
+    return Number.isFinite(num) ? String(Math.floor(num)) : str;
+  }
+
+  function escapeAttr(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function balanceHeader() {
-    const c = Math.floor(state.coins);
     return `
       <div class="currency-group" style="margin-bottom:8px;">
-        <span class="pill">Монеты: <span class="v">${c}</span></span>
-        <span class="pill">Ключи: <span class="v">${state.keys}</span></span>
-        <span class="pill">Алмазы: <span class="v">${state.gems}</span></span>
+        <span class="pill">Монеты: <span class="v">${formatStatDisplay(state.coins)}</span></span>
+        <span class="pill">Ключи: <span class="v">${formatStatDisplay(state.keys)}</span></span>
+        <span class="pill">Алмазы: <span class="v">${formatStatDisplay(state.gems)}</span></span>
       </div>
     `;
   }
@@ -2177,7 +2232,7 @@
         <div class="tile-top">
           <div>
             <div class="tile-name">${u.name}</div>
-            <div class="tile-sub">Ур. ${state.lvl[u.key] || 1}</div>
+            <div class="tile-sub">Ур. ${formatStatDisplay(state.lvl[u.key] ?? 1)}</div>
           </div>
           <span class="tag-price">${getUpCost(u.key)} ●</span>
         </div>
@@ -2267,7 +2322,7 @@
       entries.push(buildPlayerSnapshot());
     }
 
-    const sorted = entries.sort((a, b) => (b[leaderTab] || 0) - (a[leaderTab] || 0));
+    const sorted = entries.sort((a, b) => toNumericStat(b[leaderTab], 0, 0) - toNumericStat(a[leaderTab], 0, 0));
     const unit = leaderTab === "coins" ? "●" : leaderTab === "gems" ? "◆" : "🔑";
 
     return `
@@ -2285,8 +2340,8 @@
         return `
           <div class="lb-row ${isMe ? "me" : ""}">
             <span class="lb-rank">#${idx + 1}</span>
-            <span class="lb-nick">${row.nick}${isMe ? " (вы)" : ""}</span>
-            <span class="lb-val">${Number(row[leaderTab] || 0)} ${unit}</span>
+            <span class="lb-nick">${escapeAttr(row.nick)}${isMe ? " (вы)" : ""}</span>
+            <span class="lb-val">${escapeAttr(row[leaderTab] ?? 0)} ${unit}</span>
           </div>
         `;
       }).join("") : `<div class="tile-sub">Пока нет игроков в таблице.</div>`}
@@ -2344,11 +2399,11 @@
       return `
         <div class="acc-item">
           <div class="row-between">
-            <strong>Логин: ${login}</strong>
-            <span class="acc-pass">Пароль: ${rec.password || "—"}</span>
+            <strong>Логин: ${escapeAttr(login)}</strong>
+            <span class="acc-pass">Пароль: ${escapeAttr(rec.password || "—")}</span>
           </div>
           <div class="tile-sub">
-            Монеты: ${Math.floor(st.coins ?? 80)} ● • Ключи: ${st.keys ?? 5} 🔑 • Алмазы: ${st.gems ?? 15} ◆ • Кольцо: ${st.level ?? 1}
+            Монеты: ${escapeAttr(st.coins ?? 80)} ● • Ключи: ${escapeAttr(st.keys ?? 5)} 🔑 • Алмазы: ${escapeAttr(st.gems ?? 15)} ◆ • Кольцо: ${escapeAttr(st.level ?? 1)}
           </div>
         </div>
       `;
@@ -2381,8 +2436,8 @@
       <div class="box-card" id="self-admin-card">
         <div class="row-between">
           <div>
-            <div class="tile-name">Параметры текущего аккаунта (${currentUser || "Игрок"})</div>
-            <div class="tile-sub">У каждого поля подписано, что именно меняется</div>
+            <div class="tile-name">Параметры текущего аккаунта (${escapeAttr(currentUser || "Игрок")})</div>
+            <div class="tile-sub">В поля можно вводить и цифры, и буквы/текст</div>
           </div>
           <div style="display:flex;gap:5px;">
             <button class="ghost-btn" onclick="lockAdminSession()">Выйти</button>
@@ -2393,35 +2448,35 @@
         <div class="admin-grid">
           <div class="admin-field">
             <label>Монеты (●)</label>
-            <input type="number" min="0" class="adm-coins" value="${Math.floor(state.coins)}" />
+            <input type="text" autocomplete="off" class="adm-coins" value="${escapeAttr(state.coins)}" />
           </div>
           <div class="admin-field">
             <label>Ключи (🔑)</label>
-            <input type="number" min="0" class="adm-keys" value="${state.keys}" />
+            <input type="text" autocomplete="off" class="adm-keys" value="${escapeAttr(state.keys)}" />
           </div>
           <div class="admin-field">
             <label>Алмазы (◆)</label>
-            <input type="number" min="0" class="adm-gems" value="${state.gems}" />
+            <input type="text" autocomplete="off" class="adm-gems" value="${escapeAttr(state.gems)}" />
           </div>
           <div class="admin-field">
             <label>Уровень колец</label>
-            <input type="number" min="1" class="adm-lvl" value="${state.level}" />
+            <input type="text" autocomplete="off" class="adm-lvl" value="${escapeAttr(state.level)}" />
           </div>
           <div class="admin-field">
             <label>Уровень урона</label>
-            <input type="number" min="1" class="adm-dmg" value="${state.lvl.damage}" />
+            <input type="text" autocomplete="off" class="adm-dmg" value="${escapeAttr(state.lvl.damage)}" />
           </div>
           <div class="admin-field">
             <label>Уровень дохода</label>
-            <input type="number" min="1" class="adm-inc" value="${state.lvl.income}" />
+            <input type="text" autocomplete="off" class="adm-inc" value="${escapeAttr(state.lvl.income)}" />
           </div>
           <div class="admin-field">
             <label>Уровень скорости</label>
-            <input type="number" min="1" class="adm-spd" value="${state.lvl.speed}" />
+            <input type="text" autocomplete="off" class="adm-spd" value="${escapeAttr(state.lvl.speed)}" />
           </div>
           <div class="admin-field">
             <label>Уровень импульса</label>
-            <input type="number" min="1" class="adm-pls" value="${state.lvl.pulse}" />
+            <input type="text" autocomplete="off" class="adm-pls" value="${escapeAttr(state.lvl.pulse)}" />
           </div>
         </div>
 
@@ -2434,31 +2489,31 @@
         <div class="tile-name">Реальные игроки в сети (${realPlayers.length})</div>
         <div class="tile-sub">Только настоящие аккаунты из базы</div>
         ${realPlayers.length ? realPlayers.map(p => `
-          <div class="box-card" style="margin-top:8px;" data-player-nick="${p.nick}">
+          <div class="box-card" style="margin-top:8px;" data-player-nick="${escapeAttr(p.nick)}">
             <div class="row-between">
               <div>
-                <div class="tile-name">${p.nick} ${p.nick === currentUser ? "(вы)" : ""}</div>
-                <div class="tile-sub">Кольцо ${p.level || 1}${p.kicked ? " • Кикнут" : ""}</div>
+                <div class="tile-name">${escapeAttr(p.nick)} ${p.nick === currentUser ? "(вы)" : ""}</div>
+                <div class="tile-sub">Кольцо ${escapeAttr(p.level ?? 1)}${p.kicked ? " • Кикнут" : ""}</div>
               </div>
-              <span class="tag-price">${p.coins || 0} ●</span>
+              <span class="tag-price">${escapeAttr(p.coins ?? 0)} ●</span>
             </div>
 
             <div class="admin-grid">
               <div class="admin-field">
                 <label>Монеты (●)</label>
-                <input type="number" min="0" class="pl-coins" value="${p.coins || 0}" />
+                <input type="text" autocomplete="off" class="pl-coins" value="${escapeAttr(p.coins ?? 0)}" />
               </div>
               <div class="admin-field">
                 <label>Алмазы (◆)</label>
-                <input type="number" min="0" class="pl-gems" value="${p.gems || 0}" />
+                <input type="text" autocomplete="off" class="pl-gems" value="${escapeAttr(p.gems ?? 0)}" />
               </div>
               <div class="admin-field">
                 <label>Ключи (🔑)</label>
-                <input type="number" min="0" class="pl-keys" value="${p.keys || 0}" />
+                <input type="text" autocomplete="off" class="pl-keys" value="${escapeAttr(p.keys ?? 0)}" />
               </div>
               <div class="admin-field">
                 <label>Уровень колец</label>
-                <input type="number" min="1" class="pl-lvl" value="${p.level || 1}" />
+                <input type="text" autocomplete="off" class="pl-lvl" value="${escapeAttr(p.level ?? 1)}" />
               </div>
               <div class="admin-field" style="grid-column: span 2;">
                 <label>Скин игрока</label>
@@ -2534,20 +2589,26 @@
   }
 
   function renderAll() {
-    const c = Math.floor(state.coins);
+    const c = formatStatDisplay(state.coins);
+    const k = formatStatDisplay(state.keys);
+    const g = formatStatDisplay(state.gems);
+
     document.getElementById("s-coins").textContent = c;
-    document.getElementById("s-keys").textContent = state.keys;
-    document.getElementById("s-gems").textContent = state.gems;
+    document.getElementById("s-keys").textContent = k;
+    document.getElementById("s-gems").textContent = g;
     document.getElementById("s-user-badge").textContent = `Аккаунт: ${currentUser || "гость"}`;
 
     document.getElementById("g-coins").textContent = c;
-    document.getElementById("g-keys").textContent = state.keys;
-    document.getElementById("g-gems").textContent = state.gems;
+    document.getElementById("g-keys").textContent = k;
+    document.getElementById("g-gems").textContent = g;
 
-    document.getElementById("g-level").textContent = state.level;
-    document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : getLevelMaxHp(state.level);
-    document.getElementById("g-meter").style.width = (((state.cleared % 10) / 10) * 100) + "%";
-    document.getElementById("g-dps").textContent = (getDamage() * (1 + (state.lvl.speed - 1) * 0.18)).toFixed(1);
+    const lvlNum = toNumericStat(state.level, 1, 1);
+    const spdLvl = toNumericStat(state.lvl.speed, 1, 1);
+
+    document.getElementById("g-level").textContent = formatStatDisplay(state.level);
+    document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : getLevelMaxHp(lvlNum);
+    document.getElementById("g-meter").style.width = ((((state.cleared || 0) % 10) / 10) * 100) + "%";
+    document.getElementById("g-dps").textContent = (getDamage() * (1 + (spdLvl - 1) * 0.18)).toFixed(1);
 
     const bTag = document.getElementById("g-boost-tag");
     if (bTag) {
@@ -2556,7 +2617,7 @@
 
     document.getElementById("dock-upgrades").innerHTML = htmlUpgrades();
 
-    if (sheetSection) {
+    if (sheetSection && !isEditingInsideSheet()) {
       const builders = {
         upgrades: () => balanceHeader() + htmlUpgrades(),
         quests: htmlQuests,
