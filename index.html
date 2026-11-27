@@ -2365,7 +2365,7 @@
           </div>
           <div class="field-group" style="margin-top:10px;">
             <label class="field-label" for="admin-pass-input">Пароль администратора</label>
-            <input type="password" id="admin-pass-input" class="input-box" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitAdminPassword()" />
+            <input type="text" id="admin-pass-input" name="admin_access_code_x" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc;" class="input-box" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitAdminPassword()" />
           </div>
           <div class="auth-err">${adminAuthError}</div>
           <button class="play-action" style="margin-bottom:0;" onclick="submitAdminPassword()">Войти в админку</button>
