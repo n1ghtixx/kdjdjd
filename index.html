@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>n1ghtixx ball</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f6c945" />
   <style>
     :root {
       --accent: #f6c945;
@@ -413,6 +415,7 @@
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #ffffff, var(--accent));
       box-shadow: 0 0 18px var(--accent-glow);
+      cursor: pointer;
     }
 
     .title-main {
@@ -873,7 +876,7 @@
     <div class="auth-card">
       <div class="auth-logo">
         <div class="crest" style="width:58px;height:58px;margin-bottom:8px;">
-          <div class="crest-ball" style="width:20px;height:20px;"></div>
+          <div class="crest-ball" style="width:20px;height:20px;cursor:default;"></div>
         </div>
         <h1>n1ghtixx ball</h1>
         <p>Войди или зарегистрируй аккаунт для участия в онлайн-топе</p>
@@ -949,12 +952,12 @@
 
     <div class="hero-block">
       <div class="crest">
-        <div class="crest-ball"></div>
+        <div class="crest-ball" id="secret-admin-trigger" onclick="handleSecretAdminTap()"></div>
       </div>
       <h1 class="title-main">n1ghtixx ball</h1>
       <div class="user-badge" id="s-user-badge">Аккаунт: игрок</div>
       <p class="subtitle-main">
-        Онлайн-таблица лидеров, переливающиеся скины, сложная прогрессия, квесты и кейсы.
+        Переливающиеся скины, сложная прогрессия, квесты, кейсы и онлайн-таблица лидеров.
       </p>
     </div>
 
@@ -968,8 +971,8 @@
         <button class="menu-card" onclick="openSheet('leaders')">Лидеры</button>
         <button class="menu-card" onclick="openSheet('buy')">Купить</button>
         <button class="menu-card" onclick="openSheet('events')">Бонусы</button>
-        <button class="menu-card" onclick="openSheet('admin')">Админка</button>
         <button class="menu-card" onclick="openSheet('settings')">Настройки</button>
+        <button class="menu-card" onclick="claimDailyReward()">Ежедневка</button>
       </div>
     </div>
   </section>
@@ -998,9 +1001,10 @@
 <div id="toast-tray"></div>
 
 <script>
- // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПАРОЛЯ АДМИНКИ ---
-const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
-const ADMIN_PASS = "24102012";
+  // --- КОНФИГУРАЦИЯ ОНЛАЙН-БАЗЫ И ПАРОЛЯ АДМИНКИ ---
+  const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
+  const ADMIN_PASS = "n1ghtixx-admin-2026";
+
   const canvas = document.getElementById("arena-canvas");
   const ctx = canvas.getContext("2d");
 
@@ -1051,11 +1055,12 @@ const ADMIN_PASS = "24102012";
   let leaderTab = "coins";
   let boostTimer = 0;
 
-  // Авторизация в админку действует строго для текущего открытия вкладки/раздела и сбрасывается при закрытии
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+
   let adminUnlockedThisSession = false;
   let adminAuthError = "";
 
-  // Реальные игроки из онлайн-базы (или локальных аккаунтов, если FIREBASE_DB_URL не задан)
   let onlinePlayersMap = {};
 
   let state = {
@@ -1122,7 +1127,6 @@ const ADMIN_PASS = "24102012";
         });
       } catch (e) {}
     } else {
-      // Фолбэк для теста в одном браузере, пока не подключён FIREBASE_DB_URL
       const accs = getAccounts();
       Object.keys(accs).forEach(login => {
         const st = (accs[login] && accs[login].state) || {};
@@ -1282,17 +1286,26 @@ const ADMIN_PASS = "24102012";
       if (baseUrl) {
         try {
           const checkRes = await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`);
-          const existing = await checkRes.json();
-          if (existing) {
-            errEl.textContent = "Такой логин уже зарегистрирован в сети";
-            return;
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            if (existing) {
+              errEl.textContent = "Такой логин уже зарегистрирован в сети";
+              return;
+            }
           }
-          await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`, {
+          const putRes = await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ login, password: pass, createdAt: Date.now() })
           });
-        } catch (e) {}
+          if (!putRes.ok) {
+            errEl.textContent = "База отклонила запись — проверь Rules в Firebase";
+            return;
+          }
+        } catch (e) {
+          errEl.textContent = "Ошибка сети при подключении к базе";
+          return;
+        }
       }
       accs[login] = { password: pass, state: null };
       saveAccounts(accs);
@@ -1306,12 +1319,14 @@ const ADMIN_PASS = "24102012";
       if (baseUrl) {
         try {
           const r = await fetch(`${baseUrl}/accounts/${safeKey(login)}.json`);
-          const remoteAcc = await r.json();
-          if (remoteAcc && remoteAcc.password === pass) {
-            valid = true;
-            if (!accs[login]) {
-              accs[login] = { password: pass, state: null };
-              saveAccounts(accs);
+          if (r.ok) {
+            const remoteAcc = await r.json();
+            if (remoteAcc && remoteAcc.password === pass) {
+              valid = true;
+              if (!accs[login]) {
+                accs[login] = { password: pass, state: null };
+                saveAccounts(accs);
+              }
             }
           }
         } catch (e) {}
@@ -1741,9 +1756,24 @@ const ADMIN_PASS = "24102012";
     btn.textContent = dockCollapsed ? "Прокачка" : "Скрыть";
   }
 
+  function handleSecretAdminTap() {
+    ensureAudio();
+    secretTapCount += 1;
+    clearTimeout(secretTapTimer);
+
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      openSheet("admin");
+      return;
+    }
+
+    secretTapTimer = setTimeout(() => {
+      secretTapCount = 0;
+    }, 1500);
+  }
+
   function openSheet(sec) {
     ensureAudio();
-    // При каждом входе в админку требуем пароль заново
     if (sec === "admin") {
       adminUnlockedThisSession = false;
       adminAuthError = "";
@@ -2243,7 +2273,7 @@ const ADMIN_PASS = "24102012";
     return `
       ${balanceHeader()}
       <div class="tile-sub" style="margin-bottom:8px;">
-        Режим: ${FIREBASE_DB_URL.trim() ? "Онлайн-база подключена" : "Локальный тест (впиши FIREBASE_DB_URL для сети)"} • Игроков: ${sorted.length}
+        Онлайн-база подключена • Игроков в сети: ${sorted.length}
       </div>
       <div style="display:flex;gap:6px;margin-bottom:8px;">
         <button class="ghost-btn" style="${leaderTab === "coins" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='coins';renderAll();">По монетам</button>
@@ -2402,7 +2432,7 @@ const ADMIN_PASS = "24102012";
 
       <div class="box-card">
         <div class="tile-name">Реальные игроки в сети (${realPlayers.length})</div>
-        <div class="tile-sub">Только настоящие аккаунты из базы/системы</div>
+        <div class="tile-sub">Только настоящие аккаунты из базы</div>
         ${realPlayers.length ? realPlayers.map(p => `
           <div class="box-card" style="margin-top:8px;" data-player-nick="${p.nick}">
             <div class="row-between">
