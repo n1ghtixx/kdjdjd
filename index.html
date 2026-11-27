@@ -9,14 +9,14 @@
       --accent: #f6c945;
       --accent-soft: rgba(246, 201, 69, 0.14);
       --accent-glow: rgba(246, 201, 69, 0.34);
-      --bg: #0b0a07;
-      --panel: rgba(20, 18, 13, 0.86);
-      --panel-solid: #17150f;
-      --card: #201d15;
-      --card-hover: #29251b;
+      --bg: #0a0906;
+      --panel: rgba(19, 17, 12, 0.88);
+      --panel-solid: #16140e;
+      --card: #1f1c14;
+      --card-hover: #29241a;
       --line: rgba(255, 248, 220, 0.1);
-      --line-accent: rgba(246, 201, 69, 0.48);
-      --text: #f7f4ea;
+      --line-accent: rgba(246, 201, 69, 0.5);
+      --text: #f8f5ec;
       --muted: #a69f8a;
       --ok: #5cd68d;
       --danger: #ff6b6b;
@@ -42,11 +42,11 @@
       position: relative;
       width: 100%;
       height: 100%;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 44%, var(--accent-soft), transparent 62%),
+        radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 64%),
         var(--bg);
     }
 
@@ -59,12 +59,122 @@
       z-index: 1;
     }
 
+    /* --- АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ --- */
+    #auth-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% 25%, var(--accent-soft), transparent 60%),
+        rgba(9, 8, 5, 0.96);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #auth-gate.hidden {
+      display: none;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--panel-solid);
+      border: 1px solid var(--line-accent);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .auth-logo h1 {
+      margin: 6px 0 2px;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .auth-logo p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: #12100a;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: var(--line-accent);
+    }
+
+    .auth-err {
+      min-height: 16px;
+      font-size: 11px;
+      color: var(--danger);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* --- ИГРОВОЙ ИНТЕРФЕЙС --- */
     #game-layer {
       position: relative;
       z-index: 10;
       width: 100%;
       height: 100%;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -74,7 +184,7 @@
     .top-cluster {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
@@ -87,26 +197,26 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 8px 11px;
+      padding: 7px 10px;
     }
 
     .currency-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
@@ -119,7 +229,7 @@
       border: 1px solid var(--line);
       color: var(--text);
       border-radius: 11px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -145,7 +255,7 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 7px 12px;
+      padding: 7px 11px;
     }
 
     .ring-status-row {
@@ -175,18 +285,24 @@
       width: 0%;
       background: var(--accent);
       border-radius: 999px;
-      transition: width 0.22s ease;
+      transition: width 0.2s ease;
     }
 
     .bottom-cluster {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     .dps-chip {
-      align-self: flex-start;
       background: var(--panel);
       backdrop-filter: blur(10px);
       border: 1px solid var(--line);
@@ -195,7 +311,6 @@
       font-size: 11px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      cursor: pointer;
     }
 
     .dps-chip strong {
@@ -207,18 +322,14 @@
       backdrop-filter: blur(16px);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 9px;
+      padding: 8px;
     }
 
     .nav-strip {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      margin-bottom: 9px;
-    }
-
-    .nav-strip.admin-mode {
-      grid-template-columns: repeat(6, 1fr);
+      margin-bottom: 8px;
     }
 
     .nav-item {
@@ -226,10 +337,11 @@
       border: 1px solid transparent;
       color: var(--muted);
       border-radius: 10px;
-      padding: 8px 2px;
+      padding: 7px 3px;
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .nav-item.active {
@@ -238,17 +350,9 @@
       font-weight: 800;
     }
 
-    .admin-only {
-      display: none !important;
-    }
-
-    body.is-admin .admin-only {
-      display: block !important;
-    }
-
     .dock-body {
       display: none;
-      max-height: 196px;
+      max-height: 204px;
       overflow-y: auto;
       scrollbar-width: thin;
     }
@@ -257,9 +361,10 @@
       display: block;
     }
 
+    /* --- СТАРТОВЫЙ ЭКРАН --- */
     #start-overlay {
       position: absolute;
-      inset: 12px;
+      inset: 10px;
       z-index: 30;
       background:
         radial-gradient(circle at 50% 34%, var(--accent-soft), transparent 58%),
@@ -267,7 +372,7 @@
       backdrop-filter: blur(18px);
       border: 1px solid var(--line-accent);
       border-radius: 26px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -283,25 +388,25 @@
     .hero-block {
       text-align: center;
       margin: auto 0;
-      padding: 10px 0;
+      padding: 8px 0;
     }
 
     .crest {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 14px;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       border: 2px solid var(--line-accent);
       background: rgba(255, 255, 255, 0.02);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 36px var(--accent-glow);
+      box-shadow: 0 0 34px var(--accent-glow);
     }
 
     .crest-ball {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #ffffff, var(--accent));
       box-shadow: 0 0 18px var(--accent-glow);
@@ -309,18 +414,29 @@
 
     .title-main {
       margin: 0;
-      font-size: 29px;
-      font-weight: 850;
+      font-size: 28px;
+      font-weight: 900;
       letter-spacing: -0.025em;
       color: var(--text);
-      cursor: pointer;
+    }
+
+    .user-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line-accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
     }
 
     .subtitle-main {
       margin: 8px auto 0;
-      max-width: 290px;
-      font-size: 13px;
-      line-height: 1.48;
+      max-width: 300px;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--muted);
     }
 
@@ -330,12 +446,12 @@
       border-radius: 16px;
       padding: 14px 18px;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 900;
       color: #12100a;
       background: var(--accent);
       box-shadow: 0 10px 26px var(--accent-glow);
       cursor: pointer;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .play-action:active {
@@ -344,37 +460,36 @@
 
     .menu-matrix {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
     .menu-card {
       background: var(--card);
       border: 1px solid var(--line);
       color: var(--text);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12px;
+      border-radius: 13px;
+      padding: 10px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .menu-card.span-wide {
-      grid-column: span 2;
+    .menu-card:hover {
+      border-color: var(--line-accent);
+      background: var(--card-hover);
     }
 
-    body.is-admin .menu-card.span-wide {
-      grid-column: span 1;
-    }
-
+    /* --- МОДАЛЬНЫЙ РАЗДЕЛ --- */
     #section-sheet {
       position: absolute;
-      inset: 12px;
+      inset: 10px;
       z-index: 40;
-      background: linear-gradient(180deg, #1a170f 0%, #100e09 100%);
+      background: linear-gradient(180deg, #1b180f 0%, #100e09 100%);
       border: 1px solid var(--line-accent);
       border-radius: 26px;
-      padding: 16px;
+      padding: 15px;
       display: none;
       flex-direction: column;
       gap: 10px;
@@ -395,7 +510,6 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .sheet-scroll {
@@ -403,12 +517,12 @@
       overflow-y: auto;
     }
 
-    /* --- ЭКРАН КИКА И МОДАЛКА ПАРОЛЯ --- */
-    #kicked-screen, #auth-modal {
+    /* --- ЭКРАН КИКА --- */
+    #kicked-screen {
       position: fixed;
       inset: 0;
       z-index: 1200;
-      background: rgba(10, 9, 6, 0.95);
+      background: rgba(10, 9, 6, 0.96);
       backdrop-filter: blur(18px);
       display: none;
       align-items: center;
@@ -416,50 +530,55 @@
       padding: 20px;
     }
 
-    #kicked-screen.active, #auth-modal.active {
+    #kicked-screen.active {
       display: flex;
     }
 
     .kicked-box {
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       background: var(--panel-solid);
-      border: 1px solid var(--line-accent);
+      border: 1px solid rgba(255, 107, 107, 0.5);
       border-radius: 22px;
       padding: 20px;
       text-align: center;
     }
 
-    .kicked-title {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 850;
-      color: var(--danger);
-    }
-
-    .kicked-text {
-      margin: 8px 0 16px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* --- КАРТОЧКИ --- */
+    /* --- КАРТОЧКИ И ТАБЛИЦЫ --- */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .tile {
+    .tile, .box-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 10px;
+      padding: 9px 10px;
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.25s ease;
     }
 
-    .tile.glow, .skin-item.glow, .shop-item.glow, .dev-card.glow {
+    .box-card {
+      cursor: default;
+      margin-bottom: 8px;
+    }
+
+    .box-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .tile:hover {
+      border-color: var(--line-accent);
+      background: var(--card-hover);
+    }
+
+    .tile:active {
+      transform: scale(0.98);
+    }
+
+    .tile.glow, .skin-box.glow, .box-card.glow {
       border-color: var(--accent);
       box-shadow: 0 0 20px var(--accent-glow), inset 0 0 12px var(--accent-soft);
       animation: pulseCard 0.4s ease;
@@ -471,7 +590,7 @@
       100% { transform: scale(1); }
     }
 
-    .tile-top {
+    .tile-top, .row-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -484,7 +603,7 @@
     }
 
     .tile-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
@@ -496,83 +615,136 @@
       color: var(--accent);
       border-radius: 8px;
       padding: 3px 7px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .skins-3 {
+    .skins-4 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
-    .skin-item {
+    .skin-box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 6px;
+      border-radius: 13px;
+      padding: 8px 5px;
       text-align: center;
       cursor: pointer;
     }
 
-    .skin-item.equipped {
+    .skin-box.equipped {
       border-color: var(--ok);
     }
 
     .skin-disc {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      margin: 0 auto 5px;
+      margin: 0 auto 4px;
     }
 
-    .shop-item {
+    .tg-banner {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 7px;
-      cursor: pointer;
-    }
-
-    .shop-cta {
-      background: var(--accent);
-      color: #12100a;
-      border: none;
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .option-box, .dev-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border: 1px solid var(--line-accent);
+      border-radius: 15px;
+      padding: 12px;
       margin-bottom: 8px;
     }
 
-    .option-row {
+    .tg-link-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #12100a;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .lb-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
       font-size: 12px;
-      font-weight: 700;
     }
 
-    .option-hint {
-      font-size: 11px;
+    .lb-row.me {
+      border-color: var(--line-accent);
+      background: var(--card-hover);
+    }
+
+    .lb-rank {
+      min-width: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-nick {
+      flex: 1;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-val {
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .admin-field {
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 10px;
       color: var(--muted);
-      margin-top: 2px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .admin-field input, .admin-field select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
 
     .switch-chip {
@@ -594,7 +766,7 @@
 
     .range-bar {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 7px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -630,45 +802,10 @@
       cursor: pointer;
     }
 
-    .num-input, .txt-input, .sel-input {
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .inline-form {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .dev-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(92, 214, 141, 0.14);
-      color: var(--ok);
-      border: 1px solid rgba(92, 214, 141, 0.35);
-    }
-
-    .dev-badge.kicked {
-      background: rgba(255, 107, 107, 0.16);
-      color: var(--danger);
-      border-color: rgba(255, 107, 107, 0.4);
-    }
-
+    /* Уведомления: новые сверху, старые уходят вниз */
     #toast-tray {
       position: fixed;
-      top: 68px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
       width: min(92vw, 360px);
@@ -689,6 +826,8 @@
       font-weight: 700;
       text-align: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transform: translateY(0);
+      opacity: 1;
       transition: transform 0.28s ease, opacity 0.28s ease;
     }
 
@@ -708,6 +847,38 @@
 <div class="app">
   <canvas id="arena-canvas"></canvas>
 
+  <!-- ВХОД / РЕГИСТРАЦИЯ ПО ЛОГИНУ И ПАРОЛЮ -->
+  <div id="auth-gate">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="crest" style="width:58px;height:58px;margin-bottom:8px;">
+          <div class="crest-ball" style="width:20px;height:20px;"></div>
+        </div>
+        <h1>n1ghtixx ball</h1>
+        <p>Войди или зарегистрируй аккаунт по логину и паролю</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="setAuthMode('login')">Вход</button>
+        <button class="auth-tab" id="tab-reg" onclick="setAuthMode('reg')">Регистрация</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="auth-login">Логин (ник в таблице лидеров)</label>
+        <input type="text" id="auth-login" class="input-box" maxlength="20" placeholder="Например: n1ghtixx" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="auth-pass">Пароль</label>
+        <input type="password" id="auth-pass" class="input-box" maxlength="32" placeholder="Минимум 4 символа" />
+      </div>
+
+      <div class="auth-err" id="auth-err"></div>
+      <button class="play-action" style="margin-bottom:0;" id="auth-submit-btn" onclick="submitAuth()">Войти</button>
+    </div>
+  </div>
+
+  <!-- ИГРОВОЙ СЛОЙ -->
   <main id="game-layer">
     <div class="top-cluster">
       <div class="hud-bar">
@@ -722,35 +893,43 @@
       <div class="ring-status">
         <div class="ring-status-row">
           <span>Уровень колец: <strong id="g-level">1</strong></span>
-          <span>HP: <strong id="g-hp">200</strong></span>
+          <span>HP: <strong id="g-hp">350</strong></span>
         </div>
         <div class="meter"><div class="meter-fill" id="g-meter"></div></div>
       </div>
     </div>
 
     <div class="bottom-cluster">
-      <div class="dps-chip" onclick="secretTap()">DPS: <strong id="g-dps">21.6</strong></div>
+      <div class="status-line">
+        <div class="dps-chip">DPS: <strong id="g-dps">14.0</strong></div>
+        <div class="dps-chip" id="g-boost-tag">Буст: <strong>1.0x</strong></div>
+      </div>
 
-      <div class="dock" id="main-dock">
-        <div class="nav-strip" id="nav-strip">
+      <div class="dock">
+        <div class="nav-strip">
           <button class="nav-item active" data-t="upgrades" onclick="switchDock('upgrades')">Прокачка</button>
-          <button class="nav-item" data-t="chests" onclick="switchDock('chests')">Сундуки</button>
+          <button class="nav-item" data-t="chests" onclick="switchDock('chests')">Кейсы</button>
           <button class="nav-item" data-t="skins" onclick="switchDock('skins')">Скины</button>
-          <button class="nav-item" data-t="buy" onclick="switchDock('buy')">Где купить</button>
-          <button class="nav-item admin-only" data-t="devices" onclick="switchDock('devices')">Устройства</button>
+          <button class="nav-item" data-t="leaders" onclick="switchDock('leaders')">Топ</button>
+          <button class="nav-item" data-t="buy" onclick="switchDock('buy')">Купить</button>
+          <button class="nav-item" data-t="events" onclick="switchDock('events')">Бонусы</button>
+          <button class="nav-item" data-t="admin" onclick="switchDock('admin')">Админка</button>
           <button class="nav-item" data-t="settings" onclick="switchDock('settings')">Настройки</button>
         </div>
 
         <div class="dock-body active" id="dock-upgrades"></div>
         <div class="dock-body" id="dock-chests"></div>
         <div class="dock-body" id="dock-skins"></div>
+        <div class="dock-body" id="dock-leaders"></div>
         <div class="dock-body" id="dock-buy"></div>
-        <div class="dock-body" id="dock-devices"></div>
+        <div class="dock-body" id="dock-events"></div>
+        <div class="dock-body" id="dock-admin"></div>
         <div class="dock-body" id="dock-settings"></div>
       </div>
     </div>
   </main>
 
+  <!-- СТАРТОВЫЙ ЭКРАН -->
   <section id="start-overlay">
     <div class="hud-bar">
       <div class="currency-group">
@@ -758,15 +937,17 @@
         <span class="pill">🔑 <span class="v" id="s-keys">5</span></span>
         <span class="pill">◆ <span class="v" id="s-gems">15</span></span>
       </div>
+      <button class="ghost-btn" onclick="logoutAccount()">Выйти</button>
     </div>
 
     <div class="hero-block">
       <div class="crest">
         <div class="crest-ball"></div>
       </div>
-      <h1 class="title-main" onclick="secretTap()">n1ghtixx ball</h1>
+      <h1 class="title-main">n1ghtixx ball</h1>
+      <div class="user-badge" id="s-user-badge">Аккаунт: игрок</div>
       <p class="subtitle-main">
-        Безопасный цикл отскоков внутри колец, прокачка параметров и коллекция скинов.
+        Сложная прогрессия, 12 скинов, кейсы с редким дропом, таблица лидеров и управление.
       </p>
     </div>
 
@@ -774,15 +955,19 @@
       <button class="play-action" onclick="launchPlay()">Play</button>
       <div class="menu-matrix">
         <button class="menu-card" onclick="openSheet('upgrades')">Прокачка</button>
-        <button class="menu-card" onclick="openSheet('chests')">Сундуки</button>
+        <button class="menu-card" onclick="openSheet('chests')">Кейсы</button>
         <button class="menu-card" onclick="openSheet('skins')">Скины</button>
-        <button class="menu-card" onclick="openSheet('buy')">Где купить</button>
-        <button class="menu-card admin-only" onclick="openSheet('devices')">Устройства</button>
-        <button class="menu-card span-wide" onclick="openSheet('settings')">Настройки</button>
+        <button class="menu-card" onclick="openSheet('leaders')">Лидеры</button>
+        <button class="menu-card" onclick="openSheet('buy')">Купить</button>
+        <button class="menu-card" onclick="openSheet('events')">Бонусы</button>
+        <button class="menu-card" onclick="openSheet('admin')">Админка</button>
+        <button class="menu-card" onclick="openSheet('settings')">Настройки</button>
+        <button class="menu-card" onclick="claimDailyReward()">Ежедневка</button>
       </div>
     </div>
   </section>
 
+  <!-- МОДАЛЬНЫЙ РАЗДЕЛ -->
   <section id="section-sheet">
     <div class="sheet-header">
       <h2 class="sheet-title" id="sheet-title">Раздел</h2>
@@ -792,36 +977,20 @@
   </section>
 </div>
 
-<!-- ОКНО ВХОДА В АДМИНКУ -->
-<div id="auth-modal">
-  <div class="kicked-box" style="border-color: var(--line-accent);">
-    <h2 class="kicked-title" style="color: var(--accent);">Доступ администратора</h2>
-    <p class="kicked-text">Введи секретный ключ для управления устройствами и игроками.</p>
-    <input type="password" id="admin-key-input" class="txt-input" style="width:100%;margin-bottom:12px;text-align:center;" placeholder="Секретный ключ" />
-    <div style="display:flex;gap:8px;">
-      <button class="ghost-btn" style="flex:1;" onclick="closeAuthModal()">Отмена</button>
-      <button class="shop-cta" style="flex:1;padding:9px;" onclick="submitAdminKey()">Войти</button>
-    </div>
-  </div>
-</div>
-
 <!-- ЭКРАН КИКА -->
 <div id="kicked-screen">
   <div class="kicked-box">
-    <h2 class="kicked-title">Вы отключены от сайта</h2>
-    <p class="kicked-text">
-      Администратор закрыл сессию для этого устройства.
+    <h2 style="margin:0;color:var(--danger);font-size:20px;">Вы кикнуты с сайта</h2>
+    <p style="margin:8px 0 16px;font-size:12px;color:var(--muted);line-height:1.5;">
+      Сессия была отключена через панель управления. Нажми кнопку, чтобы восстановить доступ.
     </p>
+    <button class="play-action" style="margin-bottom:0;" onclick="unkickSelf()">Восстановить доступ</button>
   </div>
 </div>
 
 <div id="toast-tray"></div>
 
 <script>
-  // === НАСТРОЙКИ FIREBASE И АДМИНА ===
- const FIREBASE_DB_URL = "https://n1ghtixx-ball-default-rtdb.firebaseio.com";
-const ADMIN_PASS = "2410";
-
   const canvas = document.getElementById("arena-canvas");
   const ctx = canvas.getContext("2d");
 
@@ -836,46 +1005,43 @@ const ADMIN_PASS = "2410";
   const RING_PALETTE = ["#f6c945", "#ff9f43", "#4cd98a", "#56b4ff", "#d68aff", "#f26d85"];
   const PRESET_COLORS = ["#f6c945", "#4cd98a", "#56b4ff", "#ff8a4c", "#d68aff", "#f26d85"];
 
+  // Более сложная и дорогая прокачка
   const UPGRADES = [
-    { key: "damage", name: "Урон",     base: 10, mult: 1.16 },
-    { key: "income", name: "Доход",    base: 10, mult: 1.16 },
-    { key: "speed",  name: "Скорость", base: 12, mult: 1.18 },
-    { key: "pulse",  name: "Импульс",  base: 14, mult: 1.18 }
+    { key: "damage", name: "Урон",     base: 35, mult: 1.32 },
+    { key: "income", name: "Доход",    base: 40, mult: 1.35 },
+    { key: "speed",  name: "Скорость", base: 45, mult: 1.34 },
+    { key: "pulse",  name: "Импульс",  base: 55, mult: 1.38 }
   ];
 
+  // 12 скинов с разными цветами и свечением
   const SKINS = [
-    { id: "sol",     name: "Sol",    cost: 0,  core: "#ffffff", glow: "#f6c945" },
-    { id: "emerald", name: "Mint",   cost: 8,  core: "#f2fff8", glow: "#4cd98a" },
-    { id: "sky",     name: "Sky",    cost: 16, core: "#f2f9ff", glow: "#56b4ff" },
-    { id: "ember",   name: "Ember",  cost: 25, core: "#fff5f0", glow: "#ff8a4c" },
-    { id: "lilac",   name: "Lilac",  cost: 35, core: "#fbf5ff", glow: "#d68aff" },
-    { id: "rose",    name: "Rose",   cost: 50, core: "#fff4f6", glow: "#f26d85" }
+    { id: "sol",      name: "Sol",      cost: 0,   core: "#ffffff", glow: "#f6c945" },
+    { id: "mint",     name: "Mint",     cost: 25,  core: "#f2fff8", glow: "#4cd98a" },
+    { id: "sky",      name: "Sky",      cost: 45,  core: "#f2f9ff", glow: "#56b4ff" },
+    { id: "ember",    name: "Ember",    cost: 70,  core: "#fff5f0", glow: "#ff8a4c" },
+    { id: "lilac",    name: "Lilac",    cost: 100, core: "#fbf5ff", glow: "#d68aff" },
+    { id: "rose",     name: "Rose",     cost: 135, core: "#fff4f6", glow: "#f26d85" },
+    { id: "crimson",  name: "Crimson",  cost: 175, core: "#ffe6ea", glow: "#ff3b5c" },
+    { id: "cyan",     name: "Cyanic",   cost: 220, core: "#e6ffff", glow: "#18e0d0" },
+    { id: "goldking", name: "GoldKing", cost: 280, core: "#fff9d6", glow: "#ffd000" },
+    { id: "violet",   name: "Ultra",    cost: 350, core: "#f4e8ff", glow: "#9b5cff" },
+    { id: "lime",     name: "Acid",     cost: 430, core: "#f6ffe0", glow: "#a8f028" },
+    { id: "abyss",    name: "Abyss",    cost: 520, core: "#e8f0ff", glow: "#4c7dff" }
   ];
 
-  const OFFERS = [
-    { id: "web-ver",  cat: "editions", title: "Офлайн-версия index.html", sub: "Локальное сохранение прогресса", label: "Активировать", reward: { coins: 90, gems: 8, keys: 2 } },
-    { id: "apk-ver",  cat: "editions", title: "Сборка под Android (APK)", sub: "Пакет для запуска на телефоне", label: "Забрать бонус", reward: { coins: 140, gems: 12, keys: 4 } },
-    { id: "gem-pack", cat: "packs",    title: "Пакет алмазов", sub: "+20 ◆ для покупки скинов", label: "+20 ◆", reward: { gems: 20 } },
-    { id: "key-pack", cat: "packs",    title: "Набор ключей", sub: "+8 🔑 для открытия сундуков", label: "+8 🔑", reward: { keys: 8 } }
+  const RIVAL_PLAYERS = [
+    { id: "r1", nick: "vortex_99",   coins: 4820, gems: 190, keys: 42, level: 24, skin: "crimson", status: "Онлайн" },
+    { id: "r2", nick: "kuro_drift",  coins: 3150, gems: 265, keys: 29, level: 19, skin: "cyan",    status: "Онлайн" },
+    { id: "r3", nick: "mira_glow",   coins: 1940, gems: 120, keys: 64, level: 15, skin: "lilac",   status: "В игре" },
+    { id: "r4", nick: "zxc_pulse",   coins: 890,  gems: 75,  keys: 18, level: 11, skin: "ember",   status: "АФК" }
   ];
 
+  let authMode = "login";
+  let currentUser = null;
   let playing = false;
   let sheetSection = null;
-  let buyFilter = "all";
-  let liveDevicesMap = {};
-  let tapCount = 0;
-  let tapTimer = null;
-
-  function getOrCreateDeviceId() {
-    let id = localStorage.getItem("n1ghtixx_dev_id");
-    if (!id) {
-      id = "dev_" + Math.random().toString(36).slice(2, 8) + "_" + Date.now().toString(36);
-      localStorage.setItem("n1ghtixx_dev_id", id);
-    }
-    return id;
-  }
-
-  const MY_DEVICE_ID = getOrCreateDeviceId();
+  let leaderTab = "coins";
+  let boostTimer = 0;
 
   let state = {
     coins: 80,
@@ -886,254 +1052,126 @@ const ADMIN_PASS = "2410";
     lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
     skin: "sol",
     unlockedSkins: ["sol"],
-    claimedOffers: [],
     accentColor: "#f6c945",
     soundEnabled: true,
     soundVolume: 0.65,
     vibrateEnabled: true,
     kickedSelf: false,
-    adminSecret: ""
+    lastDailyDate: "",
+    rivals: JSON.parse(JSON.stringify(RIVAL_PLAYERS))
   };
 
-  function isAdmin() {
-    return state.adminSecret === ADMIN_PASS;
-  }
-
-  function applyAdminUI() {
-    const admin = isAdmin();
-    document.body.classList.toggle("is-admin", admin);
-    document.getElementById("nav-strip").classList.toggle("admin-mode", admin);
-  }
-
-  function secretTap() {
-    tapCount++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
-    if (tapCount >= 5) {
-      tapCount = 0;
-      if (isAdmin()) {
-        pushToast("Режим админа уже активен");
-        openSheet("devices");
-      } else {
-        document.getElementById("auth-modal").classList.add("active");
-        document.getElementById("admin-key-input").focus();
-      }
+  function getAccounts() {
+    try {
+      return JSON.parse(localStorage.getItem("n1ghtixx_accounts_v1") || "{}");
+    } catch (e) {
+      return {};
     }
   }
 
-  function closeAuthModal() {
-    document.getElementById("auth-modal").classList.remove("active");
-  }
-
-  function submitAdminKey() {
-    const val = document.getElementById("admin-key-input").value.trim();
-    if (val === ADMIN_PASS) {
-      state.adminSecret = val;
-      saveState();
-      applyAdminUI();
-      closeAuthModal();
-      playUpgradeSound(3);
-      pushToast("Админ-панель разблокирована");
-      syncDevicesFromServer();
-      renderAll();
-    } else {
-      pushToast("Неверный ключ");
-    }
-  }
-
-  function logoutAdmin() {
-    state.adminSecret = "";
-    saveState();
-    applyAdminUI();
-    closeSheet();
-    switchDock("upgrades");
-    pushToast("Выход из режима админа");
+  function saveAccounts(accs) {
+    localStorage.setItem("n1ghtixx_accounts_v1", JSON.stringify(accs));
   }
 
   function saveState() {
-    localStorage.setItem("n1ghtixx_online_v1", JSON.stringify(state));
-  }
-
-  function loadState() {
-    const raw = localStorage.getItem("n1ghtixx_online_v1");
-    if (raw) {
-      try {
-        const d = JSON.parse(raw);
-        state = {
-          ...state,
-          ...d,
-          lvl: { ...state.lvl, ...(d.lvl || {}) },
-          unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"],
-          claimedOffers: Array.isArray(d.claimedOffers) ? d.claimedOffers : [],
-          soundEnabled: typeof d.soundEnabled === "boolean" ? d.soundEnabled : true,
-          soundVolume: typeof d.soundVolume === "number" ? Math.min(1, Math.max(0, d.soundVolume)) : 0.65,
-          vibrateEnabled: typeof d.vibrateEnabled === "boolean" ? d.vibrateEnabled : true,
-          kickedSelf: Boolean(d.kickedSelf),
-          adminSecret: d.adminSecret || ""
-        };
-      } catch (e) {}
+    if (!currentUser) return;
+    const accs = getAccounts();
+    if (accs[currentUser]) {
+      accs[currentUser].state = state;
+      saveAccounts(accs);
     }
   }
 
-  function getCurrentDeviceInfo() {
-    const ua = navigator.userAgent || "";
-    let platform = "Устройство";
-    if (/Android/i.test(ua)) platform = "Android";
-    else if (/iPhone|iPad|iPod/i.test(ua)) platform = "iOS";
-    else if (/Windows/i.test(ua)) platform = "Windows";
-    else if (/Mac/i.test(ua)) platform = "macOS";
-    else if (/Linux/i.test(ua)) platform = "Linux";
-
-    const touch = navigator.maxTouchPoints > 0 ? "Сенсор" : "ПК";
-    return {
-      platform,
-      touch,
-      screen: `${window.innerWidth}×${window.innerHeight}`
+  function loadAccountState(username) {
+    const accs = getAccounts();
+    const fresh = {
+      coins: 80,
+      keys: 5,
+      gems: 15,
+      level: 1,
+      cleared: 0,
+      lvl: { damage: 1, income: 1, speed: 1, pulse: 1 },
+      skin: "sol",
+      unlockedSkins: ["sol"],
+      accentColor: "#f6c945",
+      soundEnabled: true,
+      soundVolume: 0.65,
+      vibrateEnabled: true,
+      kickedSelf: false,
+      lastDailyDate: "",
+      rivals: JSON.parse(JSON.stringify(RIVAL_PLAYERS))
     };
+    if (accs[username] && accs[username].state) {
+      const d = accs[username].state;
+      state = {
+        ...fresh,
+        ...d,
+        lvl: { ...fresh.lvl, ...(d.lvl || {}) },
+        unlockedSkins: Array.isArray(d.unlockedSkins) && d.unlockedSkins.length ? d.unlockedSkins : ["sol"],
+        rivals: Array.isArray(d.rivals) && d.rivals.length ? d.rivals : JSON.parse(JSON.stringify(RIVAL_PLAYERS))
+      };
+    } else {
+      state = fresh;
+    }
+    applyAccentColor(state.accentColor || "#f6c945", false);
+    initRings();
+    renderAll();
   }
 
-  // --- СИНХРОНИЗАЦИЯ С FIREBASE В РЕАЛЬНОМ ВРЕМЕНИ ---
-  function isFirebaseConfigured() {
-    return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
+  function setAuthMode(mode) {
+    authMode = mode;
+    document.getElementById("tab-login").classList.toggle("active", mode === "login");
+    document.getElementById("tab-reg").classList.toggle("active", mode === "reg");
+    document.getElementById("auth-submit-btn").textContent = mode === "login" ? "Войти" : "Зарегистрироваться";
+    document.getElementById("auth-err").textContent = "";
   }
 
-  async function pushMyPresence() {
-    if (!isFirebaseConfigured()) return;
-    const info = getCurrentDeviceInfo();
-    const payload = {
-      id: MY_DEVICE_ID,
-      name: `${info.platform} (${info.touch})`,
-      screen: info.screen,
-      coins: Math.floor(state.coins),
-      keys: state.keys,
-      gems: state.gems,
-      level: state.level,
-      skin: state.skin,
-      kicked: Boolean(state.kickedSelf),
-      lastSeen: Date.now()
-    };
-    try {
-      await fetch(`${FIREBASE_DB_URL}/devices/${MY_DEVICE_ID}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-    } catch (e) {}
-  }
+  function submitAuth() {
+    const login = document.getElementById("auth-login").value.trim();
+    const pass = document.getElementById("auth-pass").value;
+    const errEl = document.getElementById("auth-err");
 
-  async function syncDevicesFromServer() {
-    if (!isFirebaseConfigured()) return;
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/devices.json`);
-      const data = await res.json();
-      if (!data || typeof data !== "object") return;
-      liveDevicesMap = data;
+    if (login.length < 2) {
+      errEl.textContent = "Логин должен быть минимум 2 символа";
+      return;
+    }
+    if (pass.length < 4) {
+      errEl.textContent = "Пароль должен быть минимум 4 символа";
+      return;
+    }
 
-      // Проверяем, не изменил ли админ наши параметры или не кикнул ли нас
-      const me = data[MY_DEVICE_ID];
-      if (me) {
-        if (me.kicked && !state.kickedSelf) {
-          state.kickedSelf = true;
-          playing = false;
-          saveState();
-          renderAll();
-          return;
-        }
-        if (!me.kicked && state.kickedSelf) {
-          state.kickedSelf = false;
-          saveState();
-          renderAll();
-        }
-        if (me.adminOverride) {
-          if (typeof me.coins === "number") state.coins = me.coins;
-          if (typeof me.keys === "number") state.keys = me.keys;
-          if (typeof me.gems === "number") state.gems = me.gems;
-          if (typeof me.level === "number") state.level = me.level;
-          if (typeof me.skin === "string") {
-            state.skin = me.skin;
-            if (!state.unlockedSkins.includes(me.skin)) state.unlockedSkins.push(me.skin);
-          }
-          saveState();
-          renderAll();
-          // Сбрасываем флаг adminOverride после применения
-          await fetch(`${FIREBASE_DB_URL}/devices/${MY_DEVICE_ID}.json`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ adminOverride: false })
-          });
-        }
+    const accs = getAccounts();
+    if (authMode === "reg") {
+      if (accs[login]) {
+        errEl.textContent = "Такой логин уже занят — выбери Вход";
+        return;
       }
-
-      if (isAdmin() && (sheetSection === "devices" || document.getElementById("dock-devices").classList.contains("active"))) {
-        renderAll();
+      accs[login] = { password: pass, state: null };
+      saveAccounts(accs);
+      currentUser = login;
+      localStorage.setItem("n1ghtixx_active_user", login);
+      document.getElementById("auth-gate").classList.add("hidden");
+      loadAccountState(login);
+      pushToast(`Аккаунт ${login} зарегистрирован`);
+    } else {
+      if (!accs[login] || accs[login].password !== pass) {
+        errEl.textContent = "Неверный логин или пароль";
+        return;
       }
-    } catch (e) {}
+      currentUser = login;
+      localStorage.setItem("n1ghtixx_active_user", login);
+      document.getElementById("auth-gate").classList.add("hidden");
+      loadAccountState(login);
+      pushToast(`С возвращением, ${login}`);
+    }
   }
 
-  async function adminEditPlayer(targetId) {
-    if (!isAdmin()) return;
-    const card = document.querySelector(`[data-dev-id="${targetId}"]`);
-    if (!card) return;
-
-    const coinsVal = Number(card.querySelector(".dev-coins-in").value);
-    const keysVal = Number(card.querySelector(".dev-keys-in").value);
-    const gemsVal = Number(card.querySelector(".dev-gems-in").value);
-    const lvlVal = Number(card.querySelector(".dev-lvl-in").value);
-    const skinVal = card.querySelector(".dev-skin-in").value;
-
-    const patch = {
-      adminSecret: state.adminSecret,
-      adminOverride: true
-    };
-    if (Number.isFinite(coinsVal) && coinsVal >= 0) patch.coins = Math.floor(coinsVal);
-    if (Number.isFinite(keysVal) && keysVal >= 0) patch.keys = Math.floor(keysVal);
-    if (Number.isFinite(gemsVal) && gemsVal >= 0) patch.gems = Math.floor(gemsVal);
-    if (Number.isFinite(lvlVal) && lvlVal >= 1) patch.level = Math.floor(lvlVal);
-    if (skinVal) patch.skin = skinVal;
-
-    if (targetId === MY_DEVICE_ID) {
-      if (patch.coins !== undefined) state.coins = patch.coins;
-      if (patch.keys !== undefined) state.keys = patch.keys;
-      if (patch.gems !== undefined) state.gems = patch.gems;
-      if (patch.level !== undefined) state.level = patch.level;
-      if (patch.skin) state.skin = patch.skin;
-      saveState();
-      renderAll();
-    }
-
-    if (isFirebaseConfigured()) {
-      await fetch(`${FIREBASE_DB_URL}/devices/${targetId}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(patch)
-      });
-      await syncDevicesFromServer();
-    }
-    playUpgradeSound(2);
-    pushToast("Данные игрока обновлены");
-  }
-
-  async function adminKickPlayer(targetId, kickFlag) {
-    if (!isAdmin()) return;
-    if (targetId === MY_DEVICE_ID && kickFlag) {
-      state.kickedSelf = true;
-      playing = false;
-      saveState();
-      renderAll();
-    }
-    if (isFirebaseConfigured()) {
-      await fetch(`${FIREBASE_DB_URL}/devices/${targetId}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          adminSecret: state.adminSecret,
-          kicked: kickFlag
-        })
-      });
-      await syncDevicesFromServer();
-    }
-    playBreakSound(3);
-    pushToast(kickFlag ? "Устройство кикнуто с сайта" : "Кик снят");
+  function logoutAccount() {
+    saveState();
+    playing = false;
+    currentUser = null;
+    localStorage.removeItem("n1ghtixx_active_user");
+    document.getElementById("auth-gate").classList.remove("hidden");
   }
 
   function hexToRgba(hex, alpha) {
@@ -1196,6 +1234,7 @@ const ADMIN_PASS = "2410";
     }
   }
 
+  // --- УВЕДОМЛЕНИЯ (НОВЫЕ СВЕРХУ, СТАРЫЕ УХОДЯТ ВНИЗ) ---
   function pushToast(text) {
     const tray = document.getElementById("toast-tray");
     const el = document.createElement("div");
@@ -1230,20 +1269,25 @@ const ADMIN_PASS = "2410";
     setTimeout(() => el.classList.remove("glow"), 440);
   }
 
+  // Более сложный рост HP колец
   function getLevelMaxHp(lvl) {
     const l = Math.max(1, lvl);
-    return Math.round(200 * Math.pow(1.083, Math.min(50, l) - 1) + Math.max(0, l - 50) * 450);
+    return Math.round(350 * Math.pow(1.24, l - 1));
+  }
+
+  function getBoostMult() {
+    return boostTimer > 0 ? 2 : 1;
   }
 
   function getDamage() {
-    return (18 + (state.lvl.damage - 1) * 9) * (1 + (state.lvl.pulse - 1) * 0.15);
+    return (14 + (state.lvl.damage - 1) * 7) * (1 + (state.lvl.pulse - 1) * 0.14) * getBoostMult();
   }
 
-  // --- КОЛЬЦА НА ВЕСЬ ЭКРАН ---
+  // --- КОЛЬЦА НА ВЕСЬ ЭКРАН С РАССТОЯНИЕМ ---
   let rings = [];
   let sparks = [];
   let trail = [];
-  let ball = { x: 180, y: 240, vx: 3.1, vy: 3.4, r: 9 };
+  let ball = { x: 180, y: 240, vx: 3.0, vy: 3.3, r: 9 };
 
   function resizeArena() {
     const app = document.querySelector(".app");
@@ -1272,8 +1316,8 @@ const ADMIN_PASS = "2410";
       radius,
       hp,
       angle: Math.random() * Math.PI * 2,
-      rot: (idx % 2 === 0 ? 1 : -1) * (0.011 + Math.random() * 0.008),
-      gap: 0.85,
+      rot: (idx % 2 === 0 ? 1 : -1) * (0.012 + Math.random() * 0.008),
+      gap: 0.82,
       color: RING_PALETTE[(idx + state.level) % RING_PALETTE.length],
       hit: 0
     };
@@ -1308,21 +1352,22 @@ const ADMIN_PASS = "2410";
     playBreakSound(state.level);
     triggerBreakVibration();
 
-    const gain = Math.round(14 + state.level * 6 * (1 + (state.lvl.income - 1) * 0.25));
+    // Более сдержанный доход для сложного развития
+    const gain = Math.round((10 + state.level * 4) * (1 + (state.lvl.income - 1) * 0.18) * getBoostMult());
     state.coins += gain;
     state.cleared += 1;
 
-    if (Math.random() < 0.25) {
+    if (Math.random() < 0.14) {
       state.keys += 1;
       pushToast("+1 ключ за кольцо");
     }
-    if (Math.random() < 0.14) {
+    if (Math.random() < 0.08) {
       state.gems += 1;
       pushToast("+1 алмаз за кольцо");
     }
 
     state.level += 1;
-    pushToast(`Уровень колец ${state.level} • HP: ${getLevelMaxHp(state.level)}`);
+    pushToast(`Кольцо ${state.level} • HP: ${getLevelMaxHp(state.level)}`);
 
     const outer = maxOuterRadius();
     const lastR = rings.length ? rings[rings.length - 1].radius : SAFE_INNER_RADIUS;
@@ -1330,13 +1375,12 @@ const ADMIN_PASS = "2410";
     rings.push(makeRing(nextR, rings.length));
 
     saveState();
-    pushMyPresence();
     renderAll();
   }
 
   function stepRingsGame() {
-    const speedFactor = 1 + (state.lvl.speed - 1) * 0.1;
-    const speed = 3.6 * speedFactor;
+    const speedFactor = 1 + (state.lvl.speed - 1) * 0.09;
+    const speed = 3.5 * speedFactor;
     const mag = Math.hypot(ball.vx, ball.vy) || 1;
     ball.vx = (ball.vx / mag) * speed;
     ball.vy = (ball.vy / mag) * speed;
@@ -1398,7 +1442,7 @@ const ADMIN_PASS = "2410";
 
           inner.hp -= getDamage();
           inner.hit = 1;
-          state.coins += 1 * state.lvl.income;
+          state.coins += (0.5 + state.lvl.income * 0.5) * getBoostMult();
           addSparks(ball.x, ball.y, inner.color, 4);
 
           if (inner.hp <= 0) {
@@ -1444,7 +1488,7 @@ const ADMIN_PASS = "2410";
       const rad = ball.r * ((idx + 1) / trail.length) * 0.82;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = hexToRgba(skin.glow, 0.3);
+      ctx.fillStyle = hexToRgba(skin.glow, 0.32);
       ctx.fill();
     });
 
@@ -1452,7 +1496,7 @@ const ADMIN_PASS = "2410";
     ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
     ctx.fillStyle = skin.core;
     ctx.shadowColor = skin.glow;
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = 16;
     ctx.fill();
     ctx.shadowBlur = 0;
 
@@ -1467,7 +1511,7 @@ const ADMIN_PASS = "2410";
   }
 
   function renderLoop() {
-    if (playing && !state.kickedSelf) {
+    if (playing && currentUser && !state.kickedSelf) {
       stepRingsGame();
       drawFullRings();
       document.getElementById("g-coins").textContent = Math.floor(state.coins);
@@ -1475,6 +1519,14 @@ const ADMIN_PASS = "2410";
     }
     requestAnimationFrame(renderLoop);
   }
+
+  setInterval(() => {
+    if (boostTimer > 0) {
+      boostTimer -= 1;
+      const el = document.getElementById("g-boost-tag");
+      if (el) el.innerHTML = boostTimer > 0 ? `Буст: <strong>2.0x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
+    }
+  }, 1000);
 
   // --- НАВИГАЦИЯ ---
   function launchPlay() {
@@ -1491,20 +1543,20 @@ const ADMIN_PASS = "2410";
   }
 
   function openSheet(sec) {
-    if (sec === "devices" && !isAdmin()) return;
     ensureAudio();
     sheetSection = sec;
     const titles = {
       upgrades: "Прокачка",
-      chests: "Сундуки",
+      chests: "Кейсы",
       skins: "Скины",
+      leaders: "Таблица лидеров",
       buy: "Где купить",
-      devices: "Админ • Устройства",
+      events: "Бонусы и бусты",
+      admin: "Админ-панель",
       settings: "Настройки"
     };
     document.getElementById("sheet-title").textContent = titles[sec] || "Раздел";
     document.getElementById("section-sheet").classList.add("open");
-    if (sec === "devices") syncDevicesFromServer();
     renderAll();
   }
 
@@ -1514,23 +1566,21 @@ const ADMIN_PASS = "2410";
   }
 
   function switchDock(tab) {
-    if (tab === "devices" && !isAdmin()) return;
     ensureAudio();
     document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.t === tab));
     document.querySelectorAll(".dock-body").forEach(p => p.classList.remove("active"));
     document.getElementById("dock-" + tab).classList.add("active");
-    if (tab === "devices") syncDevicesFromServer();
     renderAll();
   }
 
-  // --- ЭКОНОМИКА ---
-  function applyAccentColor(hex) {
+  // --- ЭКОНОМИКА, КЕЙСЫ И СКИНЫ ---
+  function applyAccentColor(hex, shouldSave = true) {
     state.accentColor = hex;
     document.documentElement.style.setProperty("--accent", hex);
     document.documentElement.style.setProperty("--accent-soft", hexToRgba(hex, 0.14));
     document.documentElement.style.setProperty("--accent-glow", hexToRgba(hex, 0.34));
-    document.documentElement.style.setProperty("--line-accent", hexToRgba(hex, 0.48));
-    saveState();
+    document.documentElement.style.setProperty("--line-accent", hexToRgba(hex, 0.5));
+    if (shouldSave) saveState();
     renderAll();
   }
 
@@ -1542,35 +1592,71 @@ const ADMIN_PASS = "2410";
   function buyUpgrade(key) {
     const cost = getUpCost(key);
     if (state.coins < cost) {
-      pushToast(`Не хватает монет (${cost})`);
+      pushToast(`Нужно монет: ${cost}`);
       return;
     }
     state.coins -= cost;
     state.lvl[key] = (state.lvl[key] || 1) + 1;
     const u = UPGRADES.find(x => x.key === key);
     playUpgradeSound(state.lvl[key]);
-    pushToast(`${u.name} прокачан до Ур. ${state.lvl[key]}`);
+    pushToast(`${u.name} → Ур. ${state.lvl[key]}`);
     saveState();
-    pushMyPresence();
     renderAll();
     glowEl(document.querySelector(`[data-up-key="${key}"]`));
   }
 
-  function openChest(keyCost, el) {
-    if (state.keys < keyCost) {
-      pushToast(`Нужно ключей: ${keyCost}`);
+  function openCaseTier(tier, el) {
+    const reqKeys = tier === "mythic" ? 25 : tier === "royal" ? 12 : 5;
+    if (state.keys < reqKeys) {
+      pushToast(`Нужно ключей: ${reqKeys}`);
       return;
     }
-    state.keys -= keyCost;
-    const mult = keyCost === 15 ? 3 : 1;
-    const addCoins = Math.round((40 + state.level * 8) * mult);
-    const addGems = (keyCost === 15 ? 7 : 3) + Math.floor(Math.random() * 3);
-    state.coins += addCoins;
-    state.gems += addGems;
-    playUpgradeSound(state.level);
-    pushToast(`Сундук: +${addCoins} монет и +${addGems} алмазов`);
+    state.keys -= reqKeys;
+
+    const lockedSkins = SKINS.filter(s => !state.unlockedSkins.includes(s.id));
+    let dropText = "";
+
+    if (tier === "mythic") {
+      const c = 260 + state.level * 35;
+      const g = 18 + Math.floor(Math.random() * 14);
+      const k = 4 + Math.floor(Math.random() * 6);
+      state.coins += c;
+      state.gems += g;
+      state.keys += k;
+      boostTimer = Math.max(boostTimer, 45);
+      if (lockedSkins.length && Math.random() < 0.55) {
+        const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
+        state.unlockedSkins.push(won.id);
+        state.skin = won.id;
+        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑, скин ${won.name} и 2x буст 45с!`;
+      } else {
+        dropText = `Мифический кейс: +${c} ●, +${g} ◆, +${k} 🔑 и 2x буст 45с!`;
+      }
+    } else if (tier === "royal") {
+      const c = 120 + state.level * 18;
+      const g = 9 + Math.floor(Math.random() * 8);
+      const k = 1 + Math.floor(Math.random() * 3);
+      state.coins += c;
+      state.gems += g;
+      state.keys += k;
+      if (lockedSkins.length && Math.random() < 0.28) {
+        const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
+        state.unlockedSkins.push(won.id);
+        dropText = `Королевский кейс: +${c} ●, +${g} ◆, +${k} 🔑 и новый скин ${won.name}!`;
+      } else {
+        dropText = `Королевский кейс: +${c} ●, +${g} ◆ и +${k} 🔑`;
+      }
+    } else {
+      const c = 45 + state.level * 8;
+      const g = 3 + Math.floor(Math.random() * 4);
+      state.coins += c;
+      state.gems += g;
+      dropText = `Базовый кейс: +${c} ● и +${g} ◆`;
+    }
+
+    playUpgradeSound(4);
+    pushToast(dropText);
     saveState();
-    pushMyPresence();
     renderAll();
     glowEl(el);
   }
@@ -1581,9 +1667,8 @@ const ADMIN_PASS = "2410";
     if (state.unlockedSkins.includes(s.id)) {
       state.skin = s.id;
       playUpgradeSound(1);
-      pushToast(`Надет скин ${s.name}`);
+      pushToast(`Выбран скин ${s.name}`);
       saveState();
-      pushMyPresence();
       renderAll();
       return;
     }
@@ -1595,32 +1680,147 @@ const ADMIN_PASS = "2410";
     state.unlockedSkins.push(s.id);
     state.skin = s.id;
     playUpgradeSound(3);
-    pushToast(`Куплен скин ${s.name}`);
+    pushToast(`Открыт скин ${s.name}`);
     saveState();
-    pushMyPresence();
     renderAll();
     glowEl(document.querySelector(`[data-skin-id="${id}"]`));
   }
 
-  function claimOffer(id) {
-    const item = OFFERS.find(x => x.id === id);
-    if (!item) return;
-    if (item.cat === "editions" && state.claimedOffers.includes(item.id)) {
-      pushToast("Уже активировано");
+  function claimDailyReward() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.lastDailyDate === today) {
+      pushToast("Ежедневная награда уже получена сегодня");
       return;
     }
-    if (item.cat === "editions") state.claimedOffers.push(item.id);
-    if (item.reward.coins) state.coins += item.reward.coins;
-    if (item.reward.gems) state.gems += item.reward.gems;
-    if (item.reward.keys) state.keys += item.reward.keys;
-    playUpgradeSound(2);
-    pushToast(`Получено: ${item.title}`);
+    state.lastDailyDate = today;
+    state.coins += 120;
+    state.keys += 4;
+    state.gems += 10;
+    playUpgradeSound(3);
+    pushToast("Ежедневка: +120 ●, +4 🔑, +10 ◆");
     saveState();
-    pushMyPresence();
     renderAll();
-    glowEl(document.querySelector(`[data-offer-id="${id}"]`));
   }
 
+  function activateTempBoost() {
+    if (state.gems < 12) {
+      pushToast("Нужно 12 ◆ для активации буста");
+      return;
+    }
+    state.gems -= 12;
+    boostTimer += 30;
+    playUpgradeSound(3);
+    pushToast("Активирован буст 2.0x на 30 сек");
+    saveState();
+    renderAll();
+  }
+
+  // --- АДМИН-ПАНЕЛЬ С ПОДПИСЯМИ У КАЖДОГО ПОЛЯ ---
+  function applySelfAdmin(cardEl) {
+    if (!cardEl) return;
+    const coins = Number(cardEl.querySelector(".adm-coins").value);
+    const keys = Number(cardEl.querySelector(".adm-keys").value);
+    const gems = Number(cardEl.querySelector(".adm-gems").value);
+    const lvl = Number(cardEl.querySelector(".adm-lvl").value);
+    const dmg = Number(cardEl.querySelector(".adm-dmg").value);
+    const inc = Number(cardEl.querySelector(".adm-inc").value);
+    const spd = Number(cardEl.querySelector(".adm-spd").value);
+    const pls = Number(cardEl.querySelector(".adm-pls").value);
+
+    if (Number.isFinite(coins) && coins >= 0) state.coins = Math.floor(coins);
+    if (Number.isFinite(keys) && keys >= 0) state.keys = Math.floor(keys);
+    if (Number.isFinite(gems) && gems >= 0) state.gems = Math.floor(gems);
+    if (Number.isFinite(lvl) && lvl >= 1) {
+      state.level = Math.floor(lvl);
+      initRings();
+    }
+    if (Number.isFinite(dmg) && dmg >= 1) state.lvl.damage = Math.floor(dmg);
+    if (Number.isFinite(inc) && inc >= 1) state.lvl.income = Math.floor(inc);
+    if (Number.isFinite(spd) && spd >= 1) state.lvl.speed = Math.floor(spd);
+    if (Number.isFinite(pls) && pls >= 1) state.lvl.pulse = Math.floor(pls);
+
+    playUpgradeSound(3);
+    pushToast("Параметры игрока обновлены");
+    saveState();
+    renderAll();
+    glowEl(cardEl);
+  }
+
+  function addRivalDevice() {
+    const idx = state.rivals.length + 1;
+    state.rivals.push({
+      id: "r-" + Date.now() + "-" + idx,
+      nick: "player_" + idx,
+      coins: 500 * idx,
+      gems: 50 * idx,
+      keys: 10 * idx,
+      level: Math.max(1, state.level),
+      skin: "sol",
+      status: "Онлайн"
+    });
+    playUpgradeSound(2);
+    pushToast("Добавлено устройство в список");
+    saveState();
+    renderAll();
+  }
+
+  function updateRival(id) {
+    const card = document.querySelector(`[data-rival-id="${id}"]`);
+    const item = state.rivals.find(r => r.id === id);
+    if (!card || !item) return;
+
+    const nick = card.querySelector(".rv-nick").value.trim();
+    const coins = Number(card.querySelector(".rv-coins").value);
+    const gems = Number(card.querySelector(".rv-gems").value);
+    const keys = Number(card.querySelector(".rv-keys").value);
+    const level = Number(card.querySelector(".rv-lvl").value);
+    const skin = card.querySelector(".rv-skin").value;
+    const status = card.querySelector(".rv-status").value;
+
+    if (nick) item.nick = nick;
+    if (Number.isFinite(coins) && coins >= 0) item.coins = Math.floor(coins);
+    if (Number.isFinite(gems) && gems >= 0) item.gems = Math.floor(gems);
+    if (Number.isFinite(keys) && keys >= 0) item.keys = Math.floor(keys);
+    if (Number.isFinite(level) && level >= 1) item.level = Math.floor(level);
+    item.skin = skin;
+    item.status = status;
+
+    playUpgradeSound(2);
+    pushToast(`Сохранено для ${item.nick}`);
+    saveState();
+    renderAll();
+    glowEl(document.querySelector(`[data-rival-id="${id}"]`));
+  }
+
+  function kickRival(id) {
+    const item = state.rivals.find(r => r.id === id);
+    const name = item ? item.nick : "Игрок";
+    state.rivals = state.rivals.filter(r => r.id !== id);
+    playBreakSound(3);
+    triggerBreakVibration();
+    pushToast(`Кикнут: ${name}`);
+    saveState();
+    renderAll();
+  }
+
+  function kickSelfDevice() {
+    state.kickedSelf = true;
+    playing = false;
+    playBreakSound(4);
+    triggerBreakVibration();
+    saveState();
+    document.getElementById("kicked-screen").classList.add("active");
+  }
+
+  function unkickSelf() {
+    state.kickedSelf = false;
+    saveState();
+    document.getElementById("kicked-screen").classList.remove("active");
+    pushToast("Доступ восстановлен");
+    renderAll();
+  }
+
+  // --- НАСТРОЙКИ ЗВУКА И ВИБРАЦИИ ---
   function toggleSound() {
     state.soundEnabled = !state.soundEnabled;
     if (state.soundEnabled) playUpgradeSound(2);
@@ -1649,10 +1849,11 @@ const ADMIN_PASS = "2410";
     renderAll();
   }
 
+  // --- РЕНДЕР РАЗДЕЛОВ ---
   function balanceHeader() {
     const c = Math.floor(state.coins);
     return `
-      <div class="currency-group" style="margin-bottom:9px;">
+      <div class="currency-group" style="margin-bottom:8px;">
         <span class="pill">Монеты: <span class="v">${c}</span></span>
         <span class="pill">Ключи: <span class="v">${state.keys}</span></span>
         <span class="pill">Алмазы: <span class="v">${state.gems}</span></span>
@@ -1668,33 +1869,50 @@ const ADMIN_PASS = "2410";
             <div class="tile-name">${u.name}</div>
             <div class="tile-sub">Ур. ${state.lvl[u.key] || 1}</div>
           </div>
-          <span class="tag-price">${getUpCost(u.key)}</span>
+          <span class="tag-price">${getUpCost(u.key)} ●</span>
         </div>
       </div>
     `).join("")}</div>`;
   }
 
   function htmlChests() {
-    return `${balanceHeader()}<div class="grid-2">
-      <div class="tile" style="text-align:center;" onclick="openChest(5, this)">
-        <div style="font-size:20px;">📦</div>
-        <div class="tile-name" style="margin-top:4px;">Ящик</div>
-        <div class="tile-sub" style="color:var(--accent);">5 ключей</div>
+    return `${balanceHeader()}
+      <div class="tile" style="margin-bottom:7px;" onclick="openCaseTier('basic', this)">
+        <div class="tile-top">
+          <div>
+            <div class="tile-name">📦 Базовый кейс</div>
+            <div class="tile-sub">Монеты и алмазы</div>
+          </div>
+          <span class="tag-price">5 🔑</span>
+        </div>
       </div>
-      <div class="tile" style="text-align:center;" onclick="openChest(15, this)">
-        <div style="font-size:20px;">👑</div>
-        <div class="tile-name" style="margin-top:4px;">Кейс</div>
-        <div class="tile-sub" style="color:var(--accent);">15 ключей</div>
+      <div class="tile" style="margin-bottom:7px;" onclick="openCaseTier('royal', this)">
+        <div class="tile-top">
+          <div>
+            <div class="tile-name">👑 Королевский кейс</div>
+            <div class="tile-sub">Больше монет, ключи и шанс на скин</div>
+          </div>
+          <span class="tag-price">12 🔑</span>
+        </div>
       </div>
-    </div>`;
+      <div class="tile" onclick="openCaseTier('mythic', this)">
+        <div class="tile-top">
+          <div>
+            <div class="tile-name">⚡ Мифический кейс</div>
+            <div class="tile-sub">Крупный дроп, 2x буст и высокий шанс скина</div>
+          </div>
+          <span class="tag-price">25 🔑</span>
+        </div>
+      </div>
+    `;
   }
 
   function htmlSkins() {
-    return `${balanceHeader()}<div class="skins-3">${SKINS.map(s => {
+    return `${balanceHeader()}<div class="skins-4">${SKINS.map(s => {
       const has = state.unlockedSkins.includes(s.id);
       const eq = state.skin === s.id;
       return `
-        <div class="skin-item ${eq ? "equipped" : ""}" data-skin-id="${s.id}" onclick="selectSkin('${s.id}')">
+        <div class="skin-box ${eq ? "equipped" : ""}" data-skin-id="${s.id}" onclick="selectSkin('${s.id}')">
           <div class="skin-disc" style="background:${s.core};box-shadow:0 0 10px ${s.glow};"></div>
           <div class="tile-name">${s.name}</div>
           <div class="tile-sub" style="color:${eq ? "var(--ok)" : (has ? "var(--accent)" : "var(--muted)")};">
@@ -1705,114 +1923,200 @@ const ADMIN_PASS = "2410";
     }).join("")}</div>`;
   }
 
-  function htmlBuy() {
-    const list = buyFilter === "all" ? OFFERS : OFFERS.filter(o => o.cat === buyFilter);
+  function htmlLeaders() {
+    const meNick = currentUser || "Игрок";
+    const entries = [
+      { nick: meNick, coins: Math.floor(state.coins), gems: state.gems, keys: state.keys, isMe: true },
+      ...state.rivals.map(r => ({
+        nick: r.nick,
+        coins: r.coins,
+        gems: r.gems,
+        keys: r.keys,
+        isMe: false
+      }))
+    ];
+
+    const sorted = entries.sort((a, b) => (b[leaderTab] || 0) - (a[leaderTab] || 0));
+    const unit = leaderTab === "coins" ? "●" : leaderTab === "gems" ? "◆" : "🔑";
+
     return `
       ${balanceHeader()}
       <div style="display:flex;gap:6px;margin-bottom:8px;">
-        <button class="ghost-btn" style="${buyFilter === "all" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="buyFilter='all';renderAll();">Всё</button>
-        <button class="ghost-btn" style="${buyFilter === "editions" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="buyFilter='editions';renderAll();">Издания</button>
-        <button class="ghost-btn" style="${buyFilter === "packs" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="buyFilter='packs';renderAll();">Наборы</button>
+        <button class="ghost-btn" style="${leaderTab === "coins" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='coins';renderAll();">По монетам</button>
+        <button class="ghost-btn" style="${leaderTab === "gems" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='gems';renderAll();">По алмазам</button>
+        <button class="ghost-btn" style="${leaderTab === "keys" ? "border-color:var(--accent);color:var(--accent);" : ""}" onclick="leaderTab='keys';renderAll();">По ключам</button>
       </div>
-      ${list.map(o => {
-        const done = o.cat === "editions" && state.claimedOffers.includes(o.id);
-        return `
-          <div class="shop-item" data-offer-id="${o.id}" onclick="claimOffer('${o.id}')">
-            <div>
-              <div class="tile-name">${o.title}</div>
-              <div class="tile-sub">${o.sub}</div>
-            </div>
-            <button class="shop-cta">${done ? "Готово" : o.label}</button>
-          </div>
-        `;
-      }).join("")}
+      ${sorted.map((row, idx) => `
+        <div class="lb-row ${row.isMe ? "me" : ""}">
+          <span class="lb-rank">#${idx + 1}</span>
+          <span class="lb-nick">${row.nick}${row.isMe ? " (вы)" : ""}</span>
+          <span class="lb-val">${row[leaderTab]} ${unit}</span>
+        </div>
+      `).join("")}
     `;
   }
 
-  function htmlDevices() {
-    if (!isAdmin()) return "";
-    const entries = Object.values(liveDevicesMap);
-    if (!entries.some(x => x && x.id === MY_DEVICE_ID)) {
-      const info = getCurrentDeviceInfo();
-      entries.unshift({
-        id: MY_DEVICE_ID,
-        name: `${info.platform} (${info.touch})`,
-        screen: info.screen,
-        coins: Math.floor(state.coins),
-        keys: state.keys,
-        gems: state.gems,
-        level: state.level,
-        skin: state.skin,
-        kicked: state.kickedSelf,
-        lastSeen: Date.now()
-      });
-    }
-
+  function htmlBuy() {
     return `
-      <div class="dev-card">
-        <div class="option-row">
+      ${balanceHeader()}
+      <div class="tg-banner">
+        <div class="tile-name" style="color:var(--accent);font-size:13px;">Покупать что то в телеграм @n1ghtixx</div>
+        <div class="tile-sub" style="margin-top:4px;line-height:1.45;">
+          Покупка монет, ключей, алмазов, скинов и индивидуальных сборок проходит напрямую через Telegram.
+        </div>
+        <a class="tg-link-btn" href="https://t.me/n1ghtixx" target="_blank" rel="noopener noreferrer">Перейти в @n1ghtixx</a>
+      </div>
+    `;
+  }
+
+  function htmlEvents() {
+    const today = new Date().toISOString().slice(0, 10);
+    const claimed = state.lastDailyDate === today;
+    return `
+      ${balanceHeader()}
+      <div class="box-card">
+        <div class="row-between">
           <div>
-            <div class="tile-name">Админ-панель игроков</div>
-            <div class="option-hint">
-              ${isFirebaseConfigured() ? "Подключено к Firebase • Устройств: " + entries.length : "Вставь ссылку FIREBASE_DB_URL в код для онлайна"}
-            </div>
+            <div class="tile-name">Ежедневная награда</div>
+            <div class="tile-sub">+120 монет, +4 ключа, +10 алмазов</div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="ghost-btn" onclick="syncDevicesFromServer();pushToast('Обновлено');">Обновить</button>
-            <button class="ghost-btn danger" onclick="logoutAdmin()">Выйти</button>
+          <button class="shop-cta" onclick="claimDailyReward()">${claimed ? "Получено" : "Забрать"}</button>
+        </div>
+      </div>
+      <div class="box-card">
+        <div class="row-between">
+          <div>
+            <div class="tile-name">Буст дохода и урона (2.0x)</div>
+            <div class="tile-sub">Добавляет +30 сек ускорения • Сейчас: ${boostTimer} сек</div>
           </div>
+          <button class="shop-cta" onclick="activateTempBoost()">12 ◆</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function htmlAdmin() {
+    return `
+      ${balanceHeader()}
+
+      <div class="box-card" id="self-admin-card">
+        <div class="row-between">
+          <div>
+            <div class="tile-name">Параметры текущего аккаунта (${currentUser || "Игрок"})</div>
+            <div class="tile-sub">У каждого поля подписано, что именно меняется</div>
+          </div>
+          <button class="ghost-btn danger" onclick="kickSelfDevice()">Кикнуть себя</button>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Монеты (●)</label>
+            <input type="number" min="0" class="adm-coins" value="${Math.floor(state.coins)}" />
+          </div>
+          <div class="admin-field">
+            <label>Ключи (🔑)</label>
+            <input type="number" min="0" class="adm-keys" value="${state.keys}" />
+          </div>
+          <div class="admin-field">
+            <label>Алмазы (◆)</label>
+            <input type="number" min="0" class="adm-gems" value="${state.gems}" />
+          </div>
+          <div class="admin-field">
+            <label>Уровень колец</label>
+            <input type="number" min="1" class="adm-lvl" value="${state.level}" />
+          </div>
+          <div class="admin-field">
+            <label>Уровень урона</label>
+            <input type="number" min="1" class="adm-dmg" value="${state.lvl.damage}" />
+          </div>
+          <div class="admin-field">
+            <label>Уровень дохода</label>
+            <input type="number" min="1" class="adm-inc" value="${state.lvl.income}" />
+          </div>
+          <div class="admin-field">
+            <label>Уровень скорости</label>
+            <input type="number" min="1" class="adm-spd" value="${state.lvl.speed}" />
+          </div>
+          <div class="admin-field">
+            <label>Уровень импульса</label>
+            <input type="number" min="1" class="adm-pls" value="${state.lvl.pulse}" />
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="shop-cta" onclick="applySelfAdmin(document.getElementById('self-admin-card'))">Сохранить значения</button>
+          <button class="ghost-btn" onclick="addRivalDevice()">+ Добавить устройство</button>
         </div>
       </div>
 
-      ${entries.map(d => {
-        const isMe = d.id === MY_DEVICE_ID;
-        const ago = d.lastSeen ? Math.max(0, Math.round((Date.now() - d.lastSeen) / 1000)) + "с назад" : "онлайн";
-        return `
-          <div class="dev-card" data-dev-id="${d.id}">
-            <div class="option-row">
-              <div>
-                <div class="tile-name">${d.name || d.id} ${isMe ? "(Ты)" : ""}</div>
-                <div class="option-hint">ID: ${d.id} • ${d.screen || ""} • ${ago}</div>
-              </div>
-              <span class="dev-badge ${d.kicked ? "kicked" : ""}">${d.kicked ? "Кикнут" : "Онлайн"}</span>
+      ${state.rivals.map(r => `
+        <div class="box-card" data-rival-id="${r.id}">
+          <div class="row-between">
+            <div>
+              <div class="tile-name">${r.nick}</div>
+              <div class="tile-sub">Статус: ${r.status} • Кольцо ${r.level}</div>
             </div>
-            <div class="inline-form">
-              <input type="number" min="0" class="num-input dev-coins-in" style="width:76px;" value="${Math.floor(d.coins || 0)}" title="Монеты" />
-              <input type="number" min="0" class="num-input dev-keys-in" style="width:58px;" value="${d.keys || 0}" title="Ключи" />
-              <input type="number" min="0" class="num-input dev-gems-in" style="width:58px;" value="${d.gems || 0}" title="Алмазы" />
-              <input type="number" min="1" class="num-input dev-lvl-in" style="width:54px;" value="${d.level || 1}" title="Уровень" />
+            <span class="tag-price">${r.coins} ●</span>
+          </div>
+
+          <div class="admin-grid">
+            <div class="admin-field">
+              <label>Никнейм игрока</label>
+              <input type="text" class="rv-nick" value="${r.nick}" />
             </div>
-            <div class="inline-form">
-              <select class="sel-input dev-skin-in">
-                ${SKINS.map(s => `<option value="${s.id}" ${d.skin === s.id ? "selected" : ""}>Скин: ${s.name}</option>`).join("")}
+            <div class="admin-field">
+              <label>Монеты (●)</label>
+              <input type="number" min="0" class="rv-coins" value="${r.coins}" />
+            </div>
+            <div class="admin-field">
+              <label>Алмазы (◆)</label>
+              <input type="number" min="0" class="rv-gems" value="${r.gems}" />
+            </div>
+            <div class="admin-field">
+              <label>Ключи (🔑)</label>
+              <input type="number" min="0" class="rv-keys" value="${r.keys}" />
+            </div>
+            <div class="admin-field">
+              <label>Уровень колец</label>
+              <input type="number" min="1" class="rv-lvl" value="${r.level}" />
+            </div>
+            <div class="admin-field">
+              <label>Скин игрока</label>
+              <select class="rv-skin">
+                ${SKINS.map(s => `<option value="${s.id}" ${r.skin === s.id ? "selected" : ""}>${s.name}</option>`).join("")}
               </select>
-              <button class="shop-cta" onclick="adminEditPlayer('${d.id}')">Сохранить</button>
-              ${d.kicked
-                ? `<button class="ghost-btn" onclick="adminKickPlayer('${d.id}', false)">Вернуть</button>`
-                : `<button class="ghost-btn danger" onclick="adminKickPlayer('${d.id}', true)">Кикнуть</button>`
-              }
             </div>
           </div>
-        `;
-      }).join("")}
+
+          <div class="admin-actions">
+            <select class="input-box rv-status" style="width:auto;padding:6px 8px;font-size:11px;">
+              <option value="Онлайн" ${r.status === "Онлайн" ? "selected" : ""}>Статус: Онлайн</option>
+              <option value="В игре" ${r.status === "В игре" ? "selected" : ""}>Статус: В игре</option>
+              <option value="Ограничен" ${r.status === "Ограничен" ? "selected" : ""}>Статус: Ограничен</option>
+            </select>
+            <button class="shop-cta" onclick="updateRival('${r.id}')">Применить</button>
+            <button class="ghost-btn danger" onclick="kickRival('${r.id}')">Кикнуть</button>
+          </div>
+        </div>
+      `).join("")}
     `;
   }
 
   function htmlSettings() {
     return `
       ${balanceHeader()}
-      <div class="option-box">
-        <div class="option-row">
+      <div class="box-card">
+        <div class="row-between">
           <div>
-            <div>Звуковые эффекты</div>
-            <div class="option-hint">При прокачке шарика и разрушении кольца</div>
+            <div class="tile-name">Звуковые эффекты</div>
+            <div class="tile-sub">Прокачка и разрушение кольца</div>
           </div>
           <button class="switch-chip ${state.soundEnabled ? "active" : ""}" onclick="toggleSound()">
             ${state.soundEnabled ? "ВКЛ" : "ВЫКЛ"}
           </button>
         </div>
         <div style="margin-top:8px;">
-          <div class="option-row" style="font-size:11px;color:var(--muted);">
+          <div class="row-between" style="font-size:11px;color:var(--muted);">
             <span>Громкость</span>
             <span class="vol-val" style="color:var(--accent);">${Math.round(state.soundVolume * 100)}%</span>
           </div>
@@ -1820,11 +2124,11 @@ const ADMIN_PASS = "2410";
         </div>
       </div>
 
-      <div class="option-box">
-        <div class="option-row">
+      <div class="box-card">
+        <div class="row-between">
           <div>
-            <div>Вибрация телефона</div>
-            <div class="option-hint">Срабатывает при разрушении кольца</div>
+            <div class="tile-name">Вибрация телефона</div>
+            <div class="tile-sub">При разрушении кольца</div>
           </div>
           <button class="switch-chip ${state.vibrateEnabled ? "active" : ""}" onclick="toggleVibrate()">
             ${state.vibrateEnabled ? "ВКЛ" : "ВЫКЛ"}
@@ -1832,8 +2136,8 @@ const ADMIN_PASS = "2410";
         </div>
       </div>
 
-      <div class="option-box">
-        <div class="option-row" style="font-size:11px;color:var(--muted);">
+      <div class="box-card">
+        <div class="row-between" style="font-size:11px;color:var(--muted);">
           <span>Цвет интерфейса</span>
           <span style="color:var(--accent);">${state.accentColor.toLowerCase()}</span>
         </div>
@@ -1852,6 +2156,7 @@ const ADMIN_PASS = "2410";
     document.getElementById("s-coins").textContent = c;
     document.getElementById("s-keys").textContent = state.keys;
     document.getElementById("s-gems").textContent = state.gems;
+    document.getElementById("s-user-badge").textContent = `Аккаунт: ${currentUser || "гость"}`;
 
     document.getElementById("g-coins").textContent = c;
     document.getElementById("g-keys").textContent = state.keys;
@@ -1860,13 +2165,20 @@ const ADMIN_PASS = "2410";
     document.getElementById("g-level").textContent = state.level;
     document.getElementById("g-hp").textContent = rings.length ? Math.max(1, Math.ceil(rings[0].hp)) : getLevelMaxHp(state.level);
     document.getElementById("g-meter").style.width = (((state.cleared % 10) / 10) * 100) + "%";
-    document.getElementById("g-dps").textContent = (getDamage() * (1 + (state.lvl.speed - 1) * 0.2)).toFixed(1);
+    document.getElementById("g-dps").textContent = (getDamage() * (1 + (state.lvl.speed - 1) * 0.18)).toFixed(1);
+
+    const bTag = document.getElementById("g-boost-tag");
+    if (bTag) {
+      bTag.innerHTML = boostTimer > 0 ? `Буст: <strong>2.0x (${boostTimer}с)</strong>` : `Буст: <strong>1.0x</strong>`;
+    }
 
     document.getElementById("dock-upgrades").innerHTML = htmlUpgrades();
     document.getElementById("dock-chests").innerHTML = htmlChests();
     document.getElementById("dock-skins").innerHTML = htmlSkins();
+    document.getElementById("dock-leaders").innerHTML = htmlLeaders();
     document.getElementById("dock-buy").innerHTML = htmlBuy();
-    document.getElementById("dock-devices").innerHTML = htmlDevices();
+    document.getElementById("dock-events").innerHTML = htmlEvents();
+    document.getElementById("dock-admin").innerHTML = htmlAdmin();
     document.getElementById("dock-settings").innerHTML = htmlSettings();
 
     if (sheetSection) {
@@ -1874,8 +2186,10 @@ const ADMIN_PASS = "2410";
         upgrades: htmlUpgrades,
         chests: htmlChests,
         skins: htmlSkins,
+        leaders: htmlLeaders,
         buy: htmlBuy,
-        devices: htmlDevices,
+        events: htmlEvents,
+        admin: htmlAdmin,
         settings: htmlSettings
       };
       document.getElementById("sheet-body").innerHTML = (builders[sheetSection] || htmlSettings)();
@@ -1890,22 +2204,21 @@ const ADMIN_PASS = "2410";
     renderAll();
   });
 
-  loadState();
-  applyAdminUI();
   resizeArena();
   initRings();
-  applyAccentColor(state.accentColor || "#f6c945");
-  renderAll();
+
+  const savedUser = localStorage.getItem("n1ghtixx_active_user");
+  const accsInit = getAccounts();
+  if (savedUser && accsInit[savedUser]) {
+    currentUser = savedUser;
+    document.getElementById("auth-gate").classList.add("hidden");
+    loadAccountState(savedUser);
+  } else {
+    renderAll();
+  }
+
   drawFullRings();
   renderLoop();
-
-  // Периодическая синхронизация с базой каждые 3 секунды
-  pushMyPresence();
-  syncDevicesFromServer();
-  setInterval(() => {
-    pushMyPresence();
-    syncDevicesFromServer();
-  }, 3000);
 </script>
 </body>
 </html>
